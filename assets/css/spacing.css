@@ -1,0 +1,162 @@
+/**
+ * Espaciado uniforme entre secciones y elementos.
+ *
+ * El tema trae un padding distinto para cada tipo de sección (130/110, 110/85,
+ * 100/40, 70/110...), y por eso entre dos secciones blancas quedaban entre
+ * 100 y 350 px de aire. Acá se unifica todo en una sola escala:
+ *
+ *   --section-space   aire arriba y abajo de cada sección
+ *   --heading-space   aire entre el título de una sección y su contenido
+ *
+ * Quedan afuera a propósito: heros/sliders, la franja azul "¿Querés conocer
+ * más...?" (cta-5, que se monta sobre el footer), el footer y las galerías de
+ * fotos de borde a borde (team-projects), que no llevan aire.
+ *
+ * Se carga en todas las páginas, después de style.css y content.css.
+ */
+:root {
+  --section-space: 56px;
+  --heading-space: 40px;
+}
+@media (max-width: 991.98px) {
+  :root {
+    --section-space: 44px;
+    --heading-space: 32px;
+  }
+}
+@media (max-width: 575.98px) {
+  :root {
+    --section-space: 36px;
+    --heading-space: 28px;
+  }
+}
+
+/* Secciones de contenido */
+#testimonial-2,          /* Home: Quiénes somos */
+#services-1,             /* Home: Áreas de negocio */
+.cta-2,                  /* Marcas / alianzas */
+#blog-2,                 /* Novedades (home, nutrición) */
+section.blog-grid,       /* Novedades y tutoriales (blog, buscar) */
+#donations-3,            /* Nuestras oficinas (home, contacto) */
+#shop,                   /* Nutrición: productos */
+.pharma-catalogo,        /* Pharma: catálogo de cada segmento */
+#single-product,         /* Ficha de producto */
+.article-detail-section, /* Detalle de novedad */
+section.products-grid {  /* Buscar: productos */
+  padding-top: var(--section-space) !important;
+  padding-bottom: var(--section-space) !important;
+}
+
+/* Nosotros: bloque celeste con las tarjetas de historia. Traía 109px arriba
+   y las fotos ya dejan aire abajo, así que solo se unifica el de arriba. */
+#about-4 {
+  padding-top: var(--section-space) !important;
+}
+
+/* Pharma: las tarjetas Pharma / VetPharma / Suplementos se montan sobre el
+   hero, así que su aire de arriba (190px) se deja como está; solo se unifica
+   el de abajo. */
+#segment-switch {
+  padding-bottom: var(--section-space) !important;
+}
+
+/* Grillas de tarjetas (Novedades, Buscar): cada tarjeta ya trae 40px de
+   margen abajo, así que la sección lleva 40px menos para no sumar aire. */
+section.blog-grid:not(#blog-2):has(.blog-entry),
+section.products-grid:has(.product-item) {
+  padding-bottom: max(0px, calc(var(--section-space) - 40px)) !important;
+}
+
+/* Footer en páginas sin la franja azul "¿Querés conocer más...?": el footer
+   trae 120px arriba pensados para que esa franja se monte encima; sin ella
+   sobraban ~190px. */
+body:not(:has(#cta-5)) .footer.mt-60 {
+  margin-top: 0 !important;
+}
+body:not(:has(#cta-5)) .footer .footer-top {
+  padding-top: var(--section-space);
+}
+
+/* Secciones que siguen a otra del mismo bloque sin aire arriba (clase pt-0) */
+section.pt-0 {
+  padding-top: 0 !important;
+}
+
+/* Título de sección -> contenido.
+   (heading-11 es el bloque de texto de "Nuestras oficinas", no un título,
+   así que queda afuera.) */
+section .heading:not(.heading-11) {
+  margin-bottom: var(--heading-space) !important;
+}
+/* Algunos títulos (heading-6: "Marcas que representamos", "Principales
+   alianzas") traían además 50px debajo del h2; si el título es lo último del
+   bloque, ese margen sobra. */
+section .heading .heading-title:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Home, "Conocé nuestras áreas de negocio": cada tarjeta traía 80px de margen
+   abajo, que se sumaban al aire de la sección. Se reemplaza por un espacio
+   entre filas (solo se nota en celular, donde las tarjetas se apilan). */
+#services-1 .service-panel {
+  margin-bottom: 0 !important;
+}
+#services-1 .row {
+  row-gap: 24px;
+}
+
+/* Pharma: el último bloque del catálogo no suma margen propio al aire de la
+   sección (traía 40px + 24px + 8px). */
+.pharma-catalogo .pharma-categoria:last-child,
+.pharma-catalogo .pharma-categoria:last-child .pharma-grupo:last-child,
+.pharma-catalogo .pharma-grupo:last-child .pharma-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Detalle de novedad: la columna no contaba el link "Volver a Novedades" en su
+   alto, así que el link quedaba asomado fuera de la sección, pegado al footer.
+   Como columna flex sí lo cuenta; los márgenes se ajustan para que las
+   distancias queden igual que antes (40px entre cada bloque). */
+.article-detail-section .container > .row > .col-12 {
+  display: flex;
+  flex-direction: column;
+}
+.article-detail-section .col-12 > .article-detail-breadcrumb + .blog-single {
+  margin-top: 22px;
+}
+.article-detail-section .col-12 > .blog-single {
+  margin-bottom: 40px;
+}
+.article-detail-section .col-12 > p:last-child {
+  margin-top: 0 !important;
+  margin-bottom: 0;
+}
+
+/* Nosotros, "Ventajas competitivas": el texto y las tarjetas de colores están
+   en dos secciones distintas y entre las dos sumaban 122px (42 + 40 + 20 + 20).
+   Se dejan solo los 40px de arriba de las tarjetas, como entre cualquier
+   título y su contenido. */
+#featuresBar-1 .heading {
+  margin-bottom: 0 !important;
+}
+#featuresBar-1 .heading p:last-child {
+  margin-bottom: 0;
+}
+
+/* Tarjetas de novedades centradas: cuando hay menos noticias que lugares en la
+   fila (por ejemplo, una sola), quedaban pegadas a la izquierda. Con la fila
+   completa no cambia nada. */
+section.blog .row:has(> [class*="col"] > .blog-entry) {
+  justify-content: center;
+}
+section.blog .owl-carousel .owl-stage {
+  margin-left: auto;
+  margin-right: auto;
+}
+/* En el carrusel (cuando no gira porque hay pocas noticias) el ancho que
+   calcula Owl incluye los 30px de separación después de la última tarjeta, y
+   eso la corría 15px del centro. */
+section.blog .owl-carousel:not(:has(.owl-item.cloned)) .owl-stage {
+  position: relative;
+  left: 15px;
+}

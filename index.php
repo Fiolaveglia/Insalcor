@@ -28,6 +28,7 @@ $noticiasCarrusel = count($noticias) >= 3;
     <link href="assets/css/hero-mosaic.css" rel="stylesheet"/>
         <link href="assets/css/content.css" rel="stylesheet"/>
 
+    <link href="assets/css/spacing.css" rel="stylesheet"/>
   </head>
   <body data-i18n-base="assets/i18n" data-lang="es" data-api-root="." data-asset-prefix="" data-noticia-detail="blog-single.php">
 
@@ -91,7 +92,7 @@ $noticiasCarrusel = count($noticias) >= 3;
                   data-toggle="dropdown"><span data-i18n="nav.business">ÁREAS DE NEGOCIO</span></a>
                 <ul class="dropdown-menu">
                   <li class="nav-item"><a href="nutricion-animal.php"><span data-i18n="nav.nutrition">Nutrición</span></a></li>
-                  <li class="nav-item"><a href="pharma-vetpharma.php"><span data-i18n="nav.pharma">Pharma y VetPharma</span></a></li>
+                  <li class="nav-item"><a href="pharma-vetpharma.php"><span data-i18n="nav.pharma">Pharma, VetPharma y Suplementos</span></a></li>
           
                 </ul>
               </li>
@@ -142,7 +143,7 @@ $noticiasCarrusel = count($noticias) >= 3;
             <div class="col-12 col-lg-6">
               <div class="slide-list">
                 <a class="btn btn--primary btn-line" href="nutricion-animal.php" data-i18n="home.cta_nutrition"> Nutrición Animal</a>
-                <a class="btn btn--white" href="pharma-vetpharma.php" data-i18n="home.cta_pharma">Pharma y VetPharma</a>
+                <a class="btn btn--white" href="pharma-vetpharma.php" data-i18n="home.cta_pharma">Pharma, VetPharma y Suplementos</a>
               </div>
             </div>
           </div>
@@ -214,7 +215,7 @@ $noticiasCarrusel = count($noticias) >= 3;
                 <div class="service-panel-holder">
                   <div class="service-content"> 
                     <div class="service-title">
-                      <h4><a href="pharma-vetpharma.php" data-i18n="home.area_pharma_title">Pharma y VetPharma</a></h4>
+                      <h4><a href="pharma-vetpharma.php" data-i18n="home.area_pharma_title">Pharma, VetPharma y Suplementos</a></h4>
                     </div>
                     <div class="service-desc">
                       <p data-i18n-html="home.area_pharma_desc">Desarrollamos, representamos y distribuimos excipientes y principios activos para productos de uso <b>humano y veterinario</b>.</p>
@@ -334,8 +335,8 @@ $noticiasCarrusel = count($noticias) >= 3;
                   <img src="https://flagcdn.com/uy.svg" class="flag-icon" alt="Uruguay">URUGUAY</h6>
                 <ul class="office-list">
                   <li><i class="fas fa-map-marker-alt"></i>Ruta 1 (vieja), Km. 34<br>Ciudad del Plata - San José, Uruguay</li>
-                  <li><i class="fas fa-envelope"></i>info@insalcor.com.uy</li>
-                  <li><i class="fas fa-phone-alt"></i>(+598) 2304 2031 | 2347 7875</li>
+                  <!-- <li><i class="fas fa-envelope"></i>info@insalcor.com.uy</li>
+                  <li><i class="fas fa-phone-alt"></i>(+598) 2304 2031 | 2347 7875</li> -->
                 </ul>
               </div>
 
@@ -347,8 +348,8 @@ $noticiasCarrusel = count($noticias) >= 3;
                   <img src="https://flagcdn.com/ar.svg" class="flag-icon" alt="Argentina"> ARGENTINA</h6>
                 <ul class="office-list">
                   <li><i class="fas fa-map-marker-alt"></i>Luis Sullivan 3224<br>B1618DVU Buenos Aires, Argentina</li>
-                  <li><i class="fas fa-envelope"></i>leandro.galatro@insalcor.com</li>
-                  <li><i class="fas fa-phone-alt"></i>(+54) 911 2727 2609</li>
+                  <!-- <li><i class="fas fa-envelope"></i>leandro.galatro@insalcor.com</li>
+                  <li><i class="fas fa-phone-alt"></i>(+54) 911 2727 2609</li> -->
                 </ul>
               </div>
 
@@ -484,6 +485,7 @@ $noticiasCarrusel = count($noticias) >= 3;
                         Ruta 1 (vieja), Km. 34<br>
                         Ciudad del Plata - San José, Uruguay
                       </li>
+                      <!--
                       <li>
                         <i class="fas fa-envelope"></i>
                         info@insalcor.com.uy
@@ -492,6 +494,7 @@ $noticiasCarrusel = count($noticias) >= 3;
                         <i class="fas fa-phone-alt"></i>
                         (+598) 2304 2031 | 2347 7875
                       </li>
+                      -->
                     </ul>
                   </div>
 
@@ -511,12 +514,18 @@ $noticiasCarrusel = count($noticias) >= 3;
                       </li>
                       <li>
                         <i class="fas fa-envelope"></i>
+                        pharma@insalcor.com
+                      </li>
+                      <!--
+                      <li>
+                        <i class="fas fa-envelope"></i>
                         leandro.galatro@insalcor.com
                       </li>
                       <li>
                         <i class="fas fa-phone-alt"></i>
                         (+54) 911 2727 2609
                       </li>
+                      -->
                     </ul>
                   </div>
 
@@ -560,7 +569,7 @@ $noticiasCarrusel = count($noticias) >= 3;
                     </li>
                   </ul>
                   
-                  <h6 class="social-title mt-30" data-i18n="nav.pharma">Pharma y VetPharma</h6>
+                  <h6 class="social-title mt-30" data-i18n="nav.pharma">Pharma, VetPharma y Suplementos</h6>
                   <ul class="footer-social-list">
                     <li>
                       <a href="https://www.instagram.com/insalcorpharma/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">

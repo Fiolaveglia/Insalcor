@@ -141,7 +141,7 @@ custom.css and it will override the style in this file. You have been warned! :)
   --global--color-heading-darken: #435ba1;
   --global--color-background-blue: #3B6EB2;
   --global--color-heading-light: #1d2a4d;
-  --global--color-body: #848e9f;
+  --global--color-body: #4a4a55; /* antes #848e9f: párrafos de toda la web en el gris oscuro de las novedades */
   --global--color-text: #0E111C;
   --global--color-white: #ffffff;
   --global--color-gray: #f9f9f9;

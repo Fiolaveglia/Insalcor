@@ -26,6 +26,17 @@ $vetNoticias = $recentNoticias;
     <link href="assets/css/style.css" rel="stylesheet"/>
     <link href="assets/css/search.css" rel="stylesheet"/>
     <link href="assets/css/content.css" rel="stylesheet"/>
+    <style>
+      /* Logos de marcas Pharma: misma caja para todos, sin importar el tamaño del archivo */
+      .alliance--pharma { height: 90px; display: flex; align-items: center; justify-content: center; }
+      .alliance--pharma img { width: auto !important; max-width: 85%; max-height: 50px; object-fit: contain; }
+      .alliance--pharma img[src*="/4.png"], .alliance--pharma img[src*="/7.png"] { max-width: 100%; max-height: 90px; }
+      .alliance--pharma img[src$="sensient.svg"] { max-height: 110px; }
+      .alliance--pharma img[src$="alteqo.png"] { max-height: 80px; }
+      /* Logos blancos: se muestran sobre una placa oscura para que se lean */
+      .alliance--pharma img.logo-claro { background: #a9aeb6; padding: 12px 14px; border-radius: 8px; box-sizing: content-box; max-width: 75%; }
+    </style>
+    <link href="assets/css/spacing.css" rel="stylesheet"/>
   </head>
   <body data-i18n-base="assets/i18n" data-lang="es" data-api-root="." data-asset-prefix="" data-product-detail="product-single.php">
     <div class="preloader">
@@ -85,7 +96,7 @@ $vetNoticias = $recentNoticias;
                   data-toggle="dropdown"><span data-i18n="nav.business">ÁREAS DE NEGOCIO</span></a>
                 <ul class="dropdown-menu">
                   <li class="nav-item"><a href="nutricion-animal.php"><span data-i18n="nav.nutrition">Nutrición</span></a></li>
-                  <li class="nav-item"><a href="pharma-vetpharma.php"><span data-i18n="nav.pharma">Pharma y VetPharma</span></a></li>
+                  <li class="nav-item"><a href="pharma-vetpharma.php"><span data-i18n="nav.pharma">Pharma, VetPharma y Suplementos</span></a></li>
           
                 </ul>
               </li>
@@ -125,7 +136,7 @@ $vetNoticias = $recentNoticias;
                 <div class="slide-content">
                   <div class="row">
                     <div class="col-12 col-lg-7 title-sec">
-                      <h1 class="slide-headline" data-i18n="pharma.hero_title">Pharma y VetPharma <span></span></h1>
+                      <h1 class="slide-headline" data-i18n="pharma.hero_title">Pharma, VetPharma y Suplementos <span></span></h1>
                       <h2 class="section-head" data-i18n="pharma.hero_tagline">Calidad, innovación y respaldo técnico</h2>
                     </div>
                     <div class="col-12 col-lg-6">
@@ -168,7 +179,7 @@ $vetNoticias = $recentNoticias;
                 <!-- Suplementos (imagen provisoria: la misma de Pharma) -->
                 <button class="segment-card" type="button" data-target="#segment-suplementos" aria-pressed="false">
                   <div class="segment-card__img">
-                    <img src="assets/images/heros/pharma/thumb-pharma.png" alt="Suplementos">
+                    <img src="assets/images/heros/pharma/thumb-suplementos.jpg" alt="Suplementos">
                   </div>
                   <div class="segment-card__label" data-i18n="pharma.supplements">Suplementos</div>
                 </button>
@@ -196,14 +207,15 @@ $vetNoticias = $recentNoticias;
           </div>
           <!-- PENDIENTE A ACTUALIZAR LAS MARCAS Pharma -->
           <div class="carousel owl-carousel carousel-continuo" data-slide="6" data-slide-rs="2" data-autoplay="true" data-nav="false" data-dots="false" data-space="30" data-loop="true" data-speed="600">
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/1.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/3.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/4.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/5.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/6.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/7.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/8.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/9.png" alt="Alianzas"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/4.png" alt="Clariant"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/7.png" alt="Mingtai Chemical"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/fr%20chem.png" alt="FR Chem"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/alteqo.png" alt="Alteqo"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/asprius.png" alt="Asprius"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/ingredion.png" alt="Ingredion"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/nnb-nutrition-logo-black-on-white.webp" alt="NNB Nutrition"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid logo-claro" src="assets/images/alliances/pharma/oxerra.png" alt="Oxerra"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/sensient.svg" alt="Sensient"/></div>
  
           </div>
         </div>
@@ -351,14 +363,6 @@ $vetNoticias = $recentNoticias;
                         Ruta 1 (vieja), Km. 34<br>
                         Ciudad del Plata - San José, Uruguay
                       </li>
-                      <li>
-                        <i class="fas fa-envelope"></i>
-                        info@insalcor.com.uy
-                      </li>
-                      <li>
-                        <i class="fas fa-phone-alt"></i>
-                        (+598) 2304 2031 | 2347 7875
-                      </li>
                     </ul>
                   </div>
 
@@ -378,11 +382,7 @@ $vetNoticias = $recentNoticias;
                       </li>
                       <li>
                         <i class="fas fa-envelope"></i>
-                        leandro.galatro@insalcor.com
-                      </li>
-                      <li>
-                        <i class="fas fa-phone-alt"></i>
-                        (+54) 911 2727 2609
+                        pharma@insalcor.com
                       </li>
                     </ul>
                   </div>
@@ -427,7 +427,7 @@ $vetNoticias = $recentNoticias;
                     </li>
                   </ul>
                   
-                  <h6 class="social-title mt-30" data-i18n="nav.pharma">Pharma y VetPharma</h6>
+                  <h6 class="social-title mt-30" data-i18n="nav.pharma">Pharma, VetPharma y Suplementos</h6>
                   <ul class="footer-social-list">
                     <li>
                       <a href="https://www.instagram.com/insalcorpharma/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">

@@ -19,7 +19,7 @@
 }
 .article-detail-breadcrumb li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
 }
 .article-detail-breadcrumb li + li::before {
   content: "/";
@@ -33,18 +33,12 @@
 .article-detail-breadcrumb a:hover {
   color: var(--global--color-primary);
 }
+/* El título de la novedad se lee completo: si no entra, pasa a la línea siguiente */
 .article-detail-breadcrumb li.active {
   color: var(--global--color-primary);
   font-weight: 600;
-  max-width: 320px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-@media (max-width: 575.98px) {
-  .article-detail-breadcrumb li.active {
-    max-width: 160px;
-  }
+  flex: 1 1 0;
+  min-width: 200px;
 }
 
 /* Link "Volver a Novedades" de abajo del artículo (antes era un botón
@@ -334,6 +328,53 @@
   line-height: 1.85;
   word-wrap: break-word;
   overflow-wrap: break-word;
+}
+
+/* Texto de las novedades: todo el cuerpo en el mismo color oscuro
+   (los párrafos tomaban el gris claro del tema y las listas no). */
+.rich-content p,
+.rich-content li {
+  color: #4a4a55;
+}
+/* Links al final de la novedad: "Ver artículo completo" | "Abrir PDF del estudio" */
+.rich-content .article-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-weight: 600;
+}
+.rich-content .article-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+/* Íconos en círculo de color, igual que los botones de Compartir */
+.rich-content .article-links a i {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #fff;
+  background-color: #0D1F61;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.rich-content .article-links a.article-links__pdf i {
+  background-color: #F47A3F;
+}
+.rich-content .article-links a:hover i {
+  transform: translateY(-2px);
+  opacity: 0.85;
+}
+.rich-content .article-links__sep {
+  color: #c7cad6;
+}
+/* Bloque introductorio (autores, institución, resumen) en gris más suave */
+.rich-content .article-intro p {
+  color: #848e9f;
 }
 
 .entry-content > *:first-child,

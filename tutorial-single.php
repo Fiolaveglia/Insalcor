@@ -30,6 +30,7 @@ $shareUrl = $item ? $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? '') . ($_SERVER[
     <link href="assets/css/style.css" rel="stylesheet"/>
     <link href="assets/css/search.css" rel="stylesheet"/>
     <link href="assets/css/content.css" rel="stylesheet"/>
+    <link href="assets/css/spacing.css" rel="stylesheet"/>
   </head>
 
   <body data-i18n-base="assets/i18n" data-lang="es" data-api-root="." data-asset-prefix="">
@@ -91,7 +92,7 @@ $shareUrl = $item ? $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? '') . ($_SERVER[
                   data-toggle="dropdown"><span data-i18n="nav.business">ÁREAS DE NEGOCIO</span></a>
                 <ul class="dropdown-menu">
                   <li class="nav-item"><a href="nutricion-animal.php"><span data-i18n="nav.nutrition">Nutrición</span></a></li>
-                  <li class="nav-item"><a href="pharma-vetpharma.php"><span data-i18n="nav.pharma">Pharma y VetPharma</span></a></li>
+                  <li class="nav-item"><a href="pharma-vetpharma.php"><span data-i18n="nav.pharma">Pharma, VetPharma y Suplementos</span></a></li>
                 </ul>
               </li>
               <li class="nav-item active"><a href="blog.php"><span data-i18n="nav.news">NOVEDADES</span></a>
@@ -225,14 +226,6 @@ $shareUrl = $item ? $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? '') . ($_SERVER[
                         Ruta 1 (vieja), Km. 34<br>
                         Ciudad del Plata - San José, Uruguay
                       </li>
-                      <li>
-                        <i class="fas fa-envelope"></i>
-                        info@insalcor.com.uy
-                      </li>
-                      <li>
-                        <i class="fas fa-phone-alt"></i>
-                        (+598) 2304 2031 | 2347 7875
-                      </li>
                     </ul>
                   </div>
 
@@ -252,11 +245,7 @@ $shareUrl = $item ? $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? '') . ($_SERVER[
                       </li>
                       <li>
                         <i class="fas fa-envelope"></i>
-                        leandro.galatro@insalcor.com
-                      </li>
-                      <li>
-                        <i class="fas fa-phone-alt"></i>
-                        (+54) 911 2727 2609
+                        pharma@insalcor.com
                       </li>
                     </ul>
                   </div>
@@ -301,7 +290,7 @@ $shareUrl = $item ? $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? '') . ($_SERVER[
                     </li>
                   </ul>
 
-                  <h6 class="social-title mt-30" data-i18n="nav.pharma">Pharma y VetPharma</h6>
+                  <h6 class="social-title mt-30" data-i18n="nav.pharma">Pharma, VetPharma y Suplementos</h6>
                   <ul class="footer-social-list">
                     <li>
                       <a href="https://www.instagram.com/insalcorpharma/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">

@@ -16,13 +16,13 @@ $noticias = array_slice(pub_noticias(), 0, 3);
 // especie (sin tilde). Si falta alguna, simplemente no aparece.
 $heroDir = 'assets/images/heros/nutricion-animal/';
 $heroPorEspecie = [
-    'Aves'      => 'Aves.png',
-    'Equinos'   => 'Equinos.png',
     'Ganadería' => 'Ganaderia.png',
     'Lechería'  => 'Lecheria.png',
-    'Mascotas'  => 'Mascotas.png',
-    'Ovinos'    => 'Ovinos.png',
+    'Aves'      => 'Aves.png',
     'Porcinos'  => 'Porcinos.png',
+    'Mascotas'  => 'Mascotas.png',
+    'Equinos'   => 'Equinos.png',
+    'Ovinos'    => 'Ovinos.png',
 ];
 $heroSlides = [];
 foreach ($heroPorEspecie as $esp => $archivo) {
@@ -57,7 +57,7 @@ function render_nutricion_hero_slide(string $ruta, string $alt): string
                     <div class="col-12 col-lg-6">
                       <p class="slide-desc" data-i18n="nutrition.hero_desc">Ofrecemos una línea completa de productos nutricionales desarrollados para cada especie animal, con respaldo técnico, calidad garantizada y asesoramiento especializado.</p>
                       <div class="slide-action">
-                        <a class="btn btn--white btn-line btn-line-after btn-line-inversed" href="contact.html"> <span data-i18n="common.contact_us">Contáctanos</span><span class="line"> <span></span></span></a>
+                        <a class="btn btn--white btn-line btn-line-after btn-line-inversed" href="contact.html"> <span data-i18n="common.contact_us">Contactanos</span><span class="line"> <span></span></span></a>
                         <a class="btn btn--transparent btn-line btn-line-after btn-line-inversed" href="nosotros.html"> <span data-i18n="common.about_us">Sobre Nosotros</span><span class="line"> <span></span></span></a>
                       </div>
                     </div>
@@ -78,6 +78,20 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
 <html dir="ltr" lang="<?= e(current_lang()) ?>">
   <head>
     <meta charset="utf-8">
+    <script>
+      // Al recargar la página con una especie elegida, volver al slider completo
+      // (se quita ?especie= de la URL; el resto de los filtros se mantiene).
+      (function () {
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var esRecarga = nav ? nav.type === 'reload' : (performance.navigation && performance.navigation.type === 1);
+        var params = new URLSearchParams(location.search);
+        if (esRecarga && params.has('especie')) {
+          params.delete('especie');
+          var qs = params.toString();
+          location.replace(location.pathname + (qs ? '?' + qs : ''));
+        }
+      })();
+    </script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Nutrición Animal – Insalcor</title>
@@ -94,6 +108,8 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
     <style>
       /* Hero de Nutrición Animal: baja la foto para que el header no la tape */
       .slider-nutricion { padding-top: 190px; }
+      /* Galería inferior: todas las fotos con la misma altura */
+      #teamProjects-2 .project img { width: 100%; height: 320px; object-fit: cover; }
       /* Altura máxima del hero: 700px (el tema lo deja en 800px o automático). */
       .slider-nutricion .slide { height: 700px; max-height: 700px; }
       /* Mobile/tablet: el tema corre la foto 100px hacia abajo y le corta el borde
@@ -105,6 +121,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
         .slider-nutricion { padding-top: 270px; }
       }
     </style>
+    <link href="assets/css/spacing.css" rel="stylesheet"/>
   </head>
   <body data-i18n-base="assets/i18n" data-lang="es" data-api-root="." data-asset-prefix="" data-product-detail="product-single.php">
     <div class="preloader">
@@ -164,7 +181,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
                   data-toggle="dropdown"><span data-i18n="nav.business">ÁREAS DE NEGOCIO</span></a>
                 <ul class="dropdown-menu">
                   <li class="nav-item"><a href="nutricion-animal.php"><span data-i18n="nav.nutrition">Nutrición</span></a></li>
-                  <li class="nav-item"><a href="pharma-vetpharma.php"><span data-i18n="nav.pharma">Pharma y VetPharma</span></a></li>
+                  <li class="nav-item"><a href="pharma-vetpharma.php"><span data-i18n="nav.pharma">Pharma, VetPharma y Suplementos</span></a></li>
           
                 </ul>
               </li>
@@ -314,10 +331,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
           <div class="carousel owl-carousel carousel-continuo" data-slide="6" data-slide-rs="2" data-autoplay="true" data-nav="false" data-dots="false" data-space="30" data-loop="true" data-speed="600">
             <div class="alliance"><img class="img-fluid" src="assets/images/alliances/1.png" alt="Alianzas"/></div>
             <div class="alliance"><img class="img-fluid" src="assets/images/alliances/3.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/4.png" alt="Alianzas"/></div>
             <div class="alliance"><img class="img-fluid" src="assets/images/alliances/5.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/6.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/7.png" alt="Alianzas"/></div>
             <div class="alliance"><img class="img-fluid" src="assets/images/alliances/8.png" alt="Alianzas"/></div>
             <div class="alliance"><img class="img-fluid" src="assets/images/alliances/9.png" alt="Alianzas"/></div>
  
@@ -465,10 +479,9 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
       <!--   Team Projects #02 Section - PENDIENTE CAMBIAR LA PALABRA PROJECT (Cambiarla por cual?)  -->
       <section class="team team-projects" id="teamProjects-2">
         <div class="carousel owl-carousel" data-slide="4" data-slide-rs="2" data-autoplay="true" data-nav="false" data-dots="false" data-space="0" data-loop="true" data-speed="800">
-          <div class="project" ><a class="img-gallery-item" href="assets/images/team/projects/5.jpg" title="DR.Richard Muldoone" ></a><img src="assets/images/team/projects/5.jpg" alt="DR.Richard Muldoone"/></div>
-          <div class="project" ><a class="img-gallery-item" href="assets/images/team/projects/6.jpg" title="DR.Michael Brian" ></a><img src="assets/images/team/projects/6.jpg" alt="DR.Michael Brian"/></div>
-          <div class="project" ><a class="img-gallery-item" href="assets/images/team/projects/7.jpg" title="DR.Maria Andaloro" ></a><img src="assets/images/team/projects/7.jpg" alt="DR.Maria Andaloro"/></div>
-          <div class="project" ><a class="img-gallery-item" href="assets/images/team/projects/8.jpg" title="DR.Dupree Black" ></a><img src="assets/images/team/projects/8.jpg" alt="DR.Dupree Black"/></div>
+          <?php foreach ($heroSlides as $esp => $ruta): ?>
+          <div class="project" ><a class="img-gallery-item" href="<?= e($ruta) ?>" title="<?= e($esp) ?>" ></a><img src="<?= e($ruta) ?>" alt="<?= e($esp) ?>"/></div>
+          <?php endforeach; ?>
         </div>
       </section>
 
@@ -537,14 +550,6 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
                         Ruta 1 (vieja), Km. 34<br>
                         Ciudad del Plata - San José, Uruguay
                       </li>
-                      <li>
-                        <i class="fas fa-envelope"></i>
-                        info@insalcor.com.uy
-                      </li>
-                      <li>
-                        <i class="fas fa-phone-alt"></i>
-                        (+598) 2304 2031 | 2347 7875
-                      </li>
                     </ul>
                   </div>
 
@@ -564,11 +569,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
                       </li>
                       <li>
                         <i class="fas fa-envelope"></i>
-                        leandro.galatro@insalcor.com
-                      </li>
-                      <li>
-                        <i class="fas fa-phone-alt"></i>
-                        (+54) 911 2727 2609
+                        pharma@insalcor.com
                       </li>
                     </ul>
                   </div>
@@ -613,7 +614,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
                     </li>
                   </ul>
                   
-                  <h6 class="social-title mt-30" data-i18n="nav.pharma">Pharma y VetPharma</h6>
+                  <h6 class="social-title mt-30" data-i18n="nav.pharma">Pharma, VetPharma y Suplementos</h6>
                   <ul class="footer-social-list">
                     <li>
                       <a href="https://www.instagram.com/insalcorpharma/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
