@@ -40,7 +40,7 @@ if (!function_exists('t')) {
                   <input class="form-control" type="email" name="contact-email" placeholder="Email*" data-i18n-placeholder="contact.email" required="" style="text-transform: lowercase;"/>
                 </div>
                 <div class="col-12 col-md-6">
-                  <input class="form-control" type="tel" name="contact-phone" placeholder="Teléfono" data-i18n-placeholder="contact.phone" pattern="[0-9]{9,}" title="Debe contener al menos 9 dígitos" minlength="9"/>
+                  <input class="form-control" type="tel" name="contact-phone" placeholder="Teléfono" data-i18n-placeholder="contact.phone" pattern="[0-9]{9,}" title="Debe contener al menos 9 dígitos" data-i18n-title="contact.phone_hint" minlength="9"/>
                 </div>
                 <div class="col-12">
                   <textarea class="form-control" name="contact-message" rows="4" placeholder="Mensaje" data-i18n-placeholder="contact.message" required=""></textarea>

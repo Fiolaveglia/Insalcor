@@ -2,10 +2,13 @@
 /**
  * Bloque de productos de un área del catálogo Pharma (Pharma / VetPharma /
  * Suplementos). Lo incluye render_catalogo_pharma() en inc/public.php, que
- * define: $area, $f (filtros del área), $items, $conteos, $grupos, $slug.
+ * define: $area, $f (filtros del área), $items, $conteos, $subconteos,
+ * $conteosPais, $grupos, $slug.
  *
- * Orden según el documento "Filtros Pharma": área (las tarjetas, arriba de
- * todo en la página) → país (banderas) → título → categoría (sidebar).
+ * Filtros: área (las tarjetas, arriba de todo en la página) y, en el
+ * sidebar, búsqueda → país → categoría → marca / grupo terapéutico (anidado
+ * bajo la categoría, en las que lo tienen). El país antes estaba como
+ * banderas grandes arriba del título; se pasó al sidebar por usabilidad.
  */
 
 // Pedido directo por URL (no incluido desde render_catalogo_pharma()).
@@ -42,28 +45,15 @@ $renderGrupos = static function (array $gruposCat, string $nivel) use ($renderLi
     return $html;
 };
 
-$hayFiltros = $f['pais'] !== '' || $f['categoria'] !== '' || $f['q'] !== '';
+$hayFiltros = $f['pais'] !== '' || $f['categoria'] !== '' || $f['grupo'] !== '' || $f['q'] !== '';
 ?>
       <section class="shop pharma-catalogo" id="shop-<?= e($slug) ?>">
         <div class="container">
 
-          <!-- Filtro 2: país -->
-          <div class="row">
-            <div class="col-12">
-              <div class="pharma-paises-wrap">
-                <p class="pharma-paises__titulo"><?= e(t('pharma.country_title')) ?></p>
-                <?= render_pais_filter($area, $f) ?>
-                <p class="pharma-paises__estado">
-                  <?= e($f['pais'] !== '' ? t('pharma.country_selected', ['pais' => $f['pais']]) : t('pharma.country_all')) ?>
-                </p>
-              </div>
-            </div>
-          </div>
-
           <div class="row">
             <div class="col-sm-12 col-md-12 col-lg-6 offset-lg-3">
               <div class="heading heading-7 text--center">
-                <h2 class="heading-title"><?= e(t('shop.products_of')) ?> <span class="color-segment"><?= e(area_label($area)) ?></span></h2>
+                <h2 class="heading-title"><?= t('pharma.products_title_html', ['area' => '<span class="color-segment">' . e(area_label($area)) . '</span>']) ?></h2>
               </div>
             </div>
           </div>
@@ -93,6 +83,7 @@ $hayFiltros = $f['pais'] !== '' || $f['categoria'] !== '' || $f['q'] !== '';
                       <input type="hidden" name="seg" value="<?= e($slug) ?>"/>
                       <?php if ($f['pais'] !== ''): ?><input type="hidden" name="pais" value="<?= e($f['pais']) ?>"/><?php endif; ?>
                       <?php if ($f['categoria'] !== ''): ?><input type="hidden" name="categoria" value="<?= e($f['categoria']) ?>"/><?php endif; ?>
+                      <?php if ($f['grupo'] !== ''): ?><input type="hidden" name="grupo" value="<?= e($f['grupo']) ?>"/><?php endif; ?>
                       <div class="input-group">
                         <input class="form-control" type="text" name="q" value="<?= e($f['q']) ?>" placeholder="<?= e(t('common.search_placeholder')) ?>"/><span class="input-group-btn">
                           <button class="btn" type="submit" aria-label="<?= e(t('shop.search')) ?>"><i class="icon-search"></i></button></span>
@@ -101,12 +92,21 @@ $hayFiltros = $f['pais'] !== '' || $f['categoria'] !== '' || $f['q'] !== '';
                   </div>
                 </div>
 
+                <div class="widget especie pharma-categorias pharma-paises-filtro">
+                  <div class="widget-title">
+                    <h5><?= e(t('pharma.country_filter')) ?></h5>
+                  </div>
+                  <div class="widget-content">
+                    <?= render_pais_filter($area, $f, $conteosPais) ?>
+                  </div>
+                </div>
+
                 <div class="widget especie pharma-categorias">
                   <div class="widget-title">
                     <h5><?= e(t('shop.categories')) ?></h5>
                   </div>
                   <div class="widget-content">
-                    <?= render_categoria_filter($area, $f, $conteos) ?>
+                    <?= render_categoria_filter($area, $f, $conteos, $subconteos) ?>
                   </div>
                 </div>
               </div>
@@ -119,7 +119,7 @@ $hayFiltros = $f['pais'] !== '' || $f['categoria'] !== '' || $f['q'] !== '';
                   <p>
                     <?= e(t('common.showing_products', ['n' => count($items)])) ?>
                     <?php if ($hayFiltros): ?>
-                      · <a class="pharma-limpiar" href="<?= e(pharma_url($area, $f, ['pais' => '', 'categoria' => '', 'q' => ''])) ?>"><?= e(t('pharma.clear_filters')) ?></a>
+                      · <a class="pharma-limpiar" href="<?= e(pharma_url($area, $f, ['pais' => '', 'categoria' => '', 'grupo' => '', 'q' => ''])) ?>"><?= e(t('pharma.clear_filters')) ?></a>
                     <?php endif; ?>
                   </p>
                 </div>

@@ -71,6 +71,10 @@ const I18n = (() => {
       const key = el.getAttribute('data-i18n-aria');
       if (key) el.setAttribute('aria-label', t(key));
     });
+    root.querySelectorAll('[data-i18n-title]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-title');
+      if (key) el.setAttribute('title', t(key));
+    });
 
     document.documentElement.lang = lang;
     if (document.body) document.body.dataset.lang = lang;

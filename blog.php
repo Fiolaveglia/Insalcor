@@ -131,15 +131,9 @@ $tutorialesPagina = array_slice($tutoriales, ($paginaTutoriales - 1) * $tutorial
           <div class="hero-content"> 
             <div class="row"> 
               <div class="col-12 col-lg-5">
-                <h1 class="hero-title" data-i18n="blog.hero_title">Blog & Novedades</h1>
+                <h1 class="hero-title" data-i18n="blog.hero_title">Blog & novedades</h1>
                 <h2 class="hero-desc" data-i18n="blog.hero_desc">Encontrá contenido técnico, novedades institucionales y tutoriales prácticos</h2>
                 <!-- <div class="hero-action"> <a class="btn btn--white btn-line btn-line-after btn-line-inversed" href="#"> <span>Posible CTA</span><span class="line"><span></span></span></a><a class="btn btn--transparent btn-line btn-line-after" href="#"> <span>Posible CTA</span><span class="line"><span></span></span></a></div> -->
-              </div>
-              <div class="col-12"> 
-                <ol class="breadcrumb d-flex justify-content-center align--bottom">
-                  <li class="breadcrumb-item"><a href="index.php" data-i18n="blog.breadcrumb_home">Inicio</a></li>
-                  <li class="breadcrumb-item active"><a href="blog.php" data-i18n="blog.breadcrumb_news">Novedades</a></li>
-                </ol>
               </div>
             </div>
           </div>
@@ -183,7 +177,7 @@ $tutorialesPagina = array_slice($tutoriales, ($paginaTutoriales - 1) * $tutorial
             <?php if ($tutorialesPagina) {
                 foreach ($tutorialesPagina as $item) { echo render_tutorial_card($item, $tutorialDetailBase); }
             } else { ?>
-              <div class="col-12"><p class="text-center">No hay tutoriales publicados.</p></div>
+              <div class="col-12"><p class="text-center"><?= e(t('common.no_tutorials')) ?></p></div>
             <?php } ?>
           </div>
           <?= render_pagination(count($tutoriales), $tutorialesPorPagina, $paginaTutoriales, 'page_tutoriales') ?>
@@ -231,17 +225,17 @@ $tutorialesPagina = array_slice($tutoriales, ($paginaTutoriales - 1) * $tutorial
 
                   <h5 class="footer-title" data-i18n="footer.sections_title">SECCIONES PRINCIPALES</h5>
                   <ul class="footer-menu">
-                    <li><a href="/nosotros.html" data-i18n="footer.about">Nosotros</a></li>
-                    <li><a href="/nutricion-animal.php" data-i18n="footer.nutrition">Nutrición Animal</a></li>
-                    <li><a href="pharma-vetpharma.php" data-i18n="footer.pharma">Pharma</a></li>
-                    <li><a href="pharma-vetpharma.php" data-i18n="footer.vetpharma">VetPharma</a></li>
-                    <li><a href="/blog.php" data-i18n="footer.news">Novedades</a></li>
-                    <li><a href="/contact.html" data-i18n="footer.contact">Contacto</a></li>
+                    <li><a href="nosotros.html" data-i18n="footer.about">Nosotros</a></li>
+                    <li><a href="nutricion-animal.php" data-i18n="footer.nutrition">Nutrición Animal</a></li>
+                    <li><a href="pharma-vetpharma.php#segment-pharma" data-i18n="footer.pharma">Pharma</a></li>
+                    <li><a href="pharma-vetpharma.php#segment-vetpharma" data-i18n="footer.vetpharma">VetPharma</a></li>
+                    <li><a href="blog.php" data-i18n="footer.news">Novedades</a></li>
+                    <li><a href="contact.html" data-i18n="footer.contact">Contacto</a></li>
                   </ul>
                 </div>
               </div>
 
-              <!-- Columna centro: Nuestras oficinas -->
+              <!-- Columna centro: NUESTRAS OFICINAS -->
               <div class="col-md-8 col-lg-4 mb-4 mb-lg-0">
                 <div class="footer-widget offices-widget">
                   <h6 class="footer-title" data-i18n="footer.offices_title">NUESTRAS OFICINAS</h6>
@@ -353,9 +347,9 @@ $tutorialesPagina = array_slice($tutoriales, ($paginaTutoriales - 1) * $tutorial
               </div>
               <div class="col-md-6 text-md-right mt-2 mt-md-0">
                 <div class="footer-credits">
-                  <a href="https://www.watt.com.uy/">Watt</a>
+                  <a href="https://www.watt.com.uy/" target="_blank" rel="noopener">Watt</a>
                   <span class="credits-divider">|</span>
-                  <a href="https://www.linkedin.com/company/strawberry-web-design">Strawberry Web Design</a>
+                  <a href="https://www.linkedin.com/company/strawberry-web-design" target="_blank" rel="noopener">Strawberry Web Design</a>
                 </div>
               </div>
             </div>

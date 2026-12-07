@@ -84,6 +84,13 @@ const CATEGORIAS_AGRUPAR_POR = [
     'Vitaminas' => 'subgrupo',
 ];
 
+/**
+ * Categorías que, además del encabezado, tienen un tercer filtro en el
+ * sidebar (marca o grupo terapéutico, según CATEGORIAS_AGRUPAR_POR). Pedido
+ * del cliente: las cuatro primeras de Pharma; el resto se lista sin filtrar.
+ */
+const CATEGORIAS_CON_SUBFILTRO = ['Excipientes', 'APIs', 'Cápsulas', 'Material de empaque'];
+
 // Sólo para mostrar en inglés: lo que se guarda es siempre el valor en español.
 const CATEGORIAS_EN = [
     'Excipientes' => 'Excipients',

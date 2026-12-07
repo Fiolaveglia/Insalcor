@@ -116,28 +116,30 @@
     });
 
     /* ------------------  MOBILE MENU ------------------ */
-    var $w = $(window);
-    var $wWidth = $w.width();
-    var mobile_resolution_size = "1200";
     var $dropToggle = $("[data-toggle='dropdown']");
+    // El ancho se mide en cada click (no al cargar): si la ventana se achica
+    // o se gira la tablet después de cargar, el desplegable seguía en modo
+    // desktop y no abría. Mismo corte que el CSS del menú mobile (1198.98px).
+    var esMenuMobile = function() {
+        return window.matchMedia("(max-width: 1198.98px)").matches;
+    };
     $dropToggle.on("click", function(event) {
-        $(this).each(() => {
-            if ($wWidth <= mobile_resolution_size && $(this).attr('href') === '#') {
-                event.preventDefault();
-                event.stopPropagation();
-                $(this).parent().siblings().removeClass("show");
-                $(this).parent().toggleClass("show");
-            } else if ($wWidth <= mobile_resolution_size && !$(this).attr('href') !== '#') {
-                event.preventDefault();
-                event.stopPropagation();
-                $(this).parent().siblings().removeClass("show");
-                $(this).parent().toggleClass("show");
-                $(this).children('span').on('click', () => {
-                    window.location.href = $(this).attr('href');
-                })
-            }
-        })
-
+        if (!esMenuMobile()) {
+            return;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+        $(this).parent().siblings().removeClass("show");
+        $(this).parent().toggleClass("show");
+    });
+    // La flecha del menú mobile es un ::after del <li>: un click ahí cae en el
+    // <li>, no en el link. Lo tratamos igual que un click en el título.
+    $(".navbar-nav > li.has-dropdown").on("click", function(event) {
+        if (!esMenuMobile() || event.target !== this) {
+            return;
+        }
+        event.preventDefault();
+        $(this).children("[data-toggle='dropdown']").trigger("click");
     });
 
     /* ------------------ NAVBAR STICKY ------------------ */

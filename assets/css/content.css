@@ -477,54 +477,18 @@
   padding-top: 40px;
 }
 
-/* Filtro 2: país. Banderas entre las tarjetas de área y el título. */
-.pharma-paises-wrap {
-  text-align: center;
-  margin-bottom: 36px;
+/* Filtro de país en el sidebar (mismo estilo que las categorías) con
+   bandera chica delante del nombre, en lugar del guion. */
+.pharma-paises-filtro ul li a.pharma-pais:before {
+  display: none;
 }
-.pharma-paises__titulo {
-  font-weight: 700;
-  color: var(--global--color-heading);
-  margin-bottom: 14px;
-}
-.pharma-paises {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-.pharma-pais {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 18px;
-  border: 1px solid #e5e7ef;
-  border-radius: 12px;
-  background: #fff;
-  color: var(--global--color-heading);
-  font-weight: 700;
-  transition: border-color .2s, background-color .2s, color .2s;
-}
-.pharma-pais img {
-  width: 36px;
-  height: 24px;
+.pharma-paises-filtro .pharma-pais img {
+  width: 21px;
+  height: 14px;
+  margin-right: 10px;
   object-fit: cover;
-  border-radius: 3px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, .08);
-}
-.pharma-pais:hover {
-  border-color: var(--global--color-secondary);
-  color: var(--global--color-secondary);
-}
-.pharma-pais.is-active {
-  background: var(--global--color-secondary);
-  border-color: var(--global--color-secondary);
-  color: #fff;
-}
-.pharma-paises__estado {
-  margin: 12px 0 0;
-  font-size: 14px;
-  color: var(--global--color-body);
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .1);
 }
 
 /* Contacto, visible mientras se recorren los productos */
@@ -774,4 +738,171 @@
 /* Sin el relleno que se desliza al pasar el mouse por "Enviar" (.btn::before). */
 .consulta-modal .btn::before {
   display: none;
+}
+
+/* Home, "Áreas de negocio": la foto de cada tarjeta estaba posicionada en forma
+   absoluta, anclada al fondo de la tarjeta (bottom: -200px), y el botón se
+   corría con márgenes fijos (173px / 260px). Como el alto de la foto crece con
+   el ancho de la tarjeta, en pantallas anchas la foto subía y tapaba el texto.
+   Ahora todo va en orden normal: texto, foto y botón, sin superponerse. En
+   escritorio la foto se empuja hacia abajo para que las dos tarjetas queden
+   alineadas aunque un texto sea más largo que el otro. */
+#services-1 .service-panel .service-panel-holder {
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+}
+#services-1 .service-panel .service-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+#services-1 .service-panel .service-img {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  width: 100%;
+  margin-top: auto;
+}
+#services-1 .service-panel .service-desc {
+  margin-bottom: 24px;
+}
+#services-1 .service-more {
+  margin: 32px 40px 0;
+  padding-bottom: 40px;
+}
+#services-1 .service-more > a.btn {
+  margin: 0 !important;
+}
+@media (max-width: 767.98px) {
+  #services-1 .service-panel .service-panel-holder {
+    padding: 0 30px;
+  }
+  #services-1 .service-more {
+    margin: 28px 30px 0;
+    padding-bottom: 32px;
+    text-align: center;
+  }
+  #services-1 .service-card {
+    max-height: none;
+  }
+}
+
+/* Detalle de producto (página y modal).
+   Los botones traían margin:auto del tema y se repartían todo el ancho; ahora
+   van juntos, con 16px entre ellos. */
+.single-product .product-content .product-action {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.single-product .product-content .product-action .btn {
+  margin: 0;
+}
+/* El naranja es solo para "Ficha técnica": si el producto no tiene ficha,
+   "Consultar por este producto" queda primero y no debe tomar ese color. */
+.product-action a:first-child:not(.product-action__ficha) {
+  background-color: var(--global--color-secondary) !important;
+}
+/* Producto sin imagen: el texto ocupaba todo el ancho y arrancaba con 100px de
+   aire arriba (pensados para alinearlo con la foto). Se angosta y se centra. */
+.single-product .row:not(:has(.product-img)) > .col-12 {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.single-product .row:not(:has(.product-img)) .product-content {
+  padding-top: 24px;
+  text-align: center;
+}
+.single-product .row:not(:has(.product-img)) .product-action {
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+/* Listas en el texto de novedades, productos y tutoriales. El tema les saca
+   los números y las viñetas a los <li>, así que un listado se leía como
+   párrafos sueltos. Numeradas: número en un círculo azul. Con viñetas: punto
+   naranja. */
+.rich-content ol,
+.rich-content ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 24px;
+}
+.rich-content ol {
+  counter-reset: rc-item;
+}
+.rich-content ol > li,
+.rich-content ul > li {
+  position: relative;
+  padding-left: 44px;
+  margin-bottom: 14px;
+}
+.rich-content ol > li::before {
+  counter-increment: rc-item;
+  content: counter(rc-item);
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #0D1F61;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 28px;
+  text-align: center;
+}
+.rich-content ul > li {
+  padding-left: 24px;
+}
+.rich-content ul > li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.75em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #F47A3F;
+}
+/* El título de cada punto ("Higher production in...") en azul, para que se
+   distinga del texto (el tema lo dejaba en un gris más claro que el resto). */
+.rich-content li > strong:first-child {
+  color: #0D1F61;
+}
+
+/* Tercer filtro: marca / grupo terapéutico, anidado bajo la categoría activa */
+.pharma-categorias ul li:has(> .pharma-subfiltro) {
+  flex-wrap: wrap;
+}
+.pharma-categorias .pharma-subfiltro {
+  flex-basis: 100%;
+  margin: 4px 0 10px 22px;
+  padding-left: 12px;
+  border-left: 2px solid var(--global--color-gray-light);
+}
+.pharma-categorias .pharma-subfiltro li a {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.35;
+  padding: 5px 8px 5px 0;
+}
+.pharma-categorias .pharma-subfiltro li a:before {
+  width: 8px;
+}
+.pharma-categorias .pharma-subfiltro li a.is-active {
+  font-weight: 700;
+}
+/* Al pasar por la categoría madre no se resaltan todas las opciones */
+.pharma-categorias .pharma-subfiltro li:not(:hover) > a:not(.is-active) {
+  padding-left: 0;
+  color: var(--global--color-secondary);
+}
+.pharma-categorias .pharma-subfiltro li:not(:hover) > a:not(.is-active) + span {
+  background-color: #fff;
+  border-color: var(--global--color-gray-light);
+  color: var(--global--color-primary);
 }

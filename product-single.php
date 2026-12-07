@@ -174,10 +174,8 @@ if ($area === 'Nutricion Animal') {
                 <div class="product-category"><span><?= e(t('common.category')) ?>: <?= e(!empty($item['especies']) ? implode(', ', array_map('especie_label', $item['especies'])) : '—') ?></span></div>
                 <div class="product-desc rich-content"><?= $descripcion ?></div>
                 <div class="product-action">
-                  <?php if ($ficha): ?>
-                    <a class="btn btn--secondary btn-radius-right" href="<?= e($ficha) ?>" target="_blank" rel="noopener"><?= e(t('common.tech_sheet')) ?></a>
-                  <?php else: ?>
-                    <a class="btn btn--secondary btn-radius-right" href="#"><?= e(t('common.tech_sheet')) ?></a>
+                  <?php if ($ficha): /* sin ficha técnica cargada, no se muestra el botón */ ?>
+                    <a class="btn btn--secondary btn-radius-right product-action__ficha" href="<?= e($ficha) ?>" target="_blank" rel="noopener"><?= e(t('common.tech_sheet')) ?></a>
                   <?php endif; ?>
                   <a class="btn btn--secondary btn-radius-right" href="<?= e($contactHref) ?>"><?= e(t('common.inquire_product')) ?></a>
                 </div>
@@ -207,17 +205,17 @@ if ($area === 'Nutricion Animal') {
 
                   <h5 class="footer-title" data-i18n="footer.sections_title">SECCIONES PRINCIPALES</h5>
                   <ul class="footer-menu">
-                    <li><a href="/nosotros.html" data-i18n="footer.about">Nosotros</a></li>
-                    <li><a href="/nutricion-animal.php" data-i18n="footer.nutrition">Nutrición Animal</a></li>
-                    <li><a href="pharma-vetpharma.php" data-i18n="footer.pharma">Pharma</a></li>
-                    <li><a href="pharma-vetpharma.php" data-i18n="footer.vetpharma">VetPharma</a></li>
-                    <li><a href="/blog.php" data-i18n="footer.news">Novedades</a></li>
-                    <li><a href="/contact.html" data-i18n="footer.contact">Contacto</a></li>
+                    <li><a href="nosotros.html" data-i18n="footer.about">Nosotros</a></li>
+                    <li><a href="nutricion-animal.php" data-i18n="footer.nutrition">Nutrición Animal</a></li>
+                    <li><a href="pharma-vetpharma.php#segment-pharma" data-i18n="footer.pharma">Pharma</a></li>
+                    <li><a href="pharma-vetpharma.php#segment-vetpharma" data-i18n="footer.vetpharma">VetPharma</a></li>
+                    <li><a href="blog.php" data-i18n="footer.news">Novedades</a></li>
+                    <li><a href="contact.html" data-i18n="footer.contact">Contacto</a></li>
                   </ul>
                 </div>
               </div>
 
-              <!-- Columna centro: Nuestras oficinas -->
+              <!-- Columna centro: NUESTRAS OFICINAS -->
               <div class="col-md-8 col-lg-4 mb-4 mb-lg-0">
                 <div class="footer-widget offices-widget">
                   <h6 class="footer-title" data-i18n="footer.offices_title">NUESTRAS OFICINAS</h6>
@@ -329,9 +327,9 @@ if ($area === 'Nutricion Animal') {
               </div>
               <div class="col-md-6 text-md-right mt-2 mt-md-0">
                 <div class="footer-credits">
-                  <a href="https://www.watt.com.uy/">Watt</a>
+                  <a href="https://www.watt.com.uy/" target="_blank" rel="noopener">Watt</a>
                   <span class="credits-divider">|</span>
-                  <a href="https://www.linkedin.com/company/strawberry-web-design">Strawberry Web Design</a>
+                  <a href="https://www.linkedin.com/company/strawberry-web-design" target="_blank" rel="noopener">Strawberry Web Design</a>
                 </div>
               </div>
             </div>

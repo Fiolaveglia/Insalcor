@@ -28,6 +28,8 @@ const PRODUCTOS_COLUMNAS_NUEVAS = [
     'representada'       => "TEXT NOT NULL DEFAULT ''",
     'categoria'          => "TEXT NOT NULL DEFAULT ''",
     'subgrupo'           => "TEXT NOT NULL DEFAULT ''",
+    // Nombre comercial en inglés (la mayoría son marcas y no cambian).
+    'nombre_comercial_en' => "TEXT NOT NULL DEFAULT ''",
 ];
 
 /** DDL de `productos` en su forma actual (una ficha, N especies, N países). */

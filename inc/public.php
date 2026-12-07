@@ -938,12 +938,14 @@ function render_tutorial_card(array $item, string $detailBase): string
 const SEGMENTOS_PHARMA = ['Pharma' => 'pharma', 'VetPharma' => 'vetpharma', 'Suplementos' => 'suplementos'];
 
 /**
- * Filtros de la página de Pharma leídos del query string. El país se
- * comparte entre las tres áreas (es la misma persona eligiendo dónde está);
- * la categoría y la búsqueda sólo aplican al área de ?seg, porque las
- * categorías de Suplementos no son las de Pharma.
+ * Filtros de la página de Pharma leídos del query string. Todos (país,
+ * categoría, tercer filtro y búsqueda) aplican sólo al área de ?seg: están
+ * en el sidebar de cada área y se espera que cambien sólo esa lista.
  *
- * @return array{seg: string, pais: string, categoria: string, q: string}
+ * `grupo` es el tercer filtro (marca o grupo terapéutico) de las categorías
+ * de CATEGORIAS_CON_SUBFILTRO; PHARMA_GRUPO_OTROS elige los que no tienen.
+ *
+ * @return array{seg: string, pais: string, categoria: string, grupo: string, q: string}
  */
 function pharma_filtros(): array
 {
@@ -953,17 +955,29 @@ function pharma_filtros(): array
         'seg' => in_array($seg, SEGMENTOS_PHARMA, true) ? $seg : '',
         'pais' => in_array($pais, PAISES, true) ? $pais : '',
         'categoria' => trim((string) ($_GET['categoria'] ?? '')),
+        'grupo' => trim((string) ($_GET['grupo'] ?? '')),
         'q' => trim((string) ($_GET['q'] ?? '')),
     ];
+}
+
+/** Valor de ?grupo para los productos sin marca / grupo ("Otros"). */
+const PHARMA_GRUPO_OTROS = '_otros';
+
+/** Campo por el que filtra el tercer filtro en una categoría, o null si no tiene. */
+function subfiltro_campo(string $categoria): ?string
+{
+    return in_array($categoria, CATEGORIAS_CON_SUBFILTRO, true) ? (CATEGORIAS_AGRUPAR_POR[$categoria] ?? null) : null;
 }
 
 /** Los filtros que efectivamente aplican a un área. */
 function pharma_filtros_de(string $area, array $f): array
 {
     $esSuya = $f['seg'] === SEGMENTOS_PHARMA[$area];
+    $categoria = $esSuya && in_array($f['categoria'], CATEGORIAS_POR_AREA[$area], true) ? $f['categoria'] : '';
     return [
-        'pais' => $f['pais'],
-        'categoria' => $esSuya && in_array($f['categoria'], CATEGORIAS_POR_AREA[$area], true) ? $f['categoria'] : '',
+        'pais' => $esSuya ? $f['pais'] : '',
+        'categoria' => $categoria,
+        'grupo' => $categoria !== '' && subfiltro_campo($categoria) !== null ? ($f['grupo'] ?? '') : '',
         'q' => $esSuya ? $f['q'] : '',
     ];
 }
@@ -971,14 +985,19 @@ function pharma_filtros_de(string $area, array $f): array
 /**
  * URL de la página de Pharma con los filtros de un área cambiados.
  * $cambios: clave => valor ('' o null lo quita). Siempre termina en el ancla
- * del área, así al recargar se abre la misma área.
+ * del área, así al recargar se abre la misma área. Cambiar la categoría
+ * quita el tercer filtro: las marcas / grupos son de cada categoría.
  */
 function pharma_url(string $area, array $f, array $cambios): string
 {
+    if (array_key_exists('categoria', $cambios) && !array_key_exists('grupo', $cambios)) {
+        $cambios['grupo'] = '';
+    }
     $params = array_filter(array_merge([
         'seg' => SEGMENTOS_PHARMA[$area],
         'pais' => $f['pais'],
         'categoria' => $f['categoria'],
+        'grupo' => $f['grupo'] ?? '',
         'q' => $f['q'],
     ], $cambios), static fn ($v) => $v !== null && $v !== '');
     $qs = http_build_query($params);
@@ -987,7 +1006,8 @@ function pharma_url(string $area, array $f, array $cambios): string
 
 /**
  * Productos publicados de un área del catálogo Pharma, con sus países
- * (`paises`, separados por coma), filtrados por país / categoría / texto.
+ * (`paises`, separados por coma), filtrados por país / categoría / tercer
+ * filtro (marca o grupo terapéutico) / texto.
  * El texto se busca en nombre, nombre comercial, representada y subgrupo,
  * sin importar acentos (mismo criterio que el buscador del header).
  */
@@ -1006,6 +1026,17 @@ function pub_productos_pharma(string $area, array $f): array
     if ($f['categoria'] !== '') {
         $sql .= ' AND p.categoria = ?';
         $params[] = $f['categoria'];
+
+        // El nombre del campo sale de una constante, no del usuario.
+        $campo = subfiltro_campo($f['categoria']);
+        if ($campo !== null && ($f['grupo'] ?? '') !== '') {
+            if ($f['grupo'] === PHARMA_GRUPO_OTROS) {
+                $sql .= " AND trim(p.$campo) = ''";
+            } else {
+                $sql .= " AND trim(p.$campo) = ?";
+                $params[] = $f['grupo'];
+            }
+        }
     }
     if ($f['q'] !== '') {
         $campos = ['p.nombre', 'p.nombre_en', 'p.nombre_comercial', 'p.representada', 'p.subgrupo'];
@@ -1081,7 +1112,7 @@ function grupo_pharma_label(string $grupo): string
 function render_pharma_item(array $item, bool $mostrarComercial): string
 {
     $nombre = campo_i18n($item, 'nombre');
-    $comercial = trim((string) $item['nombre_comercial']);
+    $comercial = trim(campo_i18n($item, 'nombre_comercial'));
     $paises = array_filter(explode(',', (string) ($item['paises'] ?? '')));
     // Sólo lo que no figura ya como encabezado en la lista: la categoría y el
     // subgrupo siempre lo son, y la marca también en las categorías que se
@@ -1131,17 +1162,25 @@ function render_pharma_item(array $item, bool $mostrarComercial): string
     return $html;
 }
 
-/** Botones de país (banderas). Click en el país activo lo quita. */
-function render_pais_filter(string $area, array $f): string
+/**
+ * Filtro de país del sidebar: "Todos los países" + un renglón por país con
+ * bandera y cantidad (contada con el resto de los filtros activos). Mismo
+ * marcado que render_categoria_filter(); click en el país activo lo quita.
+ * $conteosPais: [país => n].
+ */
+function render_pais_filter(string $area, array $f, array $conteosPais): string
 {
-    $html = '<div class="pharma-paises" role="group" aria-label="' . e(t('pharma.country_title')) . '">';
+    $html = '<ul class="list-unstyled">'
+        . '<li><a' . ($f['pais'] === '' ? ' class="is-active"' : '') . ' href="' . e(pharma_url($area, $f, ['pais' => ''])) . '">'
+        . e(t('pharma.all_countries')) . '</a><span>' . (int) ($conteosPais[''] ?? 0) . '</span></li>';
     foreach (PAISES as $p) {
+        $n = $conteosPais[$p] ?? 0;
         $activo = $f['pais'] === $p;
-        $html .= '<a class="pharma-pais' . ($activo ? ' is-active' : '') . '" aria-pressed="' . ($activo ? 'true' : 'false') . '" href="'
-            . e(pharma_url($area, $f, ['pais' => $activo ? '' : $p]))
-            . '"><img src="https://flagcdn.com/' . PAISES_ISO[$p] . '.svg" alt="" width="36" height="24"/><span>' . e($p) . '</span></a>';
+        $html .= '<li' . ($n === 0 && !$activo ? ' class="is-empty"' : '') . '><a class="pharma-pais' . ($activo ? ' is-active' : '') . '"'
+            . ($activo ? ' aria-current="true"' : '') . ' href="' . e(pharma_url($area, $f, ['pais' => $activo ? '' : $p])) . '">'
+            . '<img src="https://flagcdn.com/' . PAISES_ISO[$p] . '.svg" alt="" width="21" height="14"/>' . e($p) . '</a><span>' . $n . '</span></li>';
     }
-    return $html . '</div>';
+    return $html . '</ul>';
 }
 
 /**
@@ -1149,7 +1188,7 @@ function render_pais_filter(string $area, array $f): string
  * búsqueda activos (así el número coincide con lo que se ve al elegirla).
  * Mismo marcado que render_filter_list().
  */
-function render_categoria_filter(string $area, array $f, array $conteos): string
+function render_categoria_filter(string $area, array $f, array $conteos, array $subconteos = []): string
 {
     $total = array_sum($conteos);
     $html = '<ul class="list-unstyled">'
@@ -1159,7 +1198,31 @@ function render_categoria_filter(string $area, array $f, array $conteos): string
         $n = $conteos[$cat] ?? 0;
         $activa = $f['categoria'] === $cat;
         $html .= '<li' . ($n === 0 && !$activa ? ' class="is-empty"' : '') . '><a' . ($activa ? ' class="is-active"' : '') . ' href="'
-            . e(pharma_url($area, $f, ['categoria' => $activa ? '' : $cat])) . '">' . e(categoria_label($cat)) . '</a><span>' . $n . '</span></li>';
+            . e(pharma_url($area, $f, ['categoria' => $activa ? '' : $cat])) . '">' . e(categoria_label($cat)) . '</a><span>' . $n . '</span>';
+        if ($activa && $subconteos) {
+            $html .= render_subfiltro($area, $f, $subconteos);
+        }
+        $html .= '</li>';
+    }
+    return $html . '</ul>';
+}
+
+/**
+ * Tercer filtro: marcas o grupos terapéuticos de la categoría elegida, con
+ * su cantidad. Va anidado bajo la categoría activa; click en el activo lo quita.
+ * $subconteos: [grupo => n], en el orden de agrupar_pharma().
+ */
+function render_subfiltro(string $area, array $f, array $subconteos): string
+{
+    $campo = subfiltro_campo($f['categoria']);
+    $titulo = t($campo === 'subgrupo' ? 'pharma.filter_group' : 'pharma.filter_brand');
+    $html = '<ul class="list-unstyled pharma-subfiltro" aria-label="' . e($titulo) . '">';
+    foreach ($subconteos as $grupo => $n) {
+        $valor = $grupo === "\u{FFFF}otros" ? PHARMA_GRUPO_OTROS : (string) $grupo;
+        $activo = $f['grupo'] === $valor;
+        $html .= '<li><a' . ($activo ? ' class="is-active" aria-current="true"' : '') . ' href="'
+            . e(pharma_url($area, $f, ['grupo' => $activo ? '' : $valor])) . '">'
+            . e(grupo_pharma_label((string) $grupo)) . '</a><span>' . $n . '</span></li>';
     }
     return $html . '</ul>';
 }
@@ -1178,6 +1241,23 @@ function render_catalogo_pharma(string $area, array $filtrosPagina): string
     // demás darían 0); si hay una elegida hace falta otra consulta.
     $sinCategoria = $f['categoria'] === '' ? $items : pub_productos_pharma($area, array_merge($f, ['categoria' => '']));
     $conteos = array_count_values(array_column($sinCategoria, 'categoria'));
+
+    // Cantidades por país: todo lo demás aplicado, sin el país. '' = total.
+    $sinPais = $f['pais'] === '' ? $items : pub_productos_pharma($area, array_merge($f, ['pais' => '']));
+    $conteosPais = ['' => count($sinPais)];
+    foreach ($sinPais as $it) {
+        foreach (array_filter(explode(',', (string) ($it['paises'] ?? ''))) as $p) {
+            $conteosPais[$p] = ($conteosPais[$p] ?? 0) + 1;
+        }
+    }
+
+    // Tercer filtro: cantidades por marca / grupo con todo lo demás aplicado
+    // menos el propio tercer filtro.
+    $subconteos = [];
+    if ($f['categoria'] !== '' && subfiltro_campo($f['categoria']) !== null) {
+        $sinGrupo = $f['grupo'] === '' ? $items : pub_productos_pharma($area, array_merge($f, ['grupo' => '']));
+        $subconteos = array_map('count', agrupar_pharma($area, $sinGrupo)[$f['categoria']] ?? []);
+    }
 
     $grupos = agrupar_pharma($area, $items);
     $slug = SEGMENTOS_PHARMA[$area];

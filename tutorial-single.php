@@ -165,7 +165,7 @@ $shareUrl = $item ? $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? '') . ($_SERVER[
                   <?php endif; ?>
 
                   <div class="article-detail-share">
-                    <span class="article-detail-share__label" data-i18n="Compartir">Compartir</span>
+                    <span class="article-detail-share__label" data-i18n="common.share">Compartir</span>
                     <a href="https://www.facebook.com/sharer/sharer.php?u=<?= urlencode($shareUrl) ?>" target="_blank" rel="noopener" aria-label="Compartir en Facebook" style="background-color: #0D1F61;"><i class="fab fa-facebook-f"></i></a>
                     <a href="https://twitter.com/intent/tweet?url=<?= urlencode($shareUrl) ?>&text=<?= urlencode($titulo) ?>" target="_blank" rel="noopener" aria-label="Compartir en X" style="background-color: #F47A3F;"><i class="fab fa-x-twitter"></i></a>
                     <a href="https://www.linkedin.com/sharing/share-offsite/?url=<?= urlencode($shareUrl) ?>" target="_blank" rel="noopener" aria-label="Compartir en LinkedIn" style="background-color: #3B6EB2;"><i class="fab fa-linkedin-in"></i></a>
@@ -199,17 +199,17 @@ $shareUrl = $item ? $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? '') . ($_SERVER[
 
                   <h5 class="footer-title" data-i18n="footer.sections_title">SECCIONES PRINCIPALES</h5>
                   <ul class="footer-menu">
-                    <li><a href="/nosotros.html" data-i18n="footer.about">Nosotros</a></li>
-                    <li><a href="/nutricion-animal.php" data-i18n="footer.nutrition">Nutrición Animal</a></li>
-                    <li><a href="pharma-vetpharma.php" data-i18n="footer.pharma">Pharma</a></li>
-                    <li><a href="pharma-vetpharma.php" data-i18n="footer.vetpharma">VetPharma</a></li>
-                    <li><a href="/blog.php" data-i18n="footer.news">Novedades</a></li>
-                    <li><a href="/contact.html" data-i18n="footer.contact">Contacto</a></li>
+                    <li><a href="nosotros.html" data-i18n="footer.about">Nosotros</a></li>
+                    <li><a href="nutricion-animal.php" data-i18n="footer.nutrition">Nutrición Animal</a></li>
+                    <li><a href="pharma-vetpharma.php#segment-pharma" data-i18n="footer.pharma">Pharma</a></li>
+                    <li><a href="pharma-vetpharma.php#segment-vetpharma" data-i18n="footer.vetpharma">VetPharma</a></li>
+                    <li><a href="blog.php" data-i18n="footer.news">Novedades</a></li>
+                    <li><a href="contact.html" data-i18n="footer.contact">Contacto</a></li>
                   </ul>
                 </div>
               </div>
 
-              <!-- Columna centro: Nuestras oficinas -->
+              <!-- Columna centro: NUESTRAS OFICINAS -->
               <div class="col-md-8 col-lg-4 mb-4 mb-lg-0">
                 <div class="footer-widget offices-widget">
                   <h6 class="footer-title" data-i18n="footer.offices_title">NUESTRAS OFICINAS</h6>
@@ -321,9 +321,9 @@ $shareUrl = $item ? $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? '') . ($_SERVER[
               </div>
               <div class="col-md-6 text-md-right mt-2 mt-md-0">
                 <div class="footer-credits">
-                  <a href="https://www.watt.com.uy/">Watt</a>
+                  <a href="https://www.watt.com.uy/" target="_blank" rel="noopener">Watt</a>
                   <span class="credits-divider">|</span>
-                  <a href="https://www.linkedin.com/company/strawberry-web-design">Strawberry Web Design</a>
+                  <a href="https://www.linkedin.com/company/strawberry-web-design" target="_blank" rel="noopener">Strawberry Web Design</a>
                 </div>
               </div>
             </div>

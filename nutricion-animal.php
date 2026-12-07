@@ -45,7 +45,7 @@ function render_nutricion_hero_slide(string $ruta, string $alt): string
 {
     ob_start(); ?>
             <div class="slide bg-overlay bg-overlay-dark-slider">
-              <div class="bg-section"><img src="<?= e($ruta) ?>" alt="<?= e($alt) ?>"/></div>
+              <div class="bg-section"><img src="<?= e($ruta) ?>" alt="<?= e(especie_label($alt)) ?>"/></div>
               <div class="container">
                 <div class="slide-content">
                   <div class="row">
@@ -58,7 +58,7 @@ function render_nutricion_hero_slide(string $ruta, string $alt): string
                       <p class="slide-desc" data-i18n="nutrition.hero_desc">Ofrecemos una línea completa de productos nutricionales desarrollados para cada especie animal, con respaldo técnico, calidad garantizada y asesoramiento especializado.</p>
                       <div class="slide-action">
                         <a class="btn btn--white btn-line btn-line-after btn-line-inversed" href="contact.html"> <span data-i18n="common.contact_us">Contactanos</span><span class="line"> <span></span></span></a>
-                        <a class="btn btn--transparent btn-line btn-line-after btn-line-inversed" href="nosotros.html"> <span data-i18n="common.about_us">Sobre Nosotros</span><span class="line"> <span></span></span></a>
+                        <a class="btn btn--transparent btn-line btn-line-after btn-line-inversed" href="nosotros.html"> <span data-i18n="common.about_us">Sobre nosotros</span><span class="line"> <span></span></span></a>
                       </div>
                     </div>
                   </div>
@@ -94,7 +94,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
     </script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Nutrición Animal – Insalcor</title>
+    <title><?= e(t('nutrition.page_title')) ?></title>
     <meta name="description" content="Insalcor ofrece soluciones integrales en insumos, seguridad industrial, limpieza, mantenimiento y servicios para empresas. Compromiso, calidad y atención personalizada.">
     <meta name="keywords" content="Insalcor, insumos industriales, seguridad industrial, limpieza, mantenimiento, equipos de protección personal, servicios empresariales, Uruguay">
     <meta name="author" content="Insalcor">
@@ -269,7 +269,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
                 <!-- Recent Products-->
                 <div class="widget widget-recent-products">
                   <div class="widget-title">
-                    <h5 data-i18n="shop.recent">Productos Recientes</h5>
+                    <h5 data-i18n="shop.recent">Productos recientes</h5>
                   </div>
                   <div class="widget-content">
                     <?php foreach ($recent as $item) { echo render_recent_product($item, $detailBase); } ?>
@@ -319,7 +319,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
         <div class="container">
           <div class="heading heading-6">
             <div class="row">
-               <h2 class="heading-title">Marcas que representamos</h2>
+               <h2 class="heading-title" data-i18n="pharma.brands_title"><?= e(t('pharma.brands_title')) ?></h2>
             </div>
             <!-- <div class="row">
               <div class="col-12 col-lg-5">
@@ -329,11 +329,11 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
           </div>
           <!-- PENDIENTE A ACTUALIZAR LAS MARCAS -->
           <div class="carousel owl-carousel carousel-continuo" data-slide="6" data-slide-rs="2" data-autoplay="true" data-nav="false" data-dots="false" data-space="30" data-loop="true" data-speed="600">
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/1.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/3.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/5.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/8.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/9.png" alt="Alianzas"/></div>
+            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/1.png" alt="<?= e(t('pharma.brands_title')) ?>"/></div>
+            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/3.png" alt="<?= e(t('pharma.brands_title')) ?>"/></div>
+            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/5.png" alt="<?= e(t('pharma.brands_title')) ?>"/></div>
+            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/8.png" alt="<?= e(t('pharma.brands_title')) ?>"/></div>
+            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/9.png" alt="<?= e(t('pharma.brands_title')) ?>"/></div>
  
           </div>
         </div>
@@ -348,7 +348,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
           <div class="row"> 
             <div class="col-12 col-lg-6 offset-lg-3">
               <div class="heading heading-7 text-center">
-                <h2 class="heading-title">Artículos y novedades recientes sobre <span class="color-segment">nutrición animal</span></h2>
+                <h2 class="heading-title"><?= t('nutrition.news_title_html') ?></h2>
               </div>
             </div>
           </div>
@@ -364,7 +364,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
           <?php endif; ?>
         </div>
         <!-- Button -->
-         <a class="btn btn--secondary btn-line btn-news" href="/blog.php">Ir a novedades</a>
+         <a class="btn btn--secondary btn-line btn-news" href="blog.php"><?= e(t('home.news_cta')) ?></a>
       </section>
 
 
@@ -480,7 +480,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
       <section class="team team-projects" id="teamProjects-2">
         <div class="carousel owl-carousel" data-slide="4" data-slide-rs="2" data-autoplay="true" data-nav="false" data-dots="false" data-space="0" data-loop="true" data-speed="800">
           <?php foreach ($heroSlides as $esp => $ruta): ?>
-          <div class="project" ><a class="img-gallery-item" href="<?= e($ruta) ?>" title="<?= e($esp) ?>" ></a><img src="<?= e($ruta) ?>" alt="<?= e($esp) ?>"/></div>
+          <div class="project" ><a class="img-gallery-item" href="<?= e($ruta) ?>" title="<?= e(especie_label($esp)) ?>" ></a><img src="<?= e($ruta) ?>" alt="<?= e(especie_label($esp)) ?>"/></div>
           <?php endforeach; ?>
         </div>
       </section>
@@ -523,17 +523,17 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
 
                   <h5 class="footer-title" data-i18n="footer.sections_title">SECCIONES PRINCIPALES</h5>
                   <ul class="footer-menu">
-                    <li><a href="#" data-i18n="footer.about">Nosotros</a></li>
-                    <li><a href="#" data-i18n="footer.nutrition">Nutrición Animal</a></li>
-                    <li><a href="#" data-i18n="footer.pharma">Pharma</a></li>
-                    <li><a href="#" data-i18n="footer.vetpharma">VetPharma</a></li>
-                    <li><a href="#" data-i18n="footer.news">Novedades</a></li>
-                    <li><a href="#" data-i18n="footer.contact">Contacto</a></li>
+                    <li><a href="nosotros.html" data-i18n="footer.about">Nosotros</a></li>
+                    <li><a href="nutricion-animal.php" data-i18n="footer.nutrition">Nutrición Animal</a></li>
+                    <li><a href="pharma-vetpharma.php#segment-pharma" data-i18n="footer.pharma">Pharma</a></li>
+                    <li><a href="pharma-vetpharma.php#segment-vetpharma" data-i18n="footer.vetpharma">VetPharma</a></li>
+                    <li><a href="blog.php" data-i18n="footer.news">Novedades</a></li>
+                    <li><a href="contact.html" data-i18n="footer.contact">Contacto</a></li>
                   </ul>
                 </div>
               </div>
 
-              <!-- Columna centro: Nuestras oficinas -->
+              <!-- Columna centro: NUESTRAS OFICINAS -->
               <div class="col-md-8 col-lg-4 mb-4 mb-lg-0">
                 <div class="footer-widget offices-widget">
                   <h6 class="footer-title" data-i18n="footer.offices_title">NUESTRAS OFICINAS</h6>
@@ -645,9 +645,9 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
               </div>
               <div class="col-md-6 text-md-right mt-2 mt-md-0">
                 <div class="footer-credits">
-                  <a href="#">Watt</a>
+                  <a href="https://www.watt.com.uy/" target="_blank" rel="noopener">Watt</a>
                   <span class="credits-divider">|</span>
-                  <a href="#">Strawberry Web Design</a>
+                  <a href="https://www.linkedin.com/company/strawberry-web-design" target="_blank" rel="noopener">Strawberry Web Design</a>
                 </div>
               </div>
             </div>

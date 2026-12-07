@@ -15,7 +15,7 @@ $vetNoticias = $recentNoticias;
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Pharma y VetPharma – Insalcor</title>
+    <title><?= e(t('pharma.page_title')) ?></title>
     <meta name="description" content="Insalcor ofrece soluciones integrales en insumos, seguridad industrial, limpieza, mantenimiento y servicios para empresas. Compromiso, calidad y atención personalizada.">
     <meta name="keywords" content="Insalcor, insumos industriales, seguridad industrial, limpieza, mantenimiento, equipos de protección personal, servicios empresariales, Uruguay">
     <meta name="author" content="Insalcor">
@@ -260,7 +260,7 @@ $vetNoticias = $recentNoticias;
           <div class="row"> 
             <div class="col-12 col-lg-6 offset-lg-3">
               <div class="heading heading-7 text-center">
-                <h2 class="heading-title">Artículos y novedades recientes sobre <span class="color-segment">VetPharma</span></h2>
+                <h2 class="heading-title"><?= t('vetpharma.news_title_html') ?></h2>
               </div>
             </div>
           </div>
@@ -336,17 +336,17 @@ $vetNoticias = $recentNoticias;
 
                   <h5 class="footer-title" data-i18n="footer.sections_title">SECCIONES PRINCIPALES</h5>
                   <ul class="footer-menu">
-                    <li><a href="#" data-i18n="footer.about">Nosotros</a></li>
-                    <li><a href="#" data-i18n="footer.nutrition">Nutrición Animal</a></li>
-                    <li><a href="#" data-i18n="footer.pharma">Pharma</a></li>
-                    <li><a href="#" data-i18n="footer.vetpharma">VetPharma</a></li>
-                    <li><a href="#" data-i18n="footer.news">Novedades</a></li>
-                    <li><a href="#" data-i18n="footer.contact">Contacto</a></li>
+                    <li><a href="nosotros.html" data-i18n="footer.about">Nosotros</a></li>
+                    <li><a href="nutricion-animal.php" data-i18n="footer.nutrition">Nutrición Animal</a></li>
+                    <li><a href="pharma-vetpharma.php#segment-pharma" data-i18n="footer.pharma">Pharma</a></li>
+                    <li><a href="pharma-vetpharma.php#segment-vetpharma" data-i18n="footer.vetpharma">VetPharma</a></li>
+                    <li><a href="blog.php" data-i18n="footer.news">Novedades</a></li>
+                    <li><a href="contact.html" data-i18n="footer.contact">Contacto</a></li>
                   </ul>
                 </div>
               </div>
 
-              <!-- Columna centro: Nuestras oficinas -->
+              <!-- Columna centro: NUESTRAS OFICINAS -->
               <div class="col-md-8 col-lg-4 mb-4 mb-lg-0">
                 <div class="footer-widget offices-widget">
                   <h6 class="footer-title" data-i18n="footer.offices_title">NUESTRAS OFICINAS</h6>
@@ -458,9 +458,9 @@ $vetNoticias = $recentNoticias;
               </div>
               <div class="col-md-6 text-md-right mt-2 mt-md-0">
                 <div class="footer-credits">
-                  <a href="#">Watt</a>
+                  <a href="https://www.watt.com.uy/" target="_blank" rel="noopener">Watt</a>
                   <span class="credits-divider">|</span>
-                  <a href="#">Strawberry Web Design</a>
+                  <a href="https://www.linkedin.com/company/strawberry-web-design" target="_blank" rel="noopener">Strawberry Web Design</a>
                 </div>
               </div>
             </div>

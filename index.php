@@ -332,7 +332,7 @@ $noticiasCarrusel = count($noticias) >= 3;
               <!-- Uruguay -->
               <div class="office-item">
                 <h6 class="office-country">
-                  <img src="https://flagcdn.com/uy.svg" class="flag-icon" alt="Uruguay">URUGUAY</h6>
+                  <img src="https://flagcdn.com/uy.svg" class="flag-icon" alt="Uruguay">Uruguay</h6>
                 <ul class="office-list">
                   <li><i class="fas fa-map-marker-alt"></i>Ruta 1 (vieja), Km. 34<br>Ciudad del Plata - San José, Uruguay</li>
                   <!-- <li><i class="fas fa-envelope"></i>info@insalcor.com.uy</li>
@@ -345,7 +345,7 @@ $noticiasCarrusel = count($noticias) >= 3;
               <!-- Argentina -->
               <div class="office-item">
                 <h6 class="office-country">
-                  <img src="https://flagcdn.com/ar.svg" class="flag-icon" alt="Argentina"> ARGENTINA</h6>
+                  <img src="https://flagcdn.com/ar.svg" class="flag-icon" alt="Argentina"> Argentina</h6>
                 <ul class="office-list">
                   <li><i class="fas fa-map-marker-alt"></i>Luis Sullivan 3224<br>B1618DVU Buenos Aires, Argentina</li>
                   <!-- <li><i class="fas fa-envelope"></i>leandro.galatro@insalcor.com</li>
@@ -358,7 +358,7 @@ $noticiasCarrusel = count($noticias) >= 3;
               <!-- Paraguay -->
               <div class="office-item">
                 <h6 class="office-country"> 
-                  <img src="https://flagcdn.com/py.svg" class="flag-icon" alt="Paraguay">PARAGUAY</h6>
+                  <img src="https://flagcdn.com/py.svg" class="flag-icon" alt="Paraguay">Paraguay</h6>
                 <ul class="office-list">
                   <li><i class="fas fa-map-marker-alt"></i>San Francisco 457 e/España y De la Fuente<br>Asunción, Paraguay</li>
                 </ul>
@@ -458,17 +458,17 @@ $noticiasCarrusel = count($noticias) >= 3;
 
                   <h5 class="footer-title" data-i18n="footer.sections_title">SECCIONES PRINCIPALES</h5>
                   <ul class="footer-menu">
-                    <li><a href="/nosotros.html" data-i18n="footer.about">Nosotros</a></li>
-                    <li><a href="/nutricion-animal.php" data-i18n="footer.nutrition">Nutrición Animal</a></li>
-                    <li><a href="pharma-vetpharma.php" data-i18n="footer.pharma">Pharma</a></li>
-                    <li><a href="pharma-vetpharma.php" data-i18n="footer.vetpharma">VetPharma</a></li>
-                    <li><a href="/blog.php" data-i18n="footer.news">Novedades</a></li>
-                    <li><a href="/contact.html" data-i18n="footer.contact">Contacto</a></li>
+                    <li><a href="nosotros.html" data-i18n="footer.about">Nosotros</a></li>
+                    <li><a href="nutricion-animal.php" data-i18n="footer.nutrition">Nutrición Animal</a></li>
+                    <li><a href="pharma-vetpharma.php#segment-pharma" data-i18n="footer.pharma">Pharma</a></li>
+                    <li><a href="pharma-vetpharma.php#segment-vetpharma" data-i18n="footer.vetpharma">VetPharma</a></li>
+                    <li><a href="blog.php" data-i18n="footer.news">Novedades</a></li>
+                    <li><a href="contact.html" data-i18n="footer.contact">Contacto</a></li>
                   </ul>
                 </div>
               </div>
 
-              <!-- Columna centro: Nuestras oficinas -->
+              <!-- Columna centro: NUESTRAS OFICINAS -->
               <div class="col-md-8 col-lg-4 mb-4 mb-lg-0">
                 <div class="footer-widget offices-widget">
                   <h6 class="footer-title" data-i18n="footer.offices_title">NUESTRAS OFICINAS</h6>
@@ -601,9 +601,9 @@ $noticiasCarrusel = count($noticias) >= 3;
               </div>
               <div class="col-md-6 text-md-right mt-2 mt-md-0">
                 <div class="footer-credits">
-                  <a href="https://www.watt.com.uy/">Watt</a>
+                  <a href="https://www.watt.com.uy/" target="_blank" rel="noopener">Watt</a>
                   <span class="credits-divider">|</span>
-                  <a href="https://www.linkedin.com/company/strawberry-web-design">Strawberry Web Design</a>
+                  <a href="https://www.linkedin.com/company/strawberry-web-design" target="_blank" rel="noopener">Strawberry Web Design</a>
                 </div>
               </div>
             </div>

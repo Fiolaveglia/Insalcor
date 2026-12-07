@@ -44,7 +44,7 @@ if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
 i18n_begin();
 
 // Paginado: cada sección lleva su propio número de página, igual que en blog.php.
-$productosPorPagina = 9;
+$productosPorPagina = 12; // 4 por fila en desktop, 3 en tablet, 2 en mobile: filas completas
 $paginaProductos = current_page('page_productos');
 $productosPagina = array_slice($productos, ($paginaProductos - 1) * $productosPorPagina, $productosPorPagina);
 
@@ -68,6 +68,7 @@ $noticiasPagina = array_slice($noticias, ($paginaNoticias - 1) * $noticiasPorPag
     <link href="assets/css/vendor.min.css" rel="stylesheet"/>
     <link href="assets/css/style.css" rel="stylesheet"/>
     <link href="assets/css/search.css" rel="stylesheet"/>
+    <link href="assets/css/content.css" rel="stylesheet"/>
     <link href="assets/css/spacing.css" rel="stylesheet"/>
   </head>
   
@@ -300,17 +301,17 @@ $noticiasPagina = array_slice($noticias, ($paginaNoticias - 1) * $noticiasPorPag
 
                   <h5 class="footer-title" data-i18n="footer.sections_title">SECCIONES PRINCIPALES</h5>
                   <ul class="footer-menu">
-                    <li><a href="/nosotros.html" data-i18n="footer.about">Nosotros</a></li>
-                    <li><a href="/nutricion-animal.php" data-i18n="footer.nutrition">Nutrición Animal</a></li>
-                    <li><a href="pharma-vetpharma.php" data-i18n="footer.pharma">Pharma</a></li>
-                    <li><a href="pharma-vetpharma.php" data-i18n="footer.vetpharma">VetPharma</a></li>
-                    <li><a href="/blog.php" data-i18n="footer.news">Novedades</a></li>
-                    <li><a href="/contact.html" data-i18n="footer.contact">Contacto</a></li>
+                    <li><a href="nosotros.html" data-i18n="footer.about">Nosotros</a></li>
+                    <li><a href="nutricion-animal.php" data-i18n="footer.nutrition">Nutrición Animal</a></li>
+                    <li><a href="pharma-vetpharma.php#segment-pharma" data-i18n="footer.pharma">Pharma</a></li>
+                    <li><a href="pharma-vetpharma.php#segment-vetpharma" data-i18n="footer.vetpharma">VetPharma</a></li>
+                    <li><a href="blog.php" data-i18n="footer.news">Novedades</a></li>
+                    <li><a href="contact.html" data-i18n="footer.contact">Contacto</a></li>
                   </ul>
                 </div>
               </div>
 
-              <!-- Columna centro: Nuestras oficinas -->
+              <!-- Columna centro: NUESTRAS OFICINAS -->
               <div class="col-md-8 col-lg-4 mb-4 mb-lg-0">
                 <div class="footer-widget offices-widget">
                   <h6 class="footer-title" data-i18n="footer.offices_title">NUESTRAS OFICINAS</h6>
@@ -422,9 +423,9 @@ $noticiasPagina = array_slice($noticias, ($paginaNoticias - 1) * $noticiasPorPag
               </div>
               <div class="col-md-6 text-md-right mt-2 mt-md-0">
                 <div class="footer-credits">
-                  <a href="https://www.watt.com.uy/">Watt</a>
+                  <a href="https://www.watt.com.uy/" target="_blank" rel="noopener">Watt</a>
                   <span class="credits-divider">|</span>
-                  <a href="https://www.linkedin.com/company/strawberry-web-design">Strawberry Web Design</a>
+                  <a href="https://www.linkedin.com/company/strawberry-web-design" target="_blank" rel="noopener">Strawberry Web Design</a>
                 </div>
               </div>
             </div>

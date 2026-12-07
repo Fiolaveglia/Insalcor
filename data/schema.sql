@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS productos (
   --                    los APIs, tipo de vitamina). Se validan en PHP, no con
   --                    CHECK, para sumar categorías sin reconstruir la tabla.
   nombre_comercial TEXT NOT NULL DEFAULT '',
+  nombre_comercial_en TEXT NOT NULL DEFAULT '',
   representada TEXT NOT NULL DEFAULT '',
   categoria TEXT NOT NULL DEFAULT '',
   subgrupo TEXT NOT NULL DEFAULT '',

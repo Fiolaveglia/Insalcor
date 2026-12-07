@@ -160,3 +160,27 @@ section.blog .owl-carousel:not(:has(.owl-item.cloned)) .owl-stage {
   position: relative;
   left: 15px;
 }
+
+/* Títulos y botones en tipo oración (solo la primera letra en mayúscula).
+   El tema los pasaba a MAYÚSCULAS (títulos del footer, países) o les ponía
+   mayúscula a cada palabra ("Ver Más", "Consultar Por Este Producto"). Ahora
+   se muestran tal como están escritos. */
+h1, h2, h3, h4, h5, h6,
+[class*="title"],
+.slide-headline,
+.office-country,
+.breadcrumb-item,
+.btn {
+  text-transform: none !important;
+}
+/* Excepción: los títulos y los países del footer siguen en MAYÚSCULAS. */
+footer .footer-title,
+footer .office-country {
+  text-transform: uppercase !important;
+}
+
+/* Home – áreas de negocio: imágenes con la misma altura */
+.service-card .service-img img{width:100%;aspect-ratio:3/2;height:auto!important;object-fit:cover}
+
+/* Títulos: repartir las líneas para evitar una palabra sola en la última */
+h1,h2,h3,.heading-title,.hero-title{text-wrap:balance}
