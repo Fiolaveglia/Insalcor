@@ -7,6 +7,10 @@ $area = 'Nutricion Animal';
 $filters = active_filters();
 $productos = pub_productos($area, $filters);
 $recent = array_slice($productos, 0, 3);
+// En la grilla van primero los productos con foto (se ve mejor que una
+// página llena de tarjetas con el logo); dentro de cada grupo se mantiene el
+// orden de siempre (usort es estable). "Productos recientes" no cambia.
+usort($productos, static fn ($a, $b) => (trim((string) $a['imagen']) === '') <=> (trim((string) $b['imagen']) === ''));
 $especieOptions = especie_options();
 $noticias = array_slice(pub_noticias(), 0, 3);
 

@@ -156,6 +156,11 @@ if ($area === 'Nutricion Animal') {
           <?php if ($item):
               $img = asset($item['imagen']);
               $ficha = $item['ficha_tecnica'] ? asset($item['ficha_tecnica']) : '';
+              // Ruta cargada pero el PDF no está en el servidor (subida que
+              // falló, archivo borrado): sin botón, en vez de un link muerto.
+              if ($ficha !== '' && !preg_match('#^https?://#i', $ficha) && !is_file(__DIR__ . '/' . $ficha)) {
+                  $ficha = '';
+              }
           ?>
           <div class="row">
             <?php if ($img): ?>

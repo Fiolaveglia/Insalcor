@@ -63,7 +63,7 @@ section.products-grid {  /* Buscar: productos */
 /* Grillas de tarjetas (Novedades, Buscar): cada tarjeta ya trae 40px de
    margen abajo, así que la sección lleva 40px menos para no sumar aire. */
 section.blog-grid:not(#blog-2):has(.blog-entry),
-section.products-grid:has(.product-item) {
+section.products-grid:has(.pcard) {
   padding-bottom: max(0px, calc(var(--section-space) - 40px)) !important;
 }
 
@@ -184,3 +184,54 @@ footer .office-country {
 
 /* Títulos: repartir las líneas para evitar una palabra sola en la última */
 h1,h2,h3,.heading-title,.hero-title{text-wrap:balance}
+
+/* Menú mobile. El tema fija el menú en 900px para desktop, pero la regla
+   también aplicaba en mobile: cada fila medía 900px y la flecha de "Áreas
+   de negocio" quedaba fuera de la pantalla, así que no se notaba que se
+   desplegaba. Además se marca el desplegable abierto. */
+@media (max-width: 1198.98px) {
+  #navbarContent .navbar-nav {
+    width: 100%;
+  }
+  .header .navbar .has-dropdown::after {
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free";
+    font-weight: 900;
+    border-radius: 4px;
+  }
+  .header .navbar .has-dropdown.show > .dropdown-toggle {
+    color: var(--global--color-primary);
+  }
+  .header .navbar .has-dropdown.show > .dropdown-menu {
+    margin: 6px 0 10px;
+    padding: 6px 0 6px 14px !important;
+    border-top: 0 !important;
+    border-left: 2px solid var(--global--color-primary-light, #bedeeb);
+    background: #f6f9fc;
+  }
+}
+
+/* Paginado: flecha "Anterior" (el ícono de la derecha, girado) */
+.pagination .pagination-prev i {
+  display: inline-block;
+  transform: rotate(180deg);
+}
+
+/* Header desktop: el menú del tema mide 900px fijos. Entre 1200 y ~1350px
+   de ancho no entraba junto al logo, el buscador y el idioma, y el logo se
+   achicaba sólo a lo ancho (quedaba aplastado). El logo ya no se achica y
+   el menú ocupa el espacio que queda, hasta 900px. */
+.header .navbar .navbar-brand {
+  flex-shrink: 0;
+}
+.header .navbar .navbar-brand img {
+  width: auto;
+  max-width: none;
+}
+@media (min-width: 1200px) {
+  #navbarContent .navbar-nav {
+    width: auto;
+    flex: 1 1 auto;
+    max-width: 900px;
+    min-width: 0;
+  }
+}

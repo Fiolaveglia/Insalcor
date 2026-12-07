@@ -661,53 +661,45 @@ function producto_url(array $item, string $detailBase = 'product-single.php'): s
     return $detailBase . '?id=' . (int) $item['id'];
 }
 
+/**
+ * Tarjeta de producto (Nutrición Animal y buscador), estilo tienda online:
+ * todo dentro de un borde, foto arriba, nombre, un dato secundario y el
+ * botón "Ver detalle" siempre visible abajo (igual en mobile y desktop).
+ * Foto, nombre y botón llevan al producto.
+ */
 function render_product_card(array $item, string $detailBase): string
 {
     $img = asset($item['imagen']);
-    $href = producto_url($item, $detailBase);
+    $href = e(producto_url($item, $detailBase));
     $nombre = e(campo_i18n($item, 'nombre'));
     // Los del catálogo Pharma no tienen detalle para el modal: navegan a su
-    // página, y muestran área · categoría (en el buscador aparecen junto a
-    // los de Nutrición y el mismo compuesto puede estar en Pharma y VetPharma).
+    // página. Debajo del nombre: área · categoría para Pharma (en el
+    // buscador el mismo compuesto puede estar en Pharma y VetPharma) y las
+    // especies para Nutrición.
     $esPharma = isset(SEGMENTOS_PHARMA[$item['area_negocio'] ?? '']);
     $abrir = $esPharma ? '' : ' js-open-product';
-    $sub = $esPharma
-        ? '<div class="product-category"><span>' . e(implode(' · ', array_filter([
+    $meta = $esPharma
+        ? implode(' · ', array_filter([
             area_label((string) $item['area_negocio']),
             categoria_label((string) ($item['categoria'] ?? '')),
-        ]))) . '</span></div>'
-        : '';
+        ]))
+        : implode(', ', array_map('especie_label', $item['especies'] ?? producto_especies((int) $item['id'])));
 
-    if ($img) {
-        return '
-      <div class="col-12 col-md-6 col-lg-4" data-product-card>
-        <div class="product-item">
-          <div class="product-img">
-            <img src="' . e($img) . '" alt="' . $nombre . '"/>
-            <a class="ver-detalle' . $abrir . '" href="' . e($href) . '"><i class="fas fa-eye"></i> ' . e(t('common.view_details')) . '</a>
-            <div class="badge"></div>
-          </div>
-          <div class="product-content">
-            <div class="product-title"><a class="' . trim($abrir) . '" href="' . e($href) . '">' . $nombre . '</a></div>' . $sub . '
-          </div>
-        </div>
-      </div>';
-    }
+    // Sin foto: el isotipo de Insalcor en gris, para que la caja no quede vacía.
+    $foto = $img
+        ? '<img src="' . e($img) . '" alt="' . $nombre . '" loading="lazy"/>'
+        : '<img class="pcard__placeholder" src="assets/images/logo/logo-mobile.png" alt=""/>';
 
-    // Sin imagen cargada: nada de foto genérica. Se mantiene la misma
-    // estructura que la card con foto (caja 3:4 arriba, título abajo) para
-    // que el nombre quede siempre a la misma altura en toda la grilla; en la
-    // caja vacía va el botón de Ver detalle, siempre visible.
     return '
-      <div class="col-12 col-md-6 col-lg-4" data-product-card>
-        <div class="product-item product-item--no-image">
-          <div class="product-img product-img--empty">
-            <a class="btn btn--secondary btn-sm' . $abrir . '" href="' . e($href) . '"><i class="fas fa-eye"></i> ' . e(t('common.view_details')) . '</a>
+      <div class="col-12 col-md-6 col-lg-4 d-flex" data-product-card>
+        <article class="pcard' . ($img ? '' : ' pcard--no-image') . '">
+          <a class="pcard__img' . $abrir . '" href="' . $href . '" tabindex="-1" aria-hidden="true">' . $foto . '</a>
+          <div class="pcard__body">
+            <h3 class="pcard__title"><a class="' . trim($abrir) . '" href="' . $href . '">' . $nombre . '</a></h3>'
+            . ($meta !== '' ? '<p class="pcard__meta">' . e($meta) . '</p>' : '') . '
+            <a class="btn btn--secondary pcard__btn' . $abrir . '" href="' . $href . '"><i class="fas fa-eye"></i> ' . e(t('common.view_details')) . '</a>
           </div>
-          <div class="product-content">
-            <div class="product-title"><a class="' . trim($abrir) . '" href="' . e($href) . '">' . $nombre . '</a></div>' . $sub . '
-          </div>
-        </div>
+        </article>
       </div>';
 }
 
@@ -801,13 +793,18 @@ function render_pagination(int $totalItems, int $perPage, int $page, string $par
     }
     $page = max(1, min($page, $totalPages));
 
-    // Cuántos números de página se muestran a la vez (además de "Siguiente").
+    // Cuántos números de página se muestran a la vez (además de las flechas).
     // La ventana se desliza para mantener la página actual visible.
     $ventana = 4;
     $inicio = max(1, min($page - intdiv($ventana - 1, 2), $totalPages - $ventana + 1));
     $fin = min($totalPages, $inicio + $ventana - 1);
 
     $html = '<div class="row"><div class="col-12 clearfix text--center"><ul class="pagination">';
+    // "Anterior": la fuente de íconos del tema sólo trae la flecha a la
+    // derecha, así que se usa la misma girada (ver .pagination-prev).
+    if ($page > 1) {
+        $html .= '<li><a class="pagination-prev" href="' . e(page_url($page - 1, $param)) . '" aria-label="Previous"><i class="icon-arrow-right"></i></a></li>';
+    }
     for ($i = $inicio; $i <= $fin; $i++) {
         $cls = $i === $page ? ' class="current"' : '';
         $html .= '<li><a' . $cls . ' href="' . e(page_url($i, $param)) . '">' . $i . '</a></li>';

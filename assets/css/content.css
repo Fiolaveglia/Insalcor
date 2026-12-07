@@ -84,34 +84,6 @@
 .blog-entry .entry-more {
   margin-top: auto;
 }
-/* Todas las imágenes de producto de la grilla (Nutrición Animal, Pharma,
-   VetPharma) del mismo tamaño, recortadas parejo. Rectangular vertical
-   (más alta que ancha), porque las fotos de producto son bolsas/cajas
-   paradas: con una proporción más ancha (4:3) quedaban cortadas feo. */
-.product-item .product-img {
-  aspect-ratio: 3 / 4;
-}
-.product-item .product-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Producto sin imagen cargada: en lugar de la foto, una caja vacía con la
-   misma proporción (3:4) y el botón de Ver detalle siempre visible. El
-   título queda debajo, igual que en las cards con foto. */
-.product-item .product-img.product-img--empty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #e5e7ef;
-  background: #fafbfc;
-}
-.product-img--empty .btn {
-  font-size: 13px;
-  padding: 10px 18px;
-}
-
 /* Widget "productos recientes" (sidebar) sin imagen: al no renderizarse
    el <div class="product-img">, el título queda solo, alineado a la
    izquierda del widget sin necesitar ningún ajuste extra. */
@@ -905,4 +877,108 @@
   background-color: #fff;
   border-color: var(--global--color-gray-light);
   color: var(--global--color-primary);
+}
+
+/* ------------------------------------------------------------------
+   Tarjeta de producto (Nutrición Animal y buscador), estilo tienda
+   online: todo dentro de un borde, foto arriba, nombre, dato secundario
+   y botón "Ver detalle" siempre visible abajo. Los botones quedan
+   alineados en cada fila aunque los nombres tengan distinto largo.
+   ------------------------------------------------------------------ */
+[data-product-card] {
+  margin-bottom: 30px;
+}
+.pcard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #e5e7ef;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.pcard:hover {
+  border-color: #c7cde0;
+  box-shadow: 0 8px 24px rgba(13, 31, 97, .08);
+}
+.pcard__img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  background: #f7f8fa;
+  overflow: hidden;
+}
+.pcard__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 16px;
+  transition: transform .4s ease;
+}
+.pcard:hover .pcard__img img:not(.pcard__placeholder) {
+  transform: scale(1.05);
+}
+.pcard__img .pcard__placeholder {
+  width: 35%;
+  height: auto;
+  padding: 0;
+  filter: grayscale(1);
+  opacity: .15;
+}
+.pcard__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 20px 20px;
+  text-align: left;
+}
+.pcard__title {
+  margin: 0 0 6px;
+  font-family: var(--global--font-body);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  /* Hasta 2 líneas; el alto fijo alinea el resto de la tarjeta */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 52px;
+}
+.pcard__title a {
+  color: var(--global--color-heading);
+}
+.pcard__title a:hover {
+  color: var(--global--color-primary);
+}
+.pcard__meta {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--global--color-body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pcard__btn {
+  margin-top: auto;
+  width: 100%;
+  height: 46px;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+/* Nutrición en mobile: la fila de tarjetas quedaba corrida a la izquierda
+   (12px de un lado y 36px del otro); así queda alineada con el sidebar. */
+@media (max-width: 767.98px) {
+  #shop .row:has(> [data-product-card]) {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
 }

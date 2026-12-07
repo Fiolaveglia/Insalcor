@@ -754,6 +754,33 @@ $(".slider-carousel").each(function() {
                 // ocurrió, así que se hace a mano una vez visible.
                 setTimeout(function(){ destino.scrollIntoView({block: 'center'}); }, 300);
             }
+
+            // Links a #segment-… estando ya en esta página (ej. Pharma /
+            // VetPharma del footer): sólo cambia el #, la página no se recarga
+            // y el área no cambiaba. Se abre el área y se baja a las tarjetas.
+            // Se escucha el click (no sólo hashchange) porque si el # ya era
+            // ése —ej. se cambió de área con las tarjetas— no hay hashchange.
+            function irASegmento(hash){
+                var el = null;
+                try { el = hash ? document.querySelector(hash) : null; } catch (e) {}
+                if (!el || !el.classList.contains('segment-content')) return false;
+                showSegment(hash);
+                var switcher = document.getElementById('segment-switch');
+                (switcher || el).scrollIntoView({behavior: 'smooth', block: 'start'});
+                return true;
+            }
+            document.addEventListener('click', function(e){
+                var a = e.target.closest('a[href*="#segment-"]');
+                if (!a) return;
+                var url = new URL(a.getAttribute('href'), location.href);
+                if (url.pathname !== location.pathname || url.search !== location.search) return;
+                if (irASegmento(url.hash)) {
+                    e.preventDefault();
+                    if (location.hash !== url.hash) history.pushState(null, '', url.hash);
+                }
+            });
+            window.addEventListener('hashchange', function(){ irASegmento(location.hash); });
+            window.addEventListener('popstate', function(){ irASegmento(location.hash); });
         })();
 
 
