@@ -305,3 +305,99 @@ h1,h2,h3,.heading-title,.hero-title{text-wrap:balance}
   .noticias-areas { margin-bottom: 30px; }
   .noticias-areas__tab { padding: 7px 14px; font-size: 14px; }
 }
+
+/* Nosotros > Ventajas competitivas: el 3er bloque ("Plataforma logística
+   eficiente") era verde (#ADC438), un color que no aparece en el resto de la
+   web. Pasa a un naranja claro, de la misma familia que el 1er bloque
+   (#F47A3F) pero más suave para que se distingan. */
+.ventajas-panel:nth-child(3) {
+  background-color: #F68F4F;
+}
+/* Al pasar el mouse el tema le pone una sombra al bloque interno, que es más
+   bajo que la columna de color: abajo quedaba una franja más oscura. */
+.ventajas-panel .process-panel:hover {
+  -webkit-box-shadow: none;
+  box-shadow: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Legibilidad en celular (feedback: "la letra es un poco chica").
+   El texto principal ya está en 16px o más; acá se suben los textos
+   secundarios que el tema deja entre 11 y 15px. Sólo en pantallas chicas:
+   en desktop todo queda igual.
+--------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  /* Párrafos de servicios (home), contacto, ficha de producto, novedades */
+  .service-desc p,
+  .service-desc b,
+  .contact-body .card-desc,
+  .product-desc p,
+  .entry-bio p,
+  .blog-entry .entry-bio p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* Datos de contacto (teléfonos, direcciones) en la página y en el footer */
+  .info span,
+  .office-list li {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .office-country,
+  h6.office-country {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .footer .footer-widget li a,
+  footer .footer-widget li a {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  footer .mb-0 span,
+  .footer-credits,
+  .footer-credits a,
+  .insalcor-footer-bottom .footer-credits,
+  .insalcor-footer-bottom .footer-credits a {
+    font-size: 13px;
+  }
+
+  /* Catálogo Pharma / VetPharma / Suplementos */
+  .pharma-item__nombre { font-size: 16px; line-height: 1.4; }
+  .pharma-item__extra { font-size: 15px; }
+  .pharma-item__meta { font-size: 14px; }
+  .pharma-item__paises span { font-size: 15px; }
+  .pharma-item__paises .pharma-chip { font-size: 14px; }
+  .pharma-item__text .btn { font-size: 15px; }
+  .pharma-grupo__titulo span { font-size: 15px; }
+
+  /* Tarjetas de producto y listados */
+  .pcard__meta { font-size: 16px; }
+  .pcard__btn { font-size: 15px; }
+  .products-show p,
+  .shop-options .products-show p { font-size: 15px; }
+
+  /* Novedades: categoría, breadcrumb y datos del artículo */
+  .entry-category a,
+  .blog-entry .entry-meta .entry-category a { font-size: 14px; }
+  .article-detail-breadcrumb li,
+  .article-detail-breadcrumb a { font-size: 14px; }
+  .article-detail-meta span { font-size: 15px; }
+}
+
+/* Botón blanco (ej. "Contactanos" por WhatsApp en Contacto): con :focus o
+   :active el tema pone el texto en blanco, pero el relleno de color sólo
+   aparece con :hover. Al tocarlo en el celular (o al volver de WhatsApp) el
+   botón quedaba en foco: texto blanco sobre fondo blanco, invisible.
+   Ahora el fondo se rellena siempre que el texto se pone blanco, y un foco
+   que no es de teclado no cambia los colores. */
+.btn--white:hover,
+.btn--white:focus-visible {
+  background-color: var(--global--color-secondary);
+  color: var(--global--color-white);
+}
+.btn--white:focus:not(:hover):not(:focus-visible),
+.btn--white:active:not(:hover) {
+  background-color: var(--global--color-white);
+  color: var(--global--color-primary);
+}
