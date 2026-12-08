@@ -3,7 +3,13 @@ require __DIR__ . '/inc/public.php';
 i18n_begin();
 
 $detailBase = 'blog-single.php';
-$noticias = pub_noticias();
+$todasNoticias = pub_noticias();
+// Filtro por área (?area=Pharma). Un valor que no es un área se ignora.
+$areaNoticias = area_canonica((string) ($_GET['area'] ?? '')) ?? '';
+$noticias = $areaNoticias === '' ? $todasNoticias : array_values(array_filter(
+    $todasNoticias,
+    static fn ($n) => area_canonica((string) $n['categoria']) === $areaNoticias
+));
 $tutorialDetailBase = 'tutorial-single.php';
 $tutoriales = pub_tutoriales();
 
@@ -151,6 +157,7 @@ $tutorialesPagina = array_slice($tutoriales, ($paginaTutoriales - 1) * $tutorial
               </div>
             </div>
           </div>
+          <div id="novedades"><?= render_noticias_area_filter($todasNoticias, $areaNoticias) ?></div>
           <div class="row">
             <?php if ($noticiasPagina) {
                 foreach ($noticiasPagina as $item) { echo render_noticia_card($item, $detailBase); }

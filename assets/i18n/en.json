@@ -31,6 +31,8 @@
   "common.category": "Category",
   "common.tech_sheet": "Technical sheet",
   "common.inquire_product": "Inquire about this product",
+  "blog.filter_area": "Filter news by area",
+  "blog.all_areas": "All",
   "blog.title": "News and updates",
   "blog.hero_title": "Blog & news",
   "blog.hero_desc": "Find technical content, institutional updates and practical tutorials",

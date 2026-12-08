@@ -816,6 +816,50 @@ function render_pagination(int $totalItems, int $perPage, int $page, string $par
     return $html;
 }
 /**
+ * Pestañas "Todas · Nutrición Animal · Pharma · ..." arriba de las novedades.
+ *
+ * Siempre se muestran todas las áreas (AREAS), con su cantidad de novedades
+ * publicadas, aunque sea 0. Las novedades sin área (o con una categoría vieja
+ * que no es un área) sólo salen en "Todas".
+ *
+ * @param array  $noticias Todas las novedades publicadas (sin filtrar).
+ * @param string $activa   Área elegida (valor de AREAS) o '' para "Todas".
+ */
+function render_noticias_area_filter(array $noticias, string $activa): string
+{
+    $conteos = array_fill_keys(AREAS, 0);
+    foreach ($noticias as $n) {
+        $area = area_canonica((string) ($n['categoria'] ?? ''));
+        if ($area !== null) {
+            $conteos[$area]++;
+        }
+    }
+
+    $url = static function (string $area): string {
+        $params = $_GET;
+        unset($params['page']);
+        if ($area === '') {
+            unset($params['area']);
+        } else {
+            $params['area'] = $area;
+        }
+        $qs = http_build_query($params);
+        return strtok($_SERVER['REQUEST_URI'], '?') . ($qs ? '?' . $qs : '') . '#novedades';
+    };
+    $tab = static function (string $href, string $label, int $n, bool $on): string {
+        return '<li><a class="noticias-areas__tab' . ($on ? ' is-active' : '') . '" href="' . e($href) . '"'
+            . ($on ? ' aria-current="page"' : '') . '>' . e($label) . ' <span>(' . $n . ')</span></a></li>';
+    };
+
+    $html = '<nav class="noticias-areas" aria-label="' . e(t('blog.filter_area')) . '"><ul>';
+    $html .= $tab($url(''), t('blog.all_areas'), count($noticias), $activa === '');
+    foreach ($conteos as $area => $n) {
+        $html .= $tab($url($area), area_label($area), $n, $activa === $area);
+    }
+    return $html . '</ul></nav>';
+}
+
+/**
  * A single noticia formatted as an owl-carousel slide, matching the
  * "Artículos y Novedades Recientes" markup on the area pages.
  */
