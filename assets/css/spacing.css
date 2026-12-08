@@ -401,3 +401,20 @@ h1,h2,h3,.heading-title,.hero-title{text-wrap:balance}
   background-color: var(--global--color-white);
   color: var(--global--color-primary);
 }
+
+/* Logos de marcas Pharma (.alliance--pharma), en la página de Pharma y en
+   "Alianzas" de la home: misma caja para todos, sin importar el tamaño del
+   archivo. (Antes estaba en un <style> de pharma-vetpharma.php.) */
+.alliance--pharma { height: 90px; display: flex; align-items: center; justify-content: center; }
+.alliance--pharma img { width: auto !important; max-width: 85%; max-height: 50px; object-fit: contain; }
+.alliance--pharma img[src*="/4.png"] { max-width: 100%; max-height: 90px; }
+/* Mingtai: el archivo original (7.png) tenía mucho blanco alrededor y el logo
+   se veía diminuto; mingtai.png es el mismo logo recortado. */
+.alliance--pharma img[src$="mingtai.png"] { max-width: 100%; max-height: 60px; }
+.alliance--pharma img[src$="sensient.svg"] { max-height: 110px; }
+.alliance--pharma img[src$="alteqo.png"] { max-height: 80px; }
+/* Logos blancos: se muestran sobre una placa oscura para que se lean */
+.alliance--pharma img.logo-claro { background: #a9aeb6; padding: 12px 14px; border-radius: 8px; box-sizing: content-box; max-width: 75%; }
+/* Carrusel de logos: los de Nutrición (130px) y los de Pharma (caja de 90px)
+   quedan centrados en la misma línea en vez de alineados arriba. */
+.carousel-continuo .owl-stage { display: flex; align-items: center; }

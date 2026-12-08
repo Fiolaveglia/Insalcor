@@ -99,7 +99,7 @@ $tutorialesPagina = array_slice($tutoriales, ($paginaTutoriales - 1) * $tutorial
               <li class="nav-item has-dropdown"><a class="dropdown-toggle" href="#"
                   data-toggle="dropdown"><span data-i18n="nav.business">ÁREAS DE NEGOCIO</span></a>
                 <ul class="dropdown-menu">
-                  <li class="nav-item"><a href="nutricion-animal.php"><span data-i18n="nav.nutrition">Nutrición</span></a></li>
+                  <li class="nav-item"><a href="nutricion-animal.php"><span data-i18n="nav.nutrition">Nutrición Animal</span></a></li>
                   <li class="nav-item"><a href="pharma-vetpharma.php"><span data-i18n="nav.pharma">Pharma, VetPharma y Suplementos</span></a></li>
           
                 </ul>
@@ -258,6 +258,10 @@ $tutorialesPagina = array_slice($tutoriales, ($paginaTutoriales - 1) * $tutorial
                         <i class="fas fa-map-marker-alt"></i>
                         Ruta 1 (vieja), Km. 34<br>
                         Ciudad del Plata - San José, Uruguay
+                      </li>
+                      <li>
+                        <i class="fas fa-envelope"></i>
+                        info@insalcor.com.uy
                       </li>
                     </ul>
                   </div>

@@ -27,14 +27,7 @@ $vetNoticias = $recentNoticias;
     <link href="assets/css/search.css" rel="stylesheet"/>
     <link href="assets/css/content.css" rel="stylesheet"/>
     <style>
-      /* Logos de marcas Pharma: misma caja para todos, sin importar el tamaño del archivo */
-      .alliance--pharma { height: 90px; display: flex; align-items: center; justify-content: center; }
-      .alliance--pharma img { width: auto !important; max-width: 85%; max-height: 50px; object-fit: contain; }
-      .alliance--pharma img[src*="/4.png"], .alliance--pharma img[src*="/7.png"] { max-width: 100%; max-height: 90px; }
-      .alliance--pharma img[src$="sensient.svg"] { max-height: 110px; }
-      .alliance--pharma img[src$="alteqo.png"] { max-height: 80px; }
-      /* Logos blancos: se muestran sobre una placa oscura para que se lean */
-      .alliance--pharma img.logo-claro { background: #a9aeb6; padding: 12px 14px; border-radius: 8px; box-sizing: content-box; max-width: 75%; }
+      /* Estilos de los logos de marcas (.alliance--pharma): en spacing.css, compartidos con la home */
     </style>
     <link href="assets/css/spacing.css" rel="stylesheet"/>
   </head>
@@ -95,7 +88,7 @@ $vetNoticias = $recentNoticias;
               <li class="nav-item has-dropdown active" ><a class="dropdown-toggle" href="#"
                   data-toggle="dropdown"><span data-i18n="nav.business">ÁREAS DE NEGOCIO</span></a>
                 <ul class="dropdown-menu">
-                  <li class="nav-item"><a href="nutricion-animal.php"><span data-i18n="nav.nutrition">Nutrición</span></a></li>
+                  <li class="nav-item"><a href="nutricion-animal.php"><span data-i18n="nav.nutrition">Nutrición Animal</span></a></li>
                   <li class="nav-item"><a href="pharma-vetpharma.php"><span data-i18n="nav.pharma">Pharma, VetPharma y Suplementos</span></a></li>
           
                 </ul>
@@ -208,7 +201,7 @@ $vetNoticias = $recentNoticias;
           <!-- PENDIENTE A ACTUALIZAR LAS MARCAS Pharma -->
           <div class="carousel owl-carousel carousel-continuo" data-slide="6" data-slide-rs="2" data-autoplay="true" data-nav="false" data-dots="false" data-space="30" data-loop="true" data-speed="600">
             <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/4.png" alt="Clariant"/></div>
-            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/7.png" alt="Mingtai Chemical"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/mingtai.png" alt="Mingtai Chemical"/></div>
             <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/fr%20chem.png" alt="FR Chem"/></div>
             <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/alteqo.png" alt="Alteqo"/></div>
             <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/asprius.png" alt="Asprius"/></div>
@@ -362,6 +355,10 @@ $vetNoticias = $recentNoticias;
                         <i class="fas fa-map-marker-alt"></i>
                         Ruta 1 (vieja), Km. 34<br>
                         Ciudad del Plata - San José, Uruguay
+                      </li>
+                      <li>
+                        <i class="fas fa-envelope"></i>
+                        info@insalcor.com.uy
                       </li>
                     </ul>
                   </div>

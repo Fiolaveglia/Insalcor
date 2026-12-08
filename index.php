@@ -91,7 +91,7 @@ $noticiasCarrusel = count($noticias) >= 3;
               <li class="nav-item has-dropdown"><a class="dropdown-toggle" href="#"
                   data-toggle="dropdown"><span data-i18n="nav.business">ÁREAS DE NEGOCIO</span></a>
                 <ul class="dropdown-menu">
-                  <li class="nav-item"><a href="nutricion-animal.php"><span data-i18n="nav.nutrition">Nutrición</span></a></li>
+                  <li class="nav-item"><a href="nutricion-animal.php"><span data-i18n="nav.nutrition">Nutrición Animal</span></a></li>
                   <li class="nav-item"><a href="pharma-vetpharma.php"><span data-i18n="nav.pharma">Pharma, VetPharma y Suplementos</span></a></li>
           
                 </ul>
@@ -247,14 +247,22 @@ $noticiasCarrusel = count($noticias) >= 3;
             </div>
           </div>
           <div class="carousel owl-carousel carousel-continuo" data-slide="6" data-slide-rs="2" data-autoplay="true" data-nav="false" data-dots="false" data-space="30" data-loop="true" data-speed="600">
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/1.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/3.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/4.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/5.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/6.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/7.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/8.png" alt="Alianzas"/></div>
-            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/9.png" alt="Alianzas"/></div>
+            <!-- Nutrición Animal -->
+            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/1.png" alt="Arm &amp; Hammer"/></div>
+            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/3.png" alt="Brouwer"/></div>
+            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/5.png" alt="Farmabase"/></div>
+            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/8.png" alt="Norel"/></div>
+            <div class="alliance"><img class="img-fluid" src="assets/images/alliances/9.png" alt="Trouw Nutrition"/></div>
+            <!-- Pharma (mismos logos y estilos que en pharma-vetpharma.php) -->
+            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/4.png" alt="Clariant"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/mingtai.png" alt="Mingtai Chemical"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/fr%20chem.png" alt="FR Chem"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/alteqo.png" alt="Alteqo"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/asprius.png" alt="Asprius"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/ingredion.png" alt="Ingredion"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/nnb-nutrition-logo-black-on-white.webp" alt="NNB Nutrition"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid logo-claro" src="assets/images/alliances/pharma/oxerra.png" alt="Oxerra"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/sensient.svg" alt="Sensient"/></div>
  
           </div>
         </div>
@@ -485,11 +493,11 @@ $noticiasCarrusel = count($noticias) >= 3;
                         Ruta 1 (vieja), Km. 34<br>
                         Ciudad del Plata - San José, Uruguay
                       </li>
-                      <!--
                       <li>
                         <i class="fas fa-envelope"></i>
                         info@insalcor.com.uy
                       </li>
+                      <!--
                       <li>
                         <i class="fas fa-phone-alt"></i>
                         (+598) 2304 2031 | 2347 7875
