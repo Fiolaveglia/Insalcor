@@ -235,3 +235,31 @@ h1,h2,h3,.heading-title,.hero-title{text-wrap:balance}
     min-width: 0;
   }
 }
+
+/* Header desktop más bajo: la barra del menú medía 105px de alto; ahora
+   80px (logo, menú, buscador e idioma quedan centrados igual). */
+@media (min-width: 1200px) {
+  .header.header-topbar .navbar {
+    min-height: 80px;
+  }
+  .header.header-topbar .navbar .navbar-nav > li > a {
+    line-height: 80px;
+  }
+  /* Buscador + idioma: el tema les fija 105px de alto */
+  .header .navbar .module-holder {
+    height: 80px;
+  }
+  /* El tema reserva 155px para el header (barra superior + menú) aunque no hay
+     barra superior: en las páginas sin foto de portada (detalle de novedad /
+     tutorial) quedaba una franja blanca debajo del menú. Ahora ocupa solo la
+     barra, y las portadas que se meten por debajo del header suben 75px menos
+     (-125px en vez de -200px), así quedan exactamente donde estaban. */
+  .header.header-topbar {
+    height: 80px;
+  }
+  .header-topbar + .page-title,
+  .header-topbar + .hero,
+  .header-topbar + .slider {
+    margin-top: -125px;
+  }
+}

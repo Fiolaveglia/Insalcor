@@ -63,15 +63,17 @@
   );
 }
 
-/* En mobile el texto pasa a quedar centrado (lo hace style.css), así que
-   acá cambiamos a un scrim tipo viñeta en vez del degradé horizontal. */
+/* En mobile el texto pasa a quedar centrado (lo hace style.css), encima del
+   pasto seco y del laboratorio, que son casi blancos. La viñeta anterior era
+   más clara justo en el centro (0.32) y el título no se leía; ahora el velo es
+   parejo y bastante oscuro en toda la zona del texto. */
 @media screen and (max-width: 991.98px) {
   .bg-section-mosaic::before {
-    background: radial-gradient(
-      120% 100% at 50% 42%,
-      rgba(9, 14, 40, 0.32) 0%,
-      rgba(9, 14, 40, 0.68) 55%,
-      rgba(9, 14, 40, 0.85) 100%
-    );
+    background: rgba(9, 14, 40, 0.72);
+  }
+  #slider-2 .slide-content .slide-headline,
+  #slider-2 .slide-content h1,
+  #slider-2 .slide-content p {
+    text-shadow: 0 2px 12px rgba(9, 14, 40, 0.55);
   }
 }

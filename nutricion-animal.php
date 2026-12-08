@@ -112,6 +112,36 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
     <style>
       /* Hero de Nutrición Animal: baja la foto para que el header no la tape */
       .slider-nutricion { padding-top: 190px; }
+      /* Desktop: la barra del header mide 80px (spacing.css); la sección arranca
+         45px por encima de la página (margin-top -200px del tema), así que con
+         125px la foto empieza justo debajo de la barra, sin franja blanca. */
+      @media (min-width: 1200px) {
+        .slider-nutricion { padding-top: 125px; }
+      }
+      /* Legibilidad del texto blanco: el velo del tema era casi transparente
+         (opacity .15) y el texto caía sobre cielo y pasto seco, muy claros.
+         Desktop: degradé desde la izquierda, donde está el texto. */
+      .slider-nutricion .slide.bg-overlay-dark-slider::before {
+        opacity: 1;
+        background-image: linear-gradient(90deg,
+          rgba(9, 14, 40, 0.68) 0%,
+          rgba(9, 14, 40, 0.45) 50%,
+          rgba(9, 14, 40, 0.12) 100%);
+      }
+      .slider-nutricion .slide-content .slide-headline,
+      .slider-nutricion .slide-content .slide-desc,
+      .slider-nutricion .slide-content p {
+        text-shadow: 0 2px 12px rgba(9, 14, 40, 0.5);
+      }
+      /* Mobile/tablet: el texto va abajo y centrado, ocupando todo el ancho. */
+      @media (max-width: 991.98px) {
+        .slider-nutricion .slide.bg-overlay-dark-slider::before {
+          background-image: linear-gradient(180deg,
+            rgba(9, 14, 40, 0.2) 0%,
+            rgba(9, 14, 40, 0.6) 40%,
+            rgba(9, 14, 40, 0.78) 100%);
+        }
+      }
       /* Galería inferior: todas las fotos con la misma altura */
       #teamProjects-2 .project img { width: 100%; height: 320px; object-fit: cover; }
       /* Altura máxima del hero: 700px (el tema lo deja en 800px o automático). */
