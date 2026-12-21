@@ -889,3 +889,35 @@ $(".slider-carousel").each(function() {
 
 
 }(jQuery));
+/* Links de contenido en pestaña nueva (pedido del cliente: botones como
+   "Conocenos", "Ver más", tarjetas, productos y novedades). Se decide al hacer
+   click, así cubre también lo que se carga después (resultados de búsqueda).
+   Quedan en la misma pestaña: menú y footer, filtros, paginación, idioma,
+   migas de pan y "Volver", anclas de la misma página, galerías y los botones que abren un modal. */
+(function () {
+    "use strict";
+    var EXCLUIR = [
+        ".header", "header", "footer", ".footer",
+        ".sidebar", ".noticias-areas", ".pagination", ".breadcrumb",
+        ".segment-card", ".shop-options", ".pharma-categoria__titulo",
+        ".article-detail-breadcrumb", ".article-detail-back",
+        ".module-language", ".img-gallery-item", ".img-popup", ".js-consultar",
+        "[data-toggle]", "[data-bs-toggle]", "[data-same-tab]"
+    ].join(",");
+
+    document.addEventListener("click", function (e) {
+        var link = e.target.closest && e.target.closest("a[href]");
+        if (!link || link.target || link.hasAttribute("download")) return;
+        if (link.closest(EXCLUIR)) return;
+
+        var href = link.getAttribute("href").trim();
+        if (!href || href.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(href)) return;
+
+        // Ancla dentro de la misma página (ej. pagina.php#seccion).
+        var url = new URL(link.href, location.href);
+        if (url.hash && url.origin === location.origin && url.pathname === location.pathname && url.search === location.search) return;
+
+        link.target = "_blank";
+        link.rel = ((link.rel || "") + " noopener").trim();
+    }, true);
+})();
