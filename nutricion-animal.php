@@ -20,13 +20,13 @@ $noticias = array_slice(pub_noticias(), 0, 3);
 // especie (sin tilde). Si falta alguna, simplemente no aparece.
 $heroDir = 'assets/images/heros/nutricion-animal/';
 $heroPorEspecie = [
-    'Ganadería' => 'Ganaderia.png',
-    'Lechería'  => 'Lecheria.png',
-    'Aves'      => 'Aves.png',
-    'Porcinos'  => 'Porcinos.png',
-    'Mascotas'  => 'Mascotas.png',
-    'Equinos'   => 'Equinos.png',
-    'Ovinos'    => 'Ovinos.png',
+    'Ganadería' => 'Ganaderia.webp',
+    'Lechería'  => 'Lecheria.webp',
+    'Aves'      => 'Aves.webp',
+    'Porcinos'  => 'Porcinos.webp',
+    'Mascotas'  => 'Mascotas.webp',
+    'Equinos'   => 'Equinos.webp',
+    'Ovinos'    => 'Ovinos.webp',
 ];
 $heroSlides = [];
 foreach ($heroPorEspecie as $esp => $archivo) {
@@ -99,8 +99,8 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e(t('nutrition.page_title')) ?></title>
-    <meta name="description" content="Insalcor ofrece soluciones integrales en insumos, seguridad industrial, limpieza, mantenimiento y servicios para empresas. Compromiso, calidad y atención personalizada.">
-    <meta name="keywords" content="Insalcor, insumos industriales, seguridad industrial, limpieza, mantenimiento, equipos de protección personal, servicios empresariales, Uruguay">
+    <meta name="description" content="<?= e(t('nutrition.meta_desc')) ?>">
+    <meta name="keywords" content="<?= e(t('nutrition.meta_keywords')) ?>">
     <meta name="author" content="Insalcor">
     <link href="./assets/images/favicon/favicon.ico" rel="icon"/>
     <link rel="preconnect" href="https://fonts.gstatic.com"/>
@@ -411,7 +411,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
       <!-- COMENTADO MONETANEAMENTE -->
       <!-- Ultimas novedades  -->
       <!-- <section class="blog blog-grid blog-grid-3" id="blog-2">
-        <div class="bg-section"> <img src="assets/images/background/pattern.png" alt="background"/></div>
+        <div class="bg-section"> <img src="assets/images/background/pattern.webp" alt="background"/></div>
 
         <div class="container">
           <div class="row"> 
@@ -430,7 +430,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
                   <div class="entry-date">
                     <div class="entry-content"><span class="day">20</span><span class="month">ene</span><span class="year">2025</span></div>
                   </div>
-                    <a href="blog-single-sidebar.html"><img src="assets/images/blog/grid/1.jpg" alt="Título de noticia"/></a>
+                    <a href="blog-single-sidebar.html"><img src="assets/images/blog/grid/1.webp" alt="Título de noticia"/></a>
                 </div>
                 <div class="entry-content">
                   <div class="entry-meta">
@@ -456,7 +456,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
                   <div class="entry-date">
                     <div class="entry-content"><span class="day">20</span><span class="month">ene</span><span class="year">2025</span></div>
                   </div>
-                    <a href="blog-single-sidebar.html"><img src="assets/images/blog/grid/1.jpg" alt="Título de noticia"/></a>
+                    <a href="blog-single-sidebar.html"><img src="assets/images/blog/grid/1.webp" alt="Título de noticia"/></a>
                 </div>
                 <div class="entry-content">
                   <div class="entry-meta">
@@ -482,7 +482,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
                   <div class="entry-date">
                     <div class="entry-content"><span class="day">20</span><span class="month">ene</span><span class="year">2025</span></div>
                   </div>
-                    <a href="blog-single-sidebar.html"><img src="assets/images/blog/grid/1.jpg" alt="Título de noticia"/></a>
+                    <a href="blog-single-sidebar.html"><img src="assets/images/blog/grid/1.webp" alt="Título de noticia"/></a>
                 </div>
                 <div class="entry-content">
                   <div class="entry-meta">
@@ -521,7 +521,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
 
       <!-- CTA Section como en el diseño -->
       <section class="cta cta-5" id="cta-5">
-        <div class="bg-section"> <img src="assets/images/background/wavy-pattern.png" alt="background"/></div>
+        <div class="bg-section"> <img src="assets/images/background/wavy-pattern.webp" alt="background"/></div>
           <div class="container">
           <div class="row align-items-center mb-60">
             <div class="col-12 col-lg-5">
@@ -723,4 +723,4 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
     <script src="assets/js/i18n.js"></script>
     <script src="assets/js/search.js"></script>
 </body>
-</html>
+</html>

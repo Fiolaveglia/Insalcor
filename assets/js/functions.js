@@ -33,8 +33,9 @@
     "use strict";
     /* ------------------  LOADING SCREEN ------------------ */
 
-    $(window).on("load", function() {
-        $(".preloader").fadeOut(5000);
+    // Se saca apenas está el contenido. Antes esperaba el evento "load" y la
+    // página quedaba tapada hasta que bajaba la última foto.
+    $(function() {
         $(".preloader").remove();
     });
 

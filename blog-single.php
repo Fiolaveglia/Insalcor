@@ -136,7 +136,7 @@ $shareUrl = $item ? $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? '') . ($_SERVER[
               <?php endif; ?>
 
               <?php if ($item):
-                  $img = asset($item['imagen']);
+                  $img = asset_foto($item['imagen']);
               ?>
               <article class="blog-entry blog-single" style="padding:0;overflow:hidden">
                 <?php if ($img): ?>

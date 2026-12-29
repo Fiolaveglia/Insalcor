@@ -11,3 +11,19 @@ RewriteRule ^en/(.*)$ /$1 [R=301,L]
 <Files ".env*">
     Require all denied
 </Files>
+
+# Compresión de textos
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+# Caché del navegador: fotos y fuentes una semana. CSS y JS se revalidan
+# siempre, así un cambio de diseño se ve enseguida.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(webp|png|jpe?g|gif|svg|ico|woff2?|ttf|eot)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+    <FilesMatch "\.(css|js|json)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>

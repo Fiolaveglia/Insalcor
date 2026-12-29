@@ -257,6 +257,21 @@ function asset(?string $path): string
     return ltrim($path, '/');
 }
 
+/**
+ * Como asset(), pero para mostrar una foto: si al lado del original hay una
+ * versión liviana (mismo nombre, extensión .webp) devuelve esa. El original
+ * no se toca y en la base se sigue guardando su ruta.
+ */
+function asset_foto(?string $path): string
+{
+    $url = asset($path);
+    if ($url === '' || !preg_match('#^(?:uploads|assets)/[^?]+\.(?:png|jpe?g)$#i', $url)) {
+        return $url;
+    }
+    $webp = preg_replace('#\.\w+$#', '.webp', $url);
+    return is_file(dirname(__DIR__) . '/' . $webp) ? $webp : $url;
+}
+
 /* ------------------------------------------------------------ date parts */
 
 const I18N_MONTHS = [
@@ -419,17 +434,20 @@ function normalizar_texto(?string $texto): string
 
 /**
  * Expresión SQL que normaliza una columna igual que normalizar_texto().
- * Se arma con lower() + replace() anidados en vez de registrar una función
- * SQL propia porque PDO::sqliteCreateFunction() está deprecada desde PHP 8.5.
- * Los literales son constantes del código, nunca entrada del usuario.
+ *
+ * Usa la propia normalizar_texto() registrada como función de SQLite. Anidar
+ * un replace() por cada acento superaba el límite del parser en algunas
+ * versiones de SQLite ("parser stack overflow") y el buscador daba error 500.
  */
 function sql_normalizado(string $columna): string
 {
-    $expr = 'lower(' . $columna . ')';
-    foreach (TEXTO_ACENTOS as $con => $sin) {
-        $expr = "replace($expr, '$con', '$sin')";
+    static $registrada = false;
+    if (!$registrada) {
+        // @: PHP 8.5 marca este método como obsoleto, pero sigue funcionando.
+        @db()->sqliteCreateFunction('normalizar_texto', 'normalizar_texto', 1);
+        $registrada = true;
     }
-    return $expr;
+    return "normalizar_texto($columna)";
 }
 
 /**
@@ -669,7 +687,7 @@ function producto_url(array $item, string $detailBase = 'product-single.php'): s
  */
 function render_product_card(array $item, string $detailBase): string
 {
-    $img = asset($item['imagen']);
+    $img = asset_foto($item['imagen']);
     $href = e(producto_url($item, $detailBase));
     $nombre = e(campo_i18n($item, 'nombre'));
     // Los del catálogo Pharma no tienen detalle para el modal: navegan a su
@@ -705,14 +723,14 @@ function render_product_card(array $item, string $detailBase): string
 
 function render_recent_product(array $item, string $detailBase): string
 {
-    $img = asset($item['imagen']);
+    $img = asset_foto($item['imagen']);
     $href = $detailBase . '?id=' . (int) $item['id'];
     $nombre = e(campo_i18n($item, 'nombre'));
 
     if ($img) {
         return '
         <div class="product">
-          <div class="product-img"><img src="' . e($img) . '" alt="' . $nombre . '"/></div>
+          <div class="product-img"><img src="' . e($img) . '" alt="' . $nombre . '" loading="lazy"/></div>
           <div class="product-desc"><div class="product-title"><a class="js-open-product" href="' . e($href) . '">' . $nombre . '</a></div></div>
         </div>';
     }
@@ -866,7 +884,7 @@ function render_noticias_area_filter(array $noticias, string $activa): string
 function render_noticia_slide(array $item, string $detailBase): string
 {
     $d = date_parts($item['published_at'] ?: $item['created_at']);
-    $img = asset($item['imagen']) ?: asset('assets/images/blog/grid/1.jpg');
+    $img = asset_foto($item['imagen']) ?: asset('assets/images/blog/grid/1.jpg');
     $href = $detailBase . '?id=' . (int) $item['id'];
     $titulo = e(campo_i18n($item, 'titulo'));
     return '
@@ -876,7 +894,7 @@ function render_noticia_slide(array $item, string $detailBase): string
                   <div class="entry-date">
                     <div class="entry-content"><span class="day">' . e($d['day']) . '</span><span class="month">' . e($d['month']) . '</span><span class="year">' . e($d['year']) . '</span></div>
                   </div>
-                   <a href="' . e($href) . '"><img src="' . e($img) . '" alt="' . $titulo . '"/></a>
+                   <a href="' . e($href) . '"><img src="' . e($img) . '" alt="' . $titulo . '" loading="lazy"/></a>
                 </div>
                 <div class="entry-content">
                   <div class="entry-meta">
@@ -898,7 +916,7 @@ function render_noticia_slide(array $item, string $detailBase): string
 function render_noticia_card(array $item, string $detailBase): string
 {
     $d = date_parts($item['published_at'] ?: $item['created_at']);
-    $img = asset($item['imagen']) ?: asset('assets/images/blog/grid/1.jpg');
+    $img = asset_foto($item['imagen']) ?: asset('assets/images/blog/grid/1.jpg');
     $href = $detailBase . '?id=' . (int) $item['id'];
     $titulo = e(campo_i18n($item, 'titulo'));
     return '
@@ -908,7 +926,7 @@ function render_noticia_card(array $item, string $detailBase): string
             <div class="entry-date">
               <div class="entry-content"><span class="day">' . e($d['day']) . '</span><span class="month">' . e($d['month']) . '</span><span class="year">' . e($d['year']) . '</span></div>
             </div>
-            <a href="' . e($href) . '"><img src="' . e($img) . '" alt="' . $titulo . '"/></a>
+            <a href="' . e($href) . '"><img src="' . e($img) . '" alt="' . $titulo . '" loading="lazy"/></a>
           </div>
           <div class="entry-content">
             <div class="entry-meta">
@@ -948,7 +966,7 @@ function render_tutorial_card(array $item, string $detailBase): string
               <div class="entry-content"><span class="day">' . e($d['day']) . '</span><span class="month">' . e($d['month']) . '</span><span class="year">' . e($d['year']) . '</span></div>
             </div>
             <a href="' . e($href) . '" style="position:relative;display:block">
-              <img src="' . e($img) . '" alt="' . $titulo . '"/>
+              <img src="' . e($img) . '" alt="' . $titulo . '" loading="lazy"/>
               <i class="fas fa-play-circle" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:48px;color:#fff;opacity:.9"></i>
             </a>
           </div>
@@ -1171,7 +1189,7 @@ function render_pharma_item(array $item, bool $mostrarComercial): string
         . '</summary>';
     // Con imagen: el cuerpo pasa a dos columnas (texto + foto a la derecha; en
     // mobile la foto va arriba). Sin imagen queda como siempre, sin hueco.
-    $img = asset($item['imagen'] ?? '');
+    $img = asset_foto($item['imagen'] ?? '');
     $html .= '<div class="pharma-item__body' . ($img ? ' has-img' : '') . '">';
     if ($img) {
         $html .= '<figure class="pharma-item__img"><img src="' . e($img) . '" alt="' . e($nombre) . '" loading="lazy"/></figure>';

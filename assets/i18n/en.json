@@ -155,5 +155,14 @@
   "contact.phone_hint": "Must contain at least 9 digits",
   "vetpharma.news_title_html": "Recent articles and news on <span class=\"color-segment\">VetPharma</span>",
   "pharma.products_title_html": "{area} products",
-  "pharma.page_title": "Pharma, VetPharma & Supplements – Insalcor"
+  "pharma.page_title": "Pharma, VetPharma & Supplements – Insalcor",
+  "home.page_title": "Insalcor – Animal Nutrition, Pharma and VetPharma",
+  "home.meta_desc": "For over 20 years, we have imported, produced and distributed raw materials and products for Animal Nutrition, Pharma and VetPharma in the region.",
+  "home.meta_keywords": "Insalcor, animal nutrition, Pharma, VetPharma, supplements, raw materials, import and distribution, Uruguay, Argentina, Paraguay",
+  "nutrition.meta_desc": "Nutritional products for poultry, swine, cattle, dairy, horses, sheep and pets, with technical support and specialized advice.",
+  "nutrition.meta_keywords": "animal nutrition, nutritional products, poultry, swine, cattle, dairy, horses, sheep, pets, technical advice, Insalcor",
+  "pharma.meta_desc": "Excipients, active ingredients, vitamins and supplements for human and veterinary use, backed by international brands and technical support.",
+  "pharma.meta_keywords": "excipients, active ingredients, APIs, capsules, packaging material, vitamins, supplements, Pharma, VetPharma, Insalcor",
+  "blog.meta_desc": "Technical articles, Insalcor news and practical tutorials on animal nutrition, Pharma and VetPharma.",
+  "blog.meta_keywords": "Insalcor news, technical articles, tutorials, animal nutrition, Pharma, VetPharma"
 }

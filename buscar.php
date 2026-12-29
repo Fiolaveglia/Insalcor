@@ -59,8 +59,7 @@ $noticiasPagina = array_slice($noticias, ($paginaNoticias - 1) * $noticiasPorPag
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e(t('search.hero_title')) ?> - Insalcor</title>
-    <meta name="description" content="Insalcor ofrece soluciones integrales en insumos, seguridad industrial, limpieza, mantenimiento y servicios para empresas. Compromiso, calidad y atención personalizada.">
-    <meta name="keywords" content="Insalcor, insumos industriales, seguridad industrial, limpieza, mantenimiento, equipos de protección personal, servicios empresariales, Uruguay">
+    <meta name="keywords" content="<?= e(t('home.meta_keywords')) ?>">
     <meta name="author" content="Insalcor">
     <meta name="robots" content="noindex,follow">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -162,7 +161,7 @@ $noticiasPagina = array_slice($noticias, ($paginaNoticias - 1) * $noticiasPorPag
       </header>
       <!--  Page Title Section -->
       <section class="hero bg-overlay bg-overlay-dark">
-        <div class="bg-section"> <img src="assets/images/heros/novedades/img1.png" alt="background"/></div>
+        <div class="bg-section"> <img src="assets/images/heros/novedades/img1.webp" alt="background"/></div>
         <div class="container">
           <div class="hero-content">
             <div class="row">
@@ -264,7 +263,7 @@ $noticiasPagina = array_slice($noticias, ($paginaNoticias - 1) * $noticiasPorPag
 
       <!-- CTA Section -->
       <section class="cta cta-5" id="cta-5">
-        <div class="bg-section"> <img src="assets/images/background/wavy-pattern.png" alt="background"/></div>
+        <div class="bg-section"> <img src="assets/images/background/wavy-pattern.webp" alt="background"/></div>
         <div class="container">
           <div class="row align-items-center mb-60">
             <div class="col-12 col-lg-5">
@@ -452,4 +451,4 @@ $noticiasPagina = array_slice($noticias, ($paginaNoticias - 1) * $noticiasPorPag
     <script src="assets/js/i18n.js"></script>
     <script src="assets/js/search.js"></script>
 </body>
-</html>
+</html>

@@ -155,5 +155,14 @@
   "contact.phone_hint": "Debe contener al menos 9 dígitos",
   "vetpharma.news_title_html": "Artículos y novedades recientes sobre <span class=\"color-segment\">VetPharma</span>",
   "pharma.products_title_html": "Productos {area}",
-  "pharma.page_title": "Pharma, VetPharma y Suplementos – Insalcor"
+  "pharma.page_title": "Pharma, VetPharma y Suplementos – Insalcor",
+  "home.page_title": "Insalcor – Nutrición Animal, Pharma y VetPharma",
+  "home.meta_desc": "Más de 20 años importando, elaborando y distribuyendo materias primas y productos para Nutrición Animal, Pharma y VetPharma en la región.",
+  "home.meta_keywords": "Insalcor, nutrición animal, Pharma, VetPharma, suplementos, materias primas, importación y distribución, Uruguay, Argentina, Paraguay",
+  "nutrition.meta_desc": "Productos nutricionales para aves, porcinos, ganadería, lechería, equinos, ovinos y mascotas, con respaldo técnico y asesoramiento especializado.",
+  "nutrition.meta_keywords": "nutrición animal, productos nutricionales, aves, porcinos, ganadería, lechería, equinos, ovinos, mascotas, asesoramiento técnico, Insalcor",
+  "pharma.meta_desc": "Excipientes, principios activos, vitaminas y suplementos para uso humano y veterinario, con marcas internacionales y respaldo técnico.",
+  "pharma.meta_keywords": "excipientes, principios activos, APIs, cápsulas, material de empaque, vitaminas, suplementos, Pharma, VetPharma, Insalcor",
+  "blog.meta_desc": "Artículos técnicos, novedades de Insalcor y tutoriales prácticos sobre nutrición animal, Pharma y VetPharma.",
+  "blog.meta_keywords": "novedades Insalcor, artículos técnicos, tutoriales, nutrición animal, Pharma, VetPharma"
 }

@@ -16,8 +16,8 @@ $vetNoticias = $recentNoticias;
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e(t('pharma.page_title')) ?></title>
-    <meta name="description" content="Insalcor ofrece soluciones integrales en insumos, seguridad industrial, limpieza, mantenimiento y servicios para empresas. Compromiso, calidad y atención personalizada.">
-    <meta name="keywords" content="Insalcor, insumos industriales, seguridad industrial, limpieza, mantenimiento, equipos de protección personal, servicios empresariales, Uruguay">
+    <meta name="description" content="<?= e(t('pharma.meta_desc')) ?>">
+    <meta name="keywords" content="<?= e(t('pharma.meta_keywords')) ?>">
     <meta name="author" content="Insalcor">
     <link href="./assets/images/favicon/favicon.ico" rel="icon"/>
     <link rel="preconnect" href="https://fonts.gstatic.com"/>
@@ -124,7 +124,7 @@ $vetNoticias = $recentNoticias;
         <div class="container-fluid pr-0 pl-0">
           <div class="slider-carousel owl-carousel carousel-navs" data-slide="1" data-slide-rs="1" data-autoplay="true" data-nav="true" data-dots="false" data-space="0" data-loop="true" data-speed="800" data-slider-id="#custom-carousel">
             <div class="slide bg-overlay bg-overlay-dark-slider">
-              <div class="bg-section"><img src="assets/images/heros/pharma/img1.png" alt="Background"/></div>
+              <div class="bg-section"><img src="assets/images/heros/pharma/img1.webp" alt="Background"/></div>
               <div class="container">
                 <div class="slide-content">
                   <div class="row">
@@ -156,7 +156,7 @@ $vetNoticias = $recentNoticias;
                 <!-- Pharma -->
                 <button class="segment-card is-active" type="button" data-target="#segment-pharma" aria-pressed="true">
                   <div class="segment-card__img">
-                    <img src="assets/images/heros/pharma/thumb-pharma.png" alt="Pharma">
+                    <img src="assets/images/heros/pharma/thumb-pharma.webp" alt="Pharma">
                   </div>
                   <div class="segment-card__label">Pharma</div>
                 </button>
@@ -164,7 +164,7 @@ $vetNoticias = $recentNoticias;
                 <!-- VetPharma -->
                 <button class="segment-card" type="button" data-target="#segment-vetpharma" aria-pressed="false">
                   <div class="segment-card__img">
-                    <img src="assets/images/heros/pharma/thumb-vetpharma.png" alt="VetPharma">
+                    <img src="assets/images/heros/pharma/thumb-vetpharma.webp" alt="VetPharma">
                   </div>
                   <div class="segment-card__label">VetPharma</div>
                 </button>
@@ -172,7 +172,7 @@ $vetNoticias = $recentNoticias;
                 <!-- Suplementos (imagen provisoria: la misma de Pharma) -->
                 <button class="segment-card" type="button" data-target="#segment-suplementos" aria-pressed="false">
                   <div class="segment-card__img">
-                    <img src="assets/images/heros/pharma/thumb-suplementos.jpg" alt="Suplementos">
+                    <img src="assets/images/heros/pharma/thumb-suplementos.webp" alt="Suplementos">
                   </div>
                   <div class="segment-card__label" data-i18n="pharma.supplements">Suplementos</div>
                 </button>
@@ -204,7 +204,7 @@ $vetNoticias = $recentNoticias;
             <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/mingtai.png" alt="Mingtai Chemical"/></div>
             <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/fr%20chem.png" alt="FR Chem"/></div>
             <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/alteqo.png" alt="Alteqo"/></div>
-            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/asprius.png" alt="Asprius"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/asprius.webp" alt="Asprius"/></div>
             <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/ingredion.png" alt="Ingredion"/></div>
             <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/nnb-nutrition-logo-black-on-white.webp" alt="NNB Nutrition"/></div>
             <div class="alliance alliance--pharma"><img class="img-fluid logo-claro" src="assets/images/alliances/pharma/oxerra.png" alt="Oxerra"/></div>
@@ -247,7 +247,7 @@ $vetNoticias = $recentNoticias;
 
       <!-- Ultimas novedades  -->
       <section class="blog blog-grid blog-grid-3" id="blog-2">
-        <div class="bg-section"> <img src="assets/images/background/pattern.png" alt="background"/></div>
+        <div class="bg-section"> <img src="assets/images/background/pattern.webp" alt="background"/></div>
 
         <div class="container">
           <div class="row"> 
@@ -279,10 +279,10 @@ $vetNoticias = $recentNoticias;
       <!--   Team Projects #02 Section - PENDIENTE CAMBIAR LA PALABRA PROJECT (Cambiarla por cual?)  -->
       <section class="team team-projects" id="teamProjects-2">
         <div class="carousel owl-carousel" data-slide="4" data-slide-rs="2" data-autoplay="true" data-nav="false" data-dots="false" data-space="0" data-loop="true" data-speed="800">
-          <div class="project" ><a class="img-gallery-item" href="assets/images/team/projects/5.jpg" title="Pharma y VetPharma" ></a><img src="assets/images/team/projects/5.jpg" alt="DR.Richard Muldoone"/></div>
-          <div class="project" ><a class="img-gallery-item" href="assets/images/team/projects/6.jpg" title="Pharma y VetPharma" ></a><img src="assets/images/team/projects/6.jpg" alt="DR.Michael Brian"/></div>
-          <div class="project" ><a class="img-gallery-item" href="assets/images/team/projects/7.jpg" title="Pharma y VetPharma" ></a><img src="assets/images/team/projects/7.jpg" alt="DR.Maria Andaloro"/></div>
-          <div class="project" ><a class="img-gallery-item" href="assets/images/team/projects/8.jpg" title="Pharma y VetPharma" ></a><img src="assets/images/team/projects/8.jpg" alt="DR.Dupree Black"/></div>
+          <div class="project" ><a class="img-gallery-item" href="assets/images/team/projects/5.jpg" title="Pharma y VetPharma" ></a><img src="assets/images/team/projects/5.webp" alt="DR.Richard Muldoone"/></div>
+          <div class="project" ><a class="img-gallery-item" href="assets/images/team/projects/6.jpg" title="Pharma y VetPharma" ></a><img src="assets/images/team/projects/6.webp" alt="DR.Michael Brian"/></div>
+          <div class="project" ><a class="img-gallery-item" href="assets/images/team/projects/7.jpg" title="Pharma y VetPharma" ></a><img src="assets/images/team/projects/7.webp" alt="DR.Maria Andaloro"/></div>
+          <div class="project" ><a class="img-gallery-item" href="assets/images/team/projects/8.jpg" title="Pharma y VetPharma" ></a><img src="assets/images/team/projects/8.webp" alt="DR.Dupree Black"/></div>
         </div>
       </section>
 
@@ -293,7 +293,7 @@ $vetNoticias = $recentNoticias;
       
       <!-- CTA Section como en el diseño -->
       <section class="cta cta-5" id="cta-5">
-        <div class="bg-section"> <img src="assets/images/background/wavy-pattern.png" alt="background"/></div>
+        <div class="bg-section"> <img src="assets/images/background/wavy-pattern.webp" alt="background"/></div>
           <div class="container">
           <div class="row align-items-center mb-60">
             <div class="col-12 col-lg-5">
@@ -497,4 +497,4 @@ $vetNoticias = $recentNoticias;
     <script src="assets/js/i18n.js"></script>
     <script src="assets/js/search.js"></script>
 </body>
-</html>
+</html>

@@ -12,10 +12,10 @@ $descripcion = $item ? campo_i18n($item, 'descripcion') : '';
 $area = $item['area_negocio'] ?? '';
 if ($area === 'Nutricion Animal') {
     $areaHref = 'nutricion-animal.php';
-    $heroBg = 'assets/images/heros/nutricion-animal/Photo-1.png';
+    $heroBg = 'assets/images/heros/nutricion-animal/Photo-1.webp';
 } else {
     $areaHref = 'pharma-vetpharma.php';
-    $heroBg = 'assets/images/heros/pharma/img1.png';
+    $heroBg = 'assets/images/heros/pharma/img1.webp';
 }
 ?>
 <!DOCTYPE html>
@@ -154,7 +154,7 @@ if ($area === 'Nutricion Animal') {
       <section class="single-product" id="single-product" style="padding:60px 0">
         <div class="container">
           <?php if ($item):
-              $img = asset($item['imagen']);
+              $img = asset_foto($item['imagen']);
               $ficha = $item['ficha_tecnica'] ? asset($item['ficha_tecnica']) : '';
               // Ruta cargada pero el PDF no está en el servidor (subida que
               // falló, archivo borrado): sin botón, en vez de un link muerto.

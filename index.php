@@ -1,14 +1,6 @@
 <?php
 require __DIR__ . '/inc/public.php';
 i18n_begin();
-
-$detailBase = 'blog-single.php';
-$noticias = array_slice(pub_noticias(), 0, 6);
-
-// Con 3 o más noticias se muestra como carrusel (diseño original). Con
-// menos, el carrusel estira la única/las dos tarjetas para llenar el
-// espacio y se ve mal — en ese caso se muestra una grilla simple.
-$noticiasCarrusel = count($noticias) >= 3;
 ?>
 <!DOCTYPE html>
 <html dir="ltr" lang="<?= e(current_lang()) ?>">
@@ -16,9 +8,9 @@ $noticiasCarrusel = count($noticias) >= 3;
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Insalcor – Soluciones integrales en insumos, seguridad y servicios</title>
-    <meta name="description" content="Insalcor ofrece soluciones integrales en insumos, seguridad industrial, limpieza, mantenimiento y servicios para empresas. Compromiso, calidad y atención personalizada.">
-    <meta name="keywords" content="Insalcor, insumos industriales, seguridad industrial, limpieza, mantenimiento, equipos de protección personal, servicios empresariales, Uruguay">
+    <title><?= e(t('home.page_title')) ?></title>
+    <meta name="description" content="<?= e(t('home.meta_desc')) ?>">
+    <meta name="keywords" content="<?= e(t('home.meta_keywords')) ?>">
     <meta name="author" content="Insalcor">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="assets/images/favicon/favicon.ico" rel="icon"/>
@@ -127,12 +119,12 @@ $noticiasCarrusel = count($noticias) >= 3;
   <div class="container-fluid pr-0 pl-0">
     <div class="slide bg-overlay bg-overlay-dark-slider">
       <div class="bg-section-mosaic">
-        <div class="tile tile--support tile-1"><img src="assets/images/heros/home/mosaic/deposito.jpg" alt=""/></div>
-        <div class="tile tile--support tile-2"><img src="assets/images/heros/home/mosaic/montacargas.jpg" alt=""/></div>
-        <div class="tile tile--featured tile-3"><img src="assets/images/heros/home/mosaic/vacas.jpg" alt="Ganado en Insalcor"/></div>
-        <div class="tile tile--support tile-4"><img src="assets/images/heros/home/mosaic/cerdos.jpg" alt=""/></div>
+        <div class="tile tile--support tile-1"><img src="assets/images/heros/home/mosaic/deposito.webp" alt=""/></div>
+        <div class="tile tile--support tile-2"><img src="assets/images/heros/home/mosaic/montacargas.webp" alt=""/></div>
+        <div class="tile tile--featured tile-3"><img src="assets/images/heros/home/mosaic/vacas.webp" alt="Ganado en Insalcor"/></div>
+        <div class="tile tile--support tile-4"><img src="assets/images/heros/home/mosaic/cerdos.webp" alt=""/></div>
         <div class="tile tile--featured tile-5"><img src="assets/images/heros/home/mosaic/laboratorio.jpg" alt="Laboratorio Pharma"/></div>
-        <div class="tile tile--support tile-6"><img src="assets/images/heros/home/mosaic/gallinas.jpg" alt=""/></div>
+        <div class="tile tile--support tile-6"><img src="assets/images/heros/home/mosaic/gallinas.webp" alt=""/></div>
       </div>
       <div class="container">
         <div class="slide-content">
@@ -158,7 +150,7 @@ $noticiasCarrusel = count($noticias) >= 3;
           <div class="row">
             <div class="col-12 col-lg-5">
               <!-- <div class="clients-img"> <img src="assets/images/testimonial/image.png" alt="image"/></div> -->
-              <div class="clients-img about-us-img"> <img src="assets/images/home/quienes-somos.png" alt="image"/></div>
+              <div class="clients-img about-us-img"> <img src="assets/images/home/quienes-somos.webp" alt="image"/></div>
             </div>
             <div class="col-12 col-lg-6 offset-lg-1 mt-60">
               <h2 class="section-head" data-i18n="home.who_title">Quiénes somos</h2>
@@ -199,7 +191,7 @@ $noticiasCarrusel = count($noticias) >= 3;
                     <div class="service-desc">
                       <p data-i18n-html="home.area_nutrition_desc">Ofrecemos una línea completa de <b>productos nutricionales</b> desarrollados para <b> cada especie animal</b>, con respaldo técnico, calidad garantizada y asesoramiento especializado.</p>
                     </div>
-                  <div class="service-img"><a href="/nutricion-animal.php"></a><img src="assets/images/home/areas-negocio/nutricion_animal.png" alt="Nutrición animal"/></div>
+                  <div class="service-img"><a href="/nutricion-animal.php"></a><img src="assets/images/home/areas-negocio/nutricion_animal.webp" alt="Nutrición animal"/></div>
                   </div>
                 </div>
                   
@@ -220,7 +212,7 @@ $noticiasCarrusel = count($noticias) >= 3;
                     <div class="service-desc">
                       <p data-i18n-html="home.area_pharma_desc">Desarrollamos, representamos y distribuimos excipientes y principios activos para productos de uso <b>humano y veterinario</b>.</p>
                     </div>
-                  <div class="service-img"><a href="pharma-vetpharma.php"></a><img src="assets/images/home/areas-negocio/pharma_1.png" alt="Pharma y VetPharma"/></div>
+                  <div class="service-img"><a href="pharma-vetpharma.php"></a><img src="assets/images/home/areas-negocio/pharma_1.webp" alt="Pharma y VetPharma"/></div>
                   </div>
                 </div>
                   
@@ -258,7 +250,7 @@ $noticiasCarrusel = count($noticias) >= 3;
             <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/mingtai.png" alt="Mingtai Chemical"/></div>
             <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/fr%20chem.png" alt="FR Chem"/></div>
             <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/alteqo.png" alt="Alteqo"/></div>
-            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/asprius.png" alt="Asprius"/></div>
+            <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/asprius.webp" alt="Asprius"/></div>
             <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/ingredion.png" alt="Ingredion"/></div>
             <div class="alliance alliance--pharma"><img class="img-fluid" src="assets/images/alliances/pharma/nnb-nutrition-logo-black-on-white.webp" alt="NNB Nutrition"/></div>
             <div class="alliance alliance--pharma"><img class="img-fluid logo-claro" src="assets/images/alliances/pharma/oxerra.png" alt="Oxerra"/></div>
@@ -269,32 +261,6 @@ $noticiasCarrusel = count($noticias) >= 3;
         <!-- End .container-->
       </section>
       
-      <!-- Novedades Section -->
-      <section class="blog grey-light-bg blog-grid blog-grid-3" id="blog-2">
-        <div class="container">
-          <div class="row">
-            <div class="col-12 col-lg-6 offset-lg-3">
-              <div class="heading heading-7 text-center">
-                <h2 class="heading-title"><?= e(t('home.recent_news_title')) ?></h2>
-              </div>
-            </div>
-          </div>
-          <?php if ($noticiasCarrusel): ?>
-          <div class="carousel owl-carousel carousel-dots" data-slide="3" data-slide-rs="2" data-autoplay="true" data-nav="false" data-dots="true" data-space="30" data-loop="true" data-speed="200">
-            <?php foreach ($noticias as $item) { echo render_noticia_slide($item, $detailBase); } ?>
-          </div>
-          <?php elseif ($noticias): ?>
-          <div class="row g-4 mt-4">
-            <?php foreach ($noticias as $item) { echo render_noticia_card($item, $detailBase); } ?>
-          </div>
-          <?php else: ?>
-          <p class="text-center"><?= e(t('common.no_news')) ?></p>
-          <?php endif; ?>
-        </div>
-        <!-- Button -->
-        <a class="btn btn--secondary btn-line btn-news" href="/blog.php"><?= e(t('home.news_cta')) ?></a>
-      </section>
-
       <!-- Nuestras Oficinas   -->
       <!--Pendiente cambiar Clase donations Index y Contacto-->
       <section class="donations donations-3" id="donations-3">
@@ -385,42 +351,42 @@ $noticiasCarrusel = count($noticias) >= 3;
       
             <!-- Group 1 -->
             <a class="project img-gallery-item" href="assets/images/home/final-gallery/1-big.png" title="image">
-              <img src="assets/images/home/final-gallery/1.png" alt="image">
+              <img src="assets/images/home/final-gallery/1.webp" alt="image">
             </a>
             <a class="project img-gallery-item" href="assets/images/home/final-gallery/2-big.png" title="image">
-              <img src="assets/images/home/final-gallery/2.png" alt="image">
+              <img src="assets/images/home/final-gallery/2.webp" alt="image">
             </a>
             <a class="project img-gallery-item" href="assets/images/home/final-gallery/3-big.png" title="image">
-              <img src="assets/images/home/final-gallery/3.png" alt="image">
+              <img src="assets/images/home/final-gallery/3.webp" alt="image">
             </a>
             <a class="project img-gallery-item" href="assets/images/home/final-gallery/4-big.png" title="image">
-              <img src="assets/images/home/final-gallery/4.png" alt="image">
+              <img src="assets/images/home/final-gallery/4.webp" alt="image">
             </a>
             <a class="project img-gallery-item" href="assets/images/home/final-gallery/5-big.png" title="image">
               <img src="assets/images/home/final-gallery/5.png" alt="image">
             </a>
             <a class="project img-gallery-item" href="assets/images/home/final-gallery/6-big.png" title="image">
-              <img src="assets/images/home/final-gallery/6.png" alt="image">
+              <img src="assets/images/home/final-gallery/6.webp" alt="image">
             </a>
       
             <!-- Group 2 -->
             <a class="project img-gallery-item" href="assets/images/home/final-gallery/7-big.png" title="image">
-              <img src="assets/images/home/final-gallery/7.png" alt="image">
+              <img src="assets/images/home/final-gallery/7.webp" alt="image">
             </a>
             <a class="project img-gallery-item" href="assets/images/home/final-gallery/8-big.png" title="image">
-              <img src="assets/images/home/final-gallery/8.png" alt="">
+              <img src="assets/images/home/final-gallery/8.webp" alt="">
             </a>
             <a class="project img-gallery-item" href="assets/images/home/final-gallery/9-big.png" title="image">
-              <img src="assets/images/home/final-gallery/9.png" alt="image">
+              <img src="assets/images/home/final-gallery/9.webp" alt="image">
             </a>
             <a class="project img-gallery-item" href="assets/images/home/final-gallery/10-big.png" title="image">
-              <img src="assets/images/home/final-gallery/10.png" alt="image">
+              <img src="assets/images/home/final-gallery/10.webp" alt="image">
             </a>
             <a class="project img-gallery-item" href="assets/images/home/final-gallery/11-big.png" title="image">
               <img src="assets/images/home/final-gallery/11.png" alt="image">
             </a>
             <a class="project img-gallery-item" href="assets/images/home/final-gallery/12-big.png" title="image">
-              <img src="assets/images/home/final-gallery/12.png" alt="image">
+              <img src="assets/images/home/final-gallery/12.webp" alt="image">
             </a>
       
           </div>
@@ -429,7 +395,7 @@ $noticiasCarrusel = count($noticias) >= 3;
 
       <!-- CTA Section -->
       <section class="cta cta-5" id="cta-5">
-        <div class="bg-section"> <img src="assets/images/background/wavy-pattern.png" alt="background"/></div>
+        <div class="bg-section"> <img src="assets/images/background/wavy-pattern.webp" alt="background"/></div>
           <div class="container">
           <div class="row align-items-center mb-60">
             <div class="col-12 col-lg-5">
@@ -637,4 +603,4 @@ $noticiasCarrusel = count($noticias) >= 3;
     <script src="assets/js/i18n.js"></script>
     <script src="assets/js/search.js"></script>
   </body>
-</html>
+</html>
