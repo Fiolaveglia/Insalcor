@@ -6,7 +6,8 @@ session_start();
 header('X-Content-Type-Options: nosniff');
 
 const AREAS = ['Nutricion Animal', 'Pharma', 'VetPharma', 'Suplementos'];
-const ESPECIES = ['Aves', 'Porcinos', 'Ganadería', 'Mascotas', 'Lechería', 'Equinos', 'Ovinos'];
+// En este orden se muestran en el filtro de Nutrición Animal.
+const ESPECIES = ['Ganadería', 'Lechería', 'Aves', 'Porcinos', 'Mascotas', 'Equinos', 'Ovinos'];
 
 // Sólo para mostrar en inglés en el sitio público — el valor que se guarda
 // y se usa como filtro (?especie=...) sigue siendo siempre el de ESPECIES.
@@ -50,6 +51,9 @@ const PAISES = ['Uruguay', 'Argentina', 'Paraguay'];
 const PAISES_ISO = ['Uruguay' => 'uy', 'Argentina' => 'ar', 'Paraguay' => 'py'];
 
 const PHARMA_EMAIL = 'pharma@insalcor.com';
+
+/** WhatsApp para consultas por productos de Nutrición Animal (095 536 347). */
+const NUTRICION_WHATSAPP = '59895536347';
 
 /**
  * Categorías del filtro lateral, por área, en el orden en que se muestran

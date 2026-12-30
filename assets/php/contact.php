@@ -80,9 +80,9 @@ if ($senderPhone !== '' && strlen($senderPhone) < 9) {
     responder('error', 'phone', 422);
 }
 
-// Consulta desde el catálogo Pharma (pharma-vetpharma.php): va a la casilla
-// de Pharma, con el producto. Si no, a la casilla general, como siempre.
-$consulta = consulta_pharma($_POST);
+// Consulta por un producto: lleva el producto en el email. Las del catálogo
+// Pharma van a la casilla de Pharma; el resto, a la casilla general.
+$consulta = consulta_producto($_POST);
 $recipientEmail = $consulta['to'] ?? env('CONTACT_TO_EMAIL');
 $recipientName = $consulta['toName'] ?? env('CONTACT_TO_NAME', 'Insalcor');
 $smtpUser = env('SMTP_USER');

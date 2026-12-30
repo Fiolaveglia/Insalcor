@@ -1,11 +1,16 @@
 <?php
 /**
- * Modal "Consultar por este producto" de pharma-vetpharma.php.
+ * Modal "Consultar por este producto" de pharma-vetpharma.php,
+ * nutricion-animal.php y product-single.php.
  *
  * Es el mismo formulario de contact.html (clase .contactForm: lo envía el
  * handler AJAX de functions.js a assets/php/contact.php), con dos campos
  * ocultos que completa el JS al abrirlo: el producto y el área. Con eso
- * contact.php manda el email a la casilla de Pharma (ver inc/consulta.php).
+ * contact.php manda el email a la casilla que corresponde (inc/consulta.php):
+ * la de Pharma o, si el producto es de Nutrición Animal, la general.
+ *
+ * Con $consultaWhatsapp definido (número con código de país) suma un botón
+ * para hacer la misma consulta por WhatsApp.
  */
 if (!function_exists('t')) {
     http_response_code(404);
@@ -51,6 +56,10 @@ if (!function_exists('t')) {
                 </div>
                 <div class="col-12">
                   <button class="btn btn--secondary btn--block" data-i18n="contact.send">Enviar</button>
+                  <?php if (!empty($consultaWhatsapp)): $waBase = 'https://api.whatsapp.com/send/?phone=' . $consultaWhatsapp . '&text='; ?>
+                  <a class="consulta-modal__whatsapp" target="_blank" rel="noopener" data-base="<?= e($waBase) ?>"
+                     href="<?= e($waBase . rawurlencode(t('pharma.inquiry_whatsapp_text'))) ?>"><i class="fab fa-whatsapp" aria-hidden="true"></i><span><?= e(t('pharma.inquiry_whatsapp')) ?></span></a>
+                  <?php endif; ?>
                 </div>
                 <div class="col-12">
                   <div class="contact-result"></div>

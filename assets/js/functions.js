@@ -613,7 +613,7 @@ $(".slider-carousel").each(function() {
         document.body.classList.remove("modal-open");
     });
 
-    // Consulta por producto (catálogo Pharma): abre el formulario de contacto
+    // Consulta por producto (Pharma y Nutrición): abre el formulario de contacto
     // en un modal con el producto ya cargado; lo envía el mismo handler de
     // .contactForm que usa contact.html. Si la página no tiene el modal, el
     // link lleva a contact.html.
@@ -646,11 +646,30 @@ $(".slider-carousel").each(function() {
             mensaje.addEventListener("input", function () { delete mensaje.dataset.autocompletado; });
         }
 
+        // Botón de WhatsApp (sólo Nutrición): la misma consulta, con el producto.
+        const whatsapp = modalEl.querySelector(".consulta-modal__whatsapp");
+        if (whatsapp && nombre) {
+            whatsapp.href = whatsapp.dataset.base + encodeURIComponent((modalEl.dataset.plantilla || "").replace("{producto}", nombre));
+        }
+
+        // Desde el detalle abierto en su modal (Nutrición): se cierra primero,
+        // para no dejar dos ventanas superpuestas.
+        const detalleEl = link.closest("#productModal");
+        const detalle = detalleEl && bootstrap.Modal.getInstance(detalleEl);
+
         // backdrop 'static': un click afuera por error no cierra el formulario
         // (se cierra con la X o con Esc). Va acá y no como data-bs-backdrop
         // porque el Bootstrap del tema (5.0.0-beta3) ignora los data-bs-* al
         // crear el modal desde JS, y tampoco tiene getOrCreateInstance.
-        (bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl, { backdrop: 'static' })).show();
+        const abrir = function () {
+            (bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl, { backdrop: 'static' })).show();
+        };
+        if (detalle) {
+            detalleEl.addEventListener("hidden.bs.modal", abrir, { once: true });
+            detalle.hide();
+        } else {
+            abrir();
+        }
     });
 
     // Scipt para el modal 
@@ -821,7 +840,7 @@ $(".slider-carousel").each(function() {
             var originalButtonText = $submitButton.text();
             
             // Deshabilitar botón
-            $submitButton.prop('disabled', true).text('Enviando...');
+            $submitButton.prop('disabled', true).text(document.documentElement.lang === 'en' ? 'Sending…' : 'Enviando...');
             
             // Enviar formulario con AJAX
             $.ajax({
@@ -875,7 +894,7 @@ $(".slider-carousel").each(function() {
                     var body = xhr.responseText || '';
                     $resultDiv.html(body.indexOf('alert-danger') !== -1
                         ? body
-                        : '<div class="alert alert-danger" role="alert">Error al enviar el mensaje. Por favor intenta nuevamente.</div>');
+                        : '<div class="alert alert-danger" role="alert">' + (document.documentElement.lang === 'en' ? 'The message could not be sent. Please try again.' : 'Error al enviar el mensaje. Por favor intenta nuevamente.') + '</div>');
                 },
                 complete: function() {
                     // Rehabilitar botón

@@ -182,7 +182,8 @@ if ($area === 'Nutricion Animal') {
                   <?php if ($ficha): /* sin ficha técnica cargada, no se muestra el botón */ ?>
                     <a class="btn btn--secondary btn-radius-right product-action__ficha" href="<?= e($ficha) ?>" target="_blank" rel="noopener"><?= e(t('common.tech_sheet')) ?></a>
                   <?php endif; ?>
-                  <a class="btn btn--secondary btn-radius-right" href="<?= e($contactHref) ?>"><?= e(t('common.inquire_product')) ?></a>
+                  <a class="btn btn--secondary btn-radius-right js-consultar" href="<?= e($contactHref) ?>"
+                     data-producto="<?= (int) $item['id'] ?>" data-area="<?= e($area) ?>" data-nombre="<?= e($nombre) ?>"><?= e(t('common.inquire_product')) ?></a>
                 </div>
               </div>
             </div>
@@ -354,6 +355,11 @@ if ($area === 'Nutricion Animal') {
         </svg>
       </div>
     </div>
+
+    <?php if ($item) {
+        $consultaWhatsapp = $area === 'Nutricion Animal' ? NUTRICION_WHATSAPP : '';
+        include __DIR__ . '/inc/consulta-modal.php';
+    } ?>
 
     <script src="assets/js/vendor/jquery-3.6.0.min.js"></script>
     <script src="assets/js/vendor.min.js"></script>

@@ -601,6 +601,9 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
       </div>
     </div>
 
+    <!-- Formulario de consulta por producto -->
+    <?php $consultaWhatsapp = NUTRICION_WHATSAPP; include __DIR__ . '/inc/consulta-modal.php'; ?>
+
     <!-- Modal Producto -->
     <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered modal-xl">

@@ -117,20 +117,13 @@ function especie_label(string $especie): string
  * Opciones [valor => etiqueta] para el filtro de "Categorías" (especies).
  * El valor SIEMPRE es el de ESPECIES (el que se guarda en la base y se usa
  * en el filtro ?especie=...); sólo la etiqueta que ve el usuario cambia
- * según el idioma activo.
+ * según el idioma activo. El orden es el de ESPECIES, en los dos idiomas.
  */
 function especie_options(): array
 {
     $out = [];
     foreach (ESPECIES as $especie) {
         $out[$especie] = especie_label($especie);
-    }
-    // Orden alfabético por el nombre que se muestra (respeta tildes: Ganadería, Lechería)
-    if (class_exists('Collator')) {
-        $collator = new Collator(current_lang() === 'en' ? 'en' : 'es');
-        uasort($out, [$collator, 'compare']);
-    } else {
-        uasort($out, 'strcasecmp');
     }
     return $out;
 }
@@ -755,6 +748,7 @@ function render_recent_product(array $item, string $detailBase): string
  * Render a sidebar filter <ul> for one column (especie: catálogo único, misma
  * columna para las 3 áreas de negocio; se muestra como "Categoría" al usuario).
  * $options maps stored value => display label. Counts come from the area.
+ * La opción elegida queda marcada, y al final va "Todos" para salir del filtro.
  */
 function render_filter_list(string $area, string $type, array $options, string $anchor = ''): string
 {
@@ -762,10 +756,15 @@ function render_filter_list(string $area, string $type, array $options, string $
     $html = '<ul class="list-unstyled">';
     foreach ($options as $value => $label) {
         $count = $counts[$value] ?? 0;
-        $active = filter_active($type, $value) ? ' class="is-active"' : '';
-        $html .= '<li><a' . $active . ' href="' . e(filter_url($type, (string) $value, $anchor)) . '">'
+        $activa = filter_active($type, (string) $value);
+        $html .= '<li' . ($activa ? ' class="is-selected"' : '') . '><a' . ($activa ? ' class="is-active" aria-current="true"' : '') . ' href="' . e(filter_url($type, (string) $value, $anchor)) . '">'
             . e($label) . '</a><span>' . $count . '</span></li>';
     }
+    $elegido = trim((string) ($_GET[$type] ?? ''));
+    // Con una opción elegida, su propio link (que la desmarca) es el de "Todos".
+    $hrefTodos = $elegido !== '' ? filter_url($type, (string) $_GET[$type], $anchor) : filter_url('', '', $anchor);
+    $html .= '<li' . ($elegido === '' ? ' class="is-selected"' : '') . '><a' . ($elegido === '' ? ' class="is-active" aria-current="true"' : '') . ' href="' . e($hrefTodos) . '">'
+        . e(t('common.filter_all')) . '</a><span>' . count(pub_productos($area)) . '</span></li>';
     $html .= '</ul>';
     return $html;
 }

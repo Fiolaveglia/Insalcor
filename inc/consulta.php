@@ -1,15 +1,16 @@
 <?php
 /**
- * Consultas del catálogo Pharma / VetPharma / Suplementos que llegan por el
- * formulario de contacto (assets/php/contact.php).
+ * Consultas por producto (catálogo Pharma / VetPharma / Suplementos y Nutrición
+ * Animal) que llegan por el formulario de contacto (assets/php/contact.php).
  *
- * El formulario es el mismo de contact.html; desde pharma-vetpharma.php se abre
+ * El formulario es el mismo de contact.html; desde los productos se abre
  * en un modal con dos campos ocultos:
  *   contact-producto  id del producto por el que se consulta (opcional);
  *   contact-area      área desde la que se consulta (Pharma, VetPharma...).
  * Si alguno identifica una consulta Pharma, el email va a la casilla de
  * Pharma (CONTACT_TO_EMAIL_PHARMA, por defecto PHARMA_EMAIL) en vez de a la
- * general, y lleva el producto en el asunto y en el cuerpo.
+ * general, y lleva el producto en el asunto y en el cuerpo. Las de Nutrición
+ * Animal van a la casilla general (CONTACT_TO_EMAIL), también con el producto.
  *
  * El producto se busca en la base por id: nunca se confía en un nombre que
  * venga del navegador.
@@ -17,10 +18,11 @@
 declare(strict_types=1);
 
 /**
- * @return array{to: string, toName: string, asunto: string, filas: array<string, string>}|null
- *         null = no es una consulta Pharma (va a la casilla general).
+ * @return array{to: ?string, toName: ?string, asunto: string, filas: array<string, string>}|null
+ *         null = no es una consulta por producto. Con to = null, el email va a
+ *         la casilla general.
  */
-function consulta_pharma(array $post): ?array
+function consulta_producto(array $post): ?array
 {
     $productoId = (int) ($post['contact-producto'] ?? 0);
     $area = trim((string) ($post['contact-area'] ?? ''));
@@ -45,15 +47,32 @@ function consulta_pharma(array $post): ?array
             // Sin base no se pierde la consulta: sale igual, sin el producto.
             error_log('[contact] No se pudo leer el producto ' . $productoId . ': ' . $e->getMessage());
         }
-        if ($producto && !in_array($producto['area_negocio'], AREAS_PHARMA, true)) {
-            $producto = null; // un id de Nutrición no la convierte en consulta Pharma
-        }
     }
 
     if ($producto) {
         $area = $producto['area_negocio'];
-    } elseif (!in_array($area, AREAS_PHARMA, true)) {
+    } elseif (!in_array($area, AREAS, true)) {
         return null;
+    }
+
+    if ($area === 'Nutricion Animal') {
+        $areaTexto = AREAS_ES[$area];
+        $filas = ['Área' => $areaTexto];
+        if ($producto) {
+            $stmt = db()->prepare('SELECT especie FROM producto_especies WHERE producto_id = ? ORDER BY especie');
+            $stmt->execute([$productoId]);
+            $filas = [
+                'Producto' => $producto['nombre'],
+                'Área' => $areaTexto,
+                'Especies' => implode(', ', array_column($stmt->fetchAll(), 'especie')) ?: '—',
+            ];
+        }
+        return [
+            'to' => null,
+            'toName' => null,
+            'asunto' => $producto ? "Consulta por producto $areaTexto: {$producto['nombre']}" : "Consulta $areaTexto desde el sitio web",
+            'filas' => $filas,
+        ];
     }
 
     $filas = ['Área' => $area];
