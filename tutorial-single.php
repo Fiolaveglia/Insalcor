@@ -78,7 +78,7 @@ $shareUrl = $item ? $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? '') . ($_SERVER[
               </div>
             </div>
 
-            <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Abrir o cerrar el menú" data-i18n-aria="common.menu"><span class="navbar-toggler-icon"></span></button>
           </div>
 
           <!-- Navbar -->

@@ -70,7 +70,7 @@ i18n_begin();
               </div>
             </div>
 
-            <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Abrir o cerrar el menú" data-i18n-aria="common.menu"><span class="navbar-toggler-icon"></span></button>
           </div>
 
           <!-- Navbar -->
@@ -121,9 +121,9 @@ i18n_begin();
       <div class="bg-section-mosaic">
         <div class="tile tile--support tile-1"><img src="assets/images/heros/home/mosaic/deposito.webp" alt=""/></div>
         <div class="tile tile--support tile-2"><img src="assets/images/heros/home/mosaic/montacargas.webp" alt=""/></div>
-        <div class="tile tile--featured tile-3"><img src="assets/images/heros/home/mosaic/vacas.webp" alt="Ganado en Insalcor" data-i18n-alt="alt.cattle"/></div>
+        <div class="tile tile--featured tile-3"><img src="assets/images/heros/home/mosaic/vacas.webp" alt="Ganado bovino en el campo" data-i18n-alt="alt.cattle"/></div>
         <div class="tile tile--support tile-4"><img src="assets/images/heros/home/mosaic/cerdos.webp" alt=""/></div>
-        <div class="tile tile--featured tile-5"><img src="assets/images/heros/home/mosaic/laboratorio.jpg" alt="Laboratorio Pharma" data-i18n-alt="alt.lab"/></div>
+        <div class="tile tile--featured tile-5"><img src="assets/images/heros/home/mosaic/laboratorio.jpg" alt="Trabajo con microscopio en un laboratorio" data-i18n-alt="alt.lab"/></div>
         <div class="tile tile--support tile-6"><img src="assets/images/heros/home/mosaic/gallinas.webp" alt=""/></div>
       </div>
       <div class="container">
@@ -149,8 +149,7 @@ i18n_begin();
         <div class="container">
           <div class="row">
             <div class="col-12 col-lg-5">
-              <!-- <div class="clients-img"> <img src="assets/images/testimonial/image.png" alt="image"/></div> -->
-              <div class="clients-img about-us-img"> <img src="assets/images/home/quienes-somos.webp" alt="image"/></div>
+              <div class="clients-img about-us-img"> <img src="assets/images/home/quienes-somos.webp" alt="Planta de Insalcor, ganado en corral y trabajo de laboratorio" data-i18n-alt="alt.about"/></div>
             </div>
             <div class="col-12 col-lg-6 offset-lg-1 mt-60">
               <h2 class="section-head" data-i18n="home.who_title">Quiénes somos</h2>
@@ -212,7 +211,7 @@ i18n_begin();
                     <div class="service-desc">
                       <p data-i18n-html="home.area_pharma_desc">Desarrollamos, representamos y distribuimos excipientes y principios activos para productos de uso <b>humano y veterinario</b>.</p>
                     </div>
-                  <div class="service-img"><a href="pharma-vetpharma.php"></a><img src="assets/images/home/areas-negocio/pharma_1.webp" alt="Pharma y VetPharma" data-i18n-alt="alt.pharma"/></div>
+                  <div class="service-img"><a href="pharma-vetpharma.php"></a><img src="assets/images/home/areas-negocio/pharma_1.webp" alt="Medicamentos: frascos, ampollas, comprimidos y jeringa" data-i18n-alt="alt.pharma"/></div>
                   </div>
                 </div>
                   
@@ -272,23 +271,23 @@ i18n_begin();
             <div class="img-hotspot h-100 d-flex align-items-center justify-content-center">
               <div class="img-hotspot-wrap">
                 <div class="img-hotspot-bg">
-                  <img src="assets/images/background/america-map.png" alt="America">
+                  <img src="assets/images/background/america-map.png" alt="Mapa de América con las oficinas de Insalcor" data-i18n-alt="alt.map">
                 </div>
                 <div class="img-hotspot-pointers">
                   <div class="img-hotspot-pointer" data-spot-x="47%" data-spot-y="40%">
-                    <img src="assets/images/background/map-pointer.png" style="width:20px;" alt="pointer">
+                    <img src="assets/images/background/map-pointer.png" style="width:20px;" alt="">
                     <div class="info right" data-info-x="18px" data-info-y="-128px">
                       <span>San Francisco 457 e/España y De la Fuente<br>Asunción, Paraguay</span>
                     </div>
                   </div>
                   <div class="img-hotspot-pointer" data-spot-x="46%" data-spot-y="56%">
-                    <img src="assets/images/background/map-pointer.png" style="width:20px;" alt="pointer">
+                    <img src="assets/images/background/map-pointer.png" style="width:20px;" alt="">
                     <div class="info left" data-info-x="-160px" data-info-y="-147px">
                       <span>Luis Sullivan 3224<br>B1618DVU Buenos Aires, Argentina</span>
                     </div>
                   </div>
                   <div class="img-hotspot-pointer" data-spot-x="52%" data-spot-y="54%">
-                    <img src="assets/images/background/map-pointer.png" style="width:20px;" alt="pointer">
+                    <img src="assets/images/background/map-pointer.png" style="width:20px;" alt="">
                     <div class="info left" data-info-x="-160px" data-info-y="-97px">
                       <span>Ruta 1 (vieja), km 34<br>Ciudad del Plata - San José, Uruguay</span>
                     </div>
@@ -350,43 +349,43 @@ i18n_begin();
           <div class="galeria-grilla">
       
             <!-- Group 1 -->
-            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/1-big.png" title="image">
-              <img src="assets/images/home/final-gallery/1.webp" alt="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/1-big.png" title="Ganado bovino junto a una bolsa de Insalmix" data-i18n-title="alt.gallery_1">
+              <img src="assets/images/home/final-gallery/1.webp" alt="Ganado bovino junto a una bolsa de Insalmix" data-i18n-alt="alt.gallery_1">
             </a>
-            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/2-big.png" title="image">
-              <img src="assets/images/home/final-gallery/2.webp" alt="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/2-big.png" title="Planta de Insalcor" data-i18n-title="alt.gallery_2">
+              <img src="assets/images/home/final-gallery/2.webp" alt="Planta de Insalcor" data-i18n-alt="alt.gallery_2">
             </a>
-            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/3-big.png" title="image">
-              <img src="assets/images/home/final-gallery/3.webp" alt="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/3-big.png" title="Montacargas con mercadería en el depósito" data-i18n-title="alt.gallery_3">
+              <img src="assets/images/home/final-gallery/3.webp" alt="Montacargas con mercadería en el depósito" data-i18n-alt="alt.gallery_3">
             </a>
-            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/4-big.png" title="image">
-              <img src="assets/images/home/final-gallery/4.webp" alt="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/4-big.png" title="Dos personas en el campo junto a una camioneta de Insalcor" data-i18n-title="alt.gallery_4">
+              <img src="assets/images/home/final-gallery/4.webp" alt="Dos personas en el campo junto a una camioneta de Insalcor" data-i18n-alt="alt.gallery_4">
             </a>
-            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/5-big.png" title="image">
-              <img src="assets/images/home/final-gallery/5.png" alt="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/5-big.png" title="Gallinas en un galpón" data-i18n-title="alt.gallery_5">
+              <img src="assets/images/home/final-gallery/5.png" alt="Gallinas en un galpón" data-i18n-alt="alt.gallery_5">
             </a>
-            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/6-big.png" title="image">
-              <img src="assets/images/home/final-gallery/6.webp" alt="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/6-big.png" title="Dos integrantes del equipo con casco en el depósito" data-i18n-title="alt.gallery_6">
+              <img src="assets/images/home/final-gallery/6.webp" alt="Dos integrantes del equipo con casco en el depósito" data-i18n-alt="alt.gallery_6">
             </a>
       
             <!-- Group 2 -->
-            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/7-big.png" title="image">
-              <img src="assets/images/home/final-gallery/7.webp" alt="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/7-big.png" title="Trabajo de laboratorio con tubos de ensayo" data-i18n-title="alt.gallery_7">
+              <img src="assets/images/home/final-gallery/7.webp" alt="Trabajo de laboratorio con tubos de ensayo" data-i18n-alt="alt.gallery_7">
             </a>
-            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/8-big.png" title="image">
-              <img src="assets/images/home/final-gallery/8.webp" alt="">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/8-big.png" title="Entrega de una bolsa de Insalmix en el campo" data-i18n-title="alt.gallery_8">
+              <img src="assets/images/home/final-gallery/8.webp" alt="Entrega de una bolsa de Insalmix en el campo" data-i18n-alt="alt.gallery_8">
             </a>
-            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/9-big.png" title="image">
-              <img src="assets/images/home/final-gallery/9.webp" alt="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/9-big.png" title="Acceso al depósito con el cartel de Insalcor" data-i18n-title="alt.gallery_9">
+              <img src="assets/images/home/final-gallery/9.webp" alt="Acceso al depósito con el cartel de Insalcor" data-i18n-alt="alt.gallery_9">
             </a>
-            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/10-big.png" title="image">
-              <img src="assets/images/home/final-gallery/10.webp" alt="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/10-big.png" title="Tubos de ensayo en un laboratorio" data-i18n-title="alt.gallery_10">
+              <img src="assets/images/home/final-gallery/10.webp" alt="Tubos de ensayo en un laboratorio" data-i18n-alt="alt.gallery_10">
             </a>
-            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/11-big.png" title="image">
-              <img src="assets/images/home/final-gallery/11.png" alt="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/11-big.png" title="Cerdos en un criadero" data-i18n-title="alt.gallery_11">
+              <img src="assets/images/home/final-gallery/11.png" alt="Cerdos en un criadero" data-i18n-alt="alt.gallery_11">
             </a>
-            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/12-big.png" title="image">
-              <img src="assets/images/home/final-gallery/12.webp" alt="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/12-big.png" title="Dos personas trabajando en la oficina" data-i18n-title="alt.gallery_12">
+              <img src="assets/images/home/final-gallery/12.webp" alt="Dos personas trabajando en la oficina" data-i18n-alt="alt.gallery_12">
             </a>
       
           </div>
@@ -395,7 +394,7 @@ i18n_begin();
 
       <!-- CTA Section -->
       <section class="cta cta-5" id="cta-5">
-        <div class="bg-section"> <img src="assets/images/background/wavy-pattern.webp" alt="background"/></div>
+        <div class="bg-section"> <img src="assets/images/background/wavy-pattern.webp" alt=""/></div>
           <div class="container">
           <div class="row align-items-center mb-60">
             <div class="col-12 col-lg-5">

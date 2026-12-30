@@ -86,7 +86,7 @@ $tutorialesPagina = array_slice($tutoriales, ($paginaTutoriales - 1) * $tutorial
               </div>
             </div>
 
-            <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Abrir o cerrar el menú" data-i18n-aria="common.menu"><span class="navbar-toggler-icon"></span></button>
           </div>
 
           <!-- Navbar -->
@@ -132,7 +132,7 @@ $tutorialesPagina = array_slice($tutoriales, ($paginaTutoriales - 1) * $tutorial
       
       <!--  Page Title Section -->
       <section class="hero bg-overlay bg-overlay-dark">
-        <div class="bg-section"> <img src="assets/images/heros/novedades/img1.webp" alt="background"/></div>
+        <div class="bg-section"> <img src="assets/images/heros/novedades/img1.webp" alt=""/></div>
         <div class="container"> 
           <div class="hero-content"> 
             <div class="row"> 
@@ -198,7 +198,7 @@ $tutorialesPagina = array_slice($tutoriales, ($paginaTutoriales - 1) * $tutorial
       
       <!-- CTA Section -->
       <section class="cta cta-5" id="cta-5">
-        <div class="bg-section"> <img src="assets/images/background/wavy-pattern.webp" alt="background"/></div>
+        <div class="bg-section"> <img src="assets/images/background/wavy-pattern.webp" alt=""/></div>
         <div class="container">
           <div class="row align-items-center mb-60">
             <div class="col-12 col-lg-5">

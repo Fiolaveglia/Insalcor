@@ -201,7 +201,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
               </div>
             </div>
 
-            <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Abrir o cerrar el menú" data-i18n-aria="common.menu"><span class="navbar-toggler-icon"></span></button>
           </div>
 
           <!-- Navbar -->
@@ -408,106 +408,6 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
 
 
 
-      <!-- COMENTADO MONETANEAMENTE -->
-      <!-- Ultimas novedades  -->
-      <!-- <section class="blog blog-grid blog-grid-3" id="blog-2">
-        <div class="bg-section"> <img src="assets/images/background/pattern.webp" alt="background"/></div>
-
-        <div class="container">
-          <div class="row"> 
-            <div class="col-12 col-lg-6 offset-lg-3">
-              <div class="heading heading-7 text-center">
-                <h2 class="heading-title">Artículos y novedades recientes sobre nutrición animal</h2>
-              </div>
-            </div>
-          </div>
-          
-        <div class="row g-4 mt-4">
-            
-          <div class="col-12 col-md-6 col-lg-4">
-              <div class="blog-entry">
-                <div class="entry-img">
-                  <div class="entry-date">
-                    <div class="entry-content"><span class="day">20</span><span class="month">ene</span><span class="year">2025</span></div>
-                  </div>
-                    <a href="blog-single-sidebar.html"><img src="assets/images/blog/grid/1.webp" alt="Título de noticia"/></a>
-                </div>
-                <div class="entry-content">
-                  <div class="entry-meta">
-                    <div class="entry-category"><a href="javascript:void(0)" style="cursor: default;">Nutrición Animal</a>
-                    </div>
-                    <div class="divider"></div>
-                  </div>
-                  <div class="entry-title">
-                    <h4><a href="blog-single-sidebar.html">Titulo de noticia</a></h4>
-                  </div>
-                  <div class="entry-bio">
-                    <p>Lorem ipsum dolor sit amet consectetur. Turpis auctor pulvinar fringilla aliquet id. Mi est malesuada eu mattis. Elementum risus convallis pulvinar velit nulla mi rutrum. Id at tristique condimentum viverra vel nec vestibulum.</p>
-                  </div>
-                  <div class="entry-more"> <a class="btn btn--white btn-line btn-line-before btn-line-inversed" href="blog-single-sidebar.html"> 
-                      <div class="line"> <span> </span></div><span>Ver más</span></a></div>
-                </div>
-              </div>
-          </div>
-
-          <div class="col-12 col-md-6 col-lg-4">
-              <div class="blog-entry">
-                <div class="entry-img">
-                  <div class="entry-date">
-                    <div class="entry-content"><span class="day">20</span><span class="month">ene</span><span class="year">2025</span></div>
-                  </div>
-                    <a href="blog-single-sidebar.html"><img src="assets/images/blog/grid/1.webp" alt="Título de noticia"/></a>
-                </div>
-                <div class="entry-content">
-                  <div class="entry-meta">
-                    <div class="entry-category"><a href="javascript:void(0)" style="cursor: default;">Nutrición Animal</a>
-                    </div>
-                    <div class="divider"></div>
-                  </div>
-                  <div class="entry-title">
-                    <h4><a href="blog-single-sidebar.html">Titulo de noticia</a></h4>
-                  </div>
-                  <div class="entry-bio">
-                    <p>Lorem ipsum dolor sit amet consectetur. Turpis auctor pulvinar fringilla aliquet id. Mi est malesuada eu mattis. Elementum risus convallis pulvinar velit nulla mi rutrum. Id at tristique condimentum viverra vel nec vestibulum.</p>
-                  </div>
-                  <div class="entry-more"> <a class="btn btn--white btn-line btn-line-before btn-line-inversed" href="blog-single-sidebar.html"> 
-                      <div class="line"> <span> </span></div><span>Ver más</span></a></div>
-                </div>
-              </div>
-          </div>
-
-          <div class="col-12 col-md-6 col-lg-4">
-              <div class="blog-entry">
-                <div class="entry-img">
-                  <div class="entry-date">
-                    <div class="entry-content"><span class="day">20</span><span class="month">ene</span><span class="year">2025</span></div>
-                  </div>
-                    <a href="blog-single-sidebar.html"><img src="assets/images/blog/grid/1.webp" alt="Título de noticia"/></a>
-                </div>
-                <div class="entry-content">
-                  <div class="entry-meta">
-                    <div class="entry-category"><a href="javascript:void(0)" style="cursor: default;">Nutrición Animal</a>
-                    </div>
-                    <div class="divider"></div>
-                  </div>
-                  <div class="entry-title">
-                    <h4><a href="blog-single-sidebar.html">Titulo de noticia</a></h4>
-                  </div>
-                  <div class="entry-bio">
-                    <p>Lorem ipsum dolor sit amet consectetur. Turpis auctor pulvinar fringilla aliquet id. Mi est malesuada eu mattis. Elementum risus convallis pulvinar velit nulla mi rutrum. Id at tristique condimentum viverra vel nec vestibulum.</p>
-                  </div>
-                  <div class="entry-more"> <a class="btn btn--white btn-line btn-line-before btn-line-inversed" href="blog-single-sidebar.html"> 
-                      <div class="line"> <span> </span></div><span>Ver más</span></a></div>
-                </div>
-              </div>
-          </div>
-
-
-          </div>
-
-        </div>
-     
-      </section> -->
       
       
       <!-- Galería de fotos -->
@@ -521,7 +421,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
 
       <!-- CTA Section como en el diseño -->
       <section class="cta cta-5" id="cta-5">
-        <div class="bg-section"> <img src="assets/images/background/wavy-pattern.webp" alt="background"/></div>
+        <div class="bg-section"> <img src="assets/images/background/wavy-pattern.webp" alt=""/></div>
           <div class="container">
           <div class="row align-items-center mb-60">
             <div class="col-12 col-lg-5">

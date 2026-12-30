@@ -75,7 +75,7 @@ $vetNoticias = $recentNoticias;
               </div>
             </div>
 
-            <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Abrir o cerrar el menú" data-i18n-aria="common.menu"><span class="navbar-toggler-icon"></span></button>
           </div>
 
           <!-- Navbar -->
@@ -247,7 +247,7 @@ $vetNoticias = $recentNoticias;
 
       <!-- Ultimas novedades  -->
       <section class="blog blog-grid blog-grid-3" id="blog-2">
-        <div class="bg-section"> <img src="assets/images/background/pattern.webp" alt="background"/></div>
+        <div class="bg-section"> <img src="assets/images/background/pattern.webp" alt=""/></div>
 
         <div class="container">
           <div class="row"> 
@@ -279,10 +279,10 @@ $vetNoticias = $recentNoticias;
       <!-- Galería de fotos -->
       <!-- <section class="galeria-fotos" id="galeria-fotos-2">
         <div class="carousel owl-carousel" data-slide="4" data-slide-rs="2" data-autoplay="true" data-nav="false" data-dots="false" data-space="0" data-loop="true" data-speed="800">
-          <div class="galeria-foto" ><a class="img-gallery-item" href="assets/images/team/projects/5.jpg" title="Pharma y VetPharma" ></a><img src="assets/images/team/projects/5.webp" alt="DR.Richard Muldoone"/></div>
-          <div class="galeria-foto" ><a class="img-gallery-item" href="assets/images/team/projects/6.jpg" title="Pharma y VetPharma" ></a><img src="assets/images/team/projects/6.webp" alt="DR.Michael Brian"/></div>
-          <div class="galeria-foto" ><a class="img-gallery-item" href="assets/images/team/projects/7.jpg" title="Pharma y VetPharma" ></a><img src="assets/images/team/projects/7.webp" alt="DR.Maria Andaloro"/></div>
-          <div class="galeria-foto" ><a class="img-gallery-item" href="assets/images/team/projects/8.jpg" title="Pharma y VetPharma" ></a><img src="assets/images/team/projects/8.webp" alt="DR.Dupree Black"/></div>
+          <div class="galeria-foto" ><a class="img-gallery-item" href="assets/images/team/projects/5.jpg" title="Ganado comiendo en un feedlot" data-i18n-title="alt.feedlot" ></a><img src="assets/images/team/projects/5.webp" alt="Ganado comiendo en un feedlot" data-i18n-alt="alt.feedlot"/></div>
+          <div class="galeria-foto" ><a class="img-gallery-item" href="assets/images/team/projects/6.jpg" title="Gato y perro en el pasto" data-i18n-title="alt.pets" ></a><img src="assets/images/team/projects/6.webp" alt="Gato y perro en el pasto" data-i18n-alt="alt.pets"/></div>
+          <div class="galeria-foto" ><a class="img-gallery-item" href="assets/images/team/projects/7.jpg" title="Vacas lecheras en el campo" data-i18n-title="alt.dairy_cows" ></a><img src="assets/images/team/projects/7.webp" alt="Vacas lecheras en el campo" data-i18n-alt="alt.dairy_cows"/></div>
+          <div class="galeria-foto" ><a class="img-gallery-item" href="assets/images/team/projects/8.jpg" title="Caballos en el campo" data-i18n-title="alt.horses" ></a><img src="assets/images/team/projects/8.webp" alt="Caballos en el campo" data-i18n-alt="alt.horses"/></div>
         </div>
       </section>
 
@@ -293,7 +293,7 @@ $vetNoticias = $recentNoticias;
       
       <!-- CTA Section como en el diseño -->
       <section class="cta cta-5" id="cta-5">
-        <div class="bg-section"> <img src="assets/images/background/wavy-pattern.webp" alt="background"/></div>
+        <div class="bg-section"> <img src="assets/images/background/wavy-pattern.webp" alt=""/></div>
           <div class="container">
           <div class="row align-items-center mb-60">
             <div class="col-12 col-lg-5">

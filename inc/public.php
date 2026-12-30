@@ -209,8 +209,8 @@ function i18n_translate_html(string $html): string
         $html
     ) ?? $html;
 
-    // Atributos: aria-label, alt de las imágenes y content de los <meta>.
-    foreach (['aria' => 'aria-label', 'alt' => 'alt', 'content' => 'content'] as $sufijo => $atributo) {
+    // Atributos: aria-label, alt de las imágenes, title y content de los <meta>.
+    foreach (['aria' => 'aria-label', 'alt' => 'alt', 'title' => 'title', 'content' => 'content'] as $sufijo => $atributo) {
         $html = preg_replace_callback(
             '/<(\w+)\b([^>]*\bdata-i18n-' . $sufijo . '="([^"]+)"[^>]*)>/',
             static function (array $m) use ($dict, $atributo): string {
@@ -830,14 +830,14 @@ function render_pagination(int $totalItems, int $perPage, int $page, string $par
     // "Anterior": la fuente de íconos del tema sólo trae la flecha a la
     // derecha, así que se usa la misma girada (ver .pagination-prev).
     if ($page > 1) {
-        $html .= '<li><a class="pagination-prev" href="' . e(page_url($page - 1, $param)) . '" aria-label="Previous"><i class="icon-arrow-right"></i></a></li>';
+        $html .= '<li><a class="pagination-prev" href="' . e(page_url($page - 1, $param)) . '" aria-label="' . e(t('common.prev')) . '"><i class="icon-arrow-right"></i></a></li>';
     }
     for ($i = $inicio; $i <= $fin; $i++) {
         $cls = $i === $page ? ' class="current"' : '';
         $html .= '<li><a' . $cls . ' href="' . e(page_url($i, $param)) . '">' . $i . '</a></li>';
     }
     if ($page < $totalPages) {
-        $html .= '<li><a href="' . e(page_url($page + 1, $param)) . '" aria-label="Next"><i class="icon-arrow-right"></i></a></li>';
+        $html .= '<li><a href="' . e(page_url($page + 1, $param)) . '" aria-label="' . e(t('common.next')) . '"><i class="icon-arrow-right"></i></a></li>';
     }
     $html .= '</ul></div></div>';
     return $html;
