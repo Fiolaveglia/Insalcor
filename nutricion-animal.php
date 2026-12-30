@@ -183,7 +183,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
 
        <!--   Header   -->
       <header class="header header-light header-topbar" id="navbar-spy">
-        <nav class="navbar navbar-expand-xl navbar-sticky" id="primary-menu"><a class="navbar-brand" href="index.php"><img class="logo logo-dark" src="assets/images/logo/logo-dark.png" alt="Insalcor"/><img class="logo logo-mobile" src="assets/images/logo/logo-mobile.png" alt="Medisch Logo"/></a>
+        <nav class="navbar navbar-expand-xl navbar-sticky" id="primary-menu"><a class="navbar-brand" href="index.php"><img class="logo logo-dark" src="assets/images/logo/logo-dark.png" alt="Insalcor"/><img class="logo logo-mobile" src="assets/images/logo/logo-mobile.png" alt="Insalcor Logo"/></a>
           <div class="module-holder module-holder-phone">
             <!--  Search  -->
             <div class="module module-search float-left">
@@ -192,11 +192,11 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
           
             <!-- Language-->
             <div class="module module-language">
-              <div class="selected"><img src="assets/images/module-language/uy.png" alt=""/><span data-i18n="lang.name">Español</span><i class="fas fa-chevron-down"></i></div>
+              <div class="selected"><span data-i18n="lang.name">Español</span><i class="fas fa-chevron-down"></i></div>
               <div class="lang-list">
                 <ul>
-                  <li><img src="assets/images/module-language/en.png" alt=""/><a href="<?= e(lang_switch_url('en')) ?>" data-i18n="lang.name_en">Inglés</a></li>
-                  <li><img src="assets/images/module-language/uy.png" alt=""/><a href="<?= e(lang_switch_url('es')) ?>" data-i18n="lang.name_es">Español</a></li>
+                  <li><a href="<?= e(lang_switch_url('en')) ?>" data-i18n="lang.name_en">Inglés</a></li>
+                  <li><a href="<?= e(lang_switch_url('es')) ?>" data-i18n="lang.name_es">Español</a></li>
                 </ul>
               </div>
             </div>
@@ -232,11 +232,11 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
 
               <!--Language-->
             <div class="module module-language">
-              <div class="selected"><img src="assets/images/module-language/uy.png" alt=""/><span data-i18n="lang.name">Español</span><i class="fas fa-chevron-down"></i></div>
+              <div class="selected"><span data-i18n="lang.name">Español</span><i class="fas fa-chevron-down"></i></div>
               <div class="lang-list">
                 <ul>
-                  <li><img src="assets/images/module-language/en.png" alt=""/><a href="<?= e(lang_switch_url('en')) ?>" data-i18n="lang.name_en">Inglés</a></li>
-                  <li><img src="assets/images/module-language/uy.png" alt=""/><a href="<?= e(lang_switch_url('es')) ?>" data-i18n="lang.name_es">Español</a></li>
+                  <li><a href="<?= e(lang_switch_url('en')) ?>" data-i18n="lang.name_en">Inglés</a></li>
+                  <li><a href="<?= e(lang_switch_url('es')) ?>" data-i18n="lang.name_es">Español</a></li>
                 </ul>
               </div>
             </div>
@@ -561,6 +561,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
                     <li><a href="nutricion-animal.php" data-i18n="footer.nutrition">Nutrición Animal</a></li>
                     <li><a href="pharma-vetpharma.php#segment-pharma" data-i18n="footer.pharma">Pharma</a></li>
                     <li><a href="pharma-vetpharma.php#segment-vetpharma" data-i18n="footer.vetpharma">VetPharma</a></li>
+                    <li><a href="pharma-vetpharma.php#segment-suplementos" data-i18n="pharma.supplements">Suplementos</a></li>
                     <li><a href="blog.php" data-i18n="footer.news">Novedades</a></li>
                     <li><a href="contact.html" data-i18n="footer.contact">Contacto</a></li>
                   </ul>
@@ -581,7 +582,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
                     <ul class="office-list">
                       <li>
                         <i class="fas fa-map-marker-alt"></i>
-                        Ruta 1 (vieja), Km. 34<br>
+                        Ruta 1 (vieja), km 34<br>
                         Ciudad del Plata - San José, Uruguay
                       </li>
                       <li>
@@ -723,4 +724,4 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
     <script src="assets/js/i18n.js"></script>
     <script src="assets/js/search.js"></script>
 </body>
-</html>
+</html>

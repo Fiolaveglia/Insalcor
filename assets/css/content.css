@@ -982,3 +982,16 @@
     padding-right: 0;
   }
 }
+
+/* Áreas de negocio del Inicio: en computadoras las dos tarjetas son más
+   angostas y van centradas, así la foto (3:2, entera) ocupa todo el ancho
+   interior y la sección es más baja. En pantallas altas crecen hasta su tamaño
+   original. 104px = márgenes internos de la tarjeta (80) + separación (24). */
+@media (min-width: 992px) {
+  #services-1 .row:has(> .service-card) {
+    justify-content: center;
+  }
+  #services-1 .service-card {
+    max-width: calc(1.5 * clamp(276px, 100vh - 675px, 371px) + 104px);
+  }
+}

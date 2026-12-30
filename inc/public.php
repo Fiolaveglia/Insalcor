@@ -226,14 +226,6 @@ function i18n_translate_html(string $html): string
         $html
     ) ?? $html;
 
-    // Selected-language flag in the switcher (only the ".selected" display).
-    $flag = current_lang() === 'en' ? 'en.png' : 'uy.png';
-    $html = preg_replace(
-        '/(class="selected"><img src="[^"]*module-language\/)[^"]*(")/',
-        '${1}' . $flag . '${2}',
-        $html
-    ) ?? $html;
-
     return $html;
 }
 

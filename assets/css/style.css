@@ -4431,11 +4431,6 @@ ul.dropdown-menu>li.has-dropdown>a:before {
   margin-right: 0;
 }
 
-.module-holder.module-holder-phone .module-language .selected span,
-.module-holder.module-holder-phone .module-language .selected i {
-  display: none;
-}
-
 .module-holder.module-holder-phone .module-language .selected .lang-list {
   left: -45px;
 }

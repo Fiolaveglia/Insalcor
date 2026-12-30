@@ -77,3 +77,11 @@
     text-shadow: 0 2px 12px rgba(9, 14, 40, 0.55);
   }
 }
+
+/* Botón "Pharma, VetPharma y Suplementos": más largo que el resto. El margen
+   lateral de los botones es de 20px; max-width evita que se salga en celulares. */
+#slider-2 .slide-list .btn--white {
+  width: 250px;
+  max-width: calc(100% - 40px);
+  flex-shrink: 0;
+}

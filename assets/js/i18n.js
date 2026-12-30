@@ -81,18 +81,7 @@ const I18n = (() => {
 
     document.querySelectorAll('.module-language').forEach((mod) => {
       const selected = mod.querySelector('.selected span');
-      const selectedImg = mod.querySelector('.selected img');
       if (selected) selected.textContent = t('lang.name');
-      if (selectedImg) {
-        const flag = lang === 'en' ? 'en.png' : 'uy.png';
-        const src = selectedImg.getAttribute('src') || '';
-        selectedImg.setAttribute(
-          'src',
-          src.includes('/')
-            ? src.replace(/[^/]+$/, flag)
-            : `assets/images/module-language/${flag}`
-        );
-      }
       mod.querySelectorAll('[data-set-lang]').forEach((btn) => {
         btn.classList.toggle('is-active-lang', btn.getAttribute('data-set-lang') === lang);
       });
