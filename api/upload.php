@@ -8,8 +8,16 @@ if (request_method() !== 'POST') {
 }
 
 require_auth();
+// Si el envío supera el máximo del servidor, PHP descarta todo (también el
+// token) y el aviso que salía era "CSRF inválido".
+if (!$_POST && !$_FILES && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+    json_error('El archivo es demasiado pesado. Las imágenes pueden pesar hasta 5 MB.', 413);
+}
 require_csrf($_POST);
 
+if (in_array($_FILES['file']['error'] ?? 0, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
+    json_error('El archivo es demasiado pesado para el servidor (máximo ' . ini_get('upload_max_filesize') . ').', 413);
+}
 if (empty($_FILES['file']) || !is_uploaded_file($_FILES['file']['tmp_name'])) {
     json_error('Archivo requerido');
 }
@@ -66,7 +74,7 @@ $allowed = [
 ];
 
 if (!isset($allowed[$mime])) {
-    json_error('Tipo de archivo no permitido');
+    json_error('Tipo de archivo no permitido: se aceptan imágenes JPG, PNG, WEBP o GIF, y fichas en PDF.');
 }
 
 $ext = $allowed[$mime];

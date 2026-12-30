@@ -28,9 +28,9 @@ $tutorialesPagina = array_slice($tutoriales, ($paginaTutoriales - 1) * $tutorial
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Novedades - Insalcor</title>
-    <meta name="description" content="<?= e(t('blog.meta_desc')) ?>">
-    <meta name="keywords" content="<?= e(t('blog.meta_keywords')) ?>">
+    <title data-i18n="blog.page_title">Novedades - Insalcor</title>
+    <meta name="description" content="<?= e(t($tutoriales ? 'blog.meta_desc' : 'blog.meta_desc_news')) ?>">
+    <meta name="keywords" content="<?= e(t($tutoriales ? 'blog.meta_keywords' : 'blog.meta_keywords_news')) ?>">
     <meta name="author" content="Insalcor">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link href="assets/images/favicon/favicon.ico" rel="icon"/>
@@ -138,7 +138,8 @@ $tutorialesPagina = array_slice($tutoriales, ($paginaTutoriales - 1) * $tutorial
             <div class="row"> 
               <div class="col-12 col-lg-5">
                 <h1 class="hero-title" data-i18n="blog.hero_title">Blog & novedades</h1>
-                <h2 class="hero-desc" data-i18n="blog.hero_desc">Encontrá contenido técnico, novedades institucionales y tutoriales prácticos</h2>
+                <?php $heroDesc = $tutoriales ? 'blog.hero_desc' : 'blog.hero_desc_news'; ?>
+                <h2 class="hero-desc" data-i18n="<?= $heroDesc ?>"><?= e(t($heroDesc)) ?></h2>
                 <!-- <div class="hero-action"> <a class="btn btn--white btn-line btn-line-after btn-line-inversed" href="#"> <span>Posible CTA</span><span class="line"><span></span></span></a><a class="btn btn--transparent btn-line btn-line-after" href="#"> <span>Posible CTA</span><span class="line"><span></span></span></a></div> -->
               </div>
             </div>
@@ -169,8 +170,9 @@ $tutorialesPagina = array_slice($tutoriales, ($paginaTutoriales - 1) * $tutorial
         </div>
       </section>
 
-      <!--  Tutoriales Section  -->
-      <section class="blog blog-grid" id="blog">
+      <!--  Tutoriales Section: sólo se muestra si hay alguno publicado  -->
+      <?php if ($tutoriales): ?>
+      <section class="blog blog-grid" id="tutoriales">
         <div class="container">
           <div class="row">
             <div class="col-sm-12 col-md-12 col-lg-6 offset-lg-3">
@@ -190,6 +192,7 @@ $tutorialesPagina = array_slice($tutoriales, ($paginaTutoriales - 1) * $tutorial
           <?= render_pagination(count($tutoriales), $tutorialesPorPagina, $paginaTutoriales, 'page_tutoriales') ?>
         </div>
       </section>
+      <?php endif; ?>
 
       
       

@@ -12394,24 +12394,24 @@ background-color: #F9F9F9;
   }
 }
 
-/* Team Projects */
-.team-projects {
+/* Galería de fotos (Inicio, Nutrición, Pharma) */
+.galeria-fotos {
   padding-top: 0;
   padding-bottom: 0;
 }
 
-.team-projects .project {
+.galeria-fotos .galeria-foto {
   position: relative;
   overflow: hidden;
 }
 
-.team-projects .project:hover img {
+.galeria-fotos .galeria-foto:hover img {
   opacity: 1;
   -webkit-transform: translate3d(0, 0, 0);
   transform: translate3d(0, 0, 0);
 }
 
-.team-projects .project a {
+.galeria-fotos .galeria-foto a {
   position: absolute;
   top: 0;
   left: 0;
@@ -12421,7 +12421,7 @@ background-color: #F9F9F9;
   z-index: 2;
 }
 
-.team-projects .project img {
+.galeria-fotos .galeria-foto img {
   display: -webkit-inline-box;
   display: -ms-inline-flexbox;
   display: inline-flex;
@@ -12439,7 +12439,7 @@ background-color: #F9F9F9;
 }
 
 @media screen and (max-width: 767.98px) {
-  .team-projects .project img {
+  .galeria-fotos .galeria-foto img {
     max-width: 100%;
     -webkit-transform: translate3d(0px, 0, 0);
     transform: translate3d(0px, 0, 0);
@@ -20393,18 +20393,18 @@ background-color: #F9F9F9;
 /* Mosaico fotos */ 
 
 /* grilla tipo mosaico */
-.team-projects .projects-grid {
+.galeria-fotos .galeria-grilla {
   display: grid;
   grid-template-columns: repeat(6, 1fr);  /* 6 columnas como en la imagen */
   gap: 0;
 }
 
-.team-projects .project {
+.galeria-fotos .galeria-foto {
   position: relative;
   overflow: hidden;
 }
 
-.team-projects .project img {
+.galeria-fotos .galeria-foto img {
   width: 100%;
   height: 100%;
   display: block;
@@ -20413,32 +20413,32 @@ background-color: #F9F9F9;
 
 /* responsive: menos columnas en pantallas chicas */
 @media (max-width: 1199px) {
-  .team-projects .projects-grid {
+  .galeria-fotos .galeria-grilla {
     grid-template-columns: repeat(4, 1fr);
   }
 }
 
 @media (max-width: 767px) {
-  .team-projects .projects-grid {
+  .galeria-fotos .galeria-grilla {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 /* Quitar espacios entre las fotos */
-.team-projects .project,
-.team-projects .project a {
+.galeria-fotos .galeria-foto,
+.galeria-fotos .galeria-foto a {
   margin: 0 !important;
   padding: 0 !important;
   border: 0;
 }
 
 /* Por si Owl agrega padding a cada item */
-.team-projects .owl-carousel .owl-item {
+.galeria-fotos .owl-carousel .owl-item {
   padding: 0 !important;
   margin: 0 !important;
 }
 
 /* La imagen siempre ocupa todo el cuadro y no hace zoom */
-.team-projects .project img {
+.galeria-fotos .galeria-foto img {
   display: block;
   width: 100%;
   height: 100%;
@@ -20446,7 +20446,7 @@ background-color: #F9F9F9;
   transform: none !important;
 }
 
-.team-projects .project:hover img {
+.galeria-fotos .galeria-foto:hover img {
   transform: none !important;
 }
 

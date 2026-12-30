@@ -75,6 +75,14 @@ const I18n = (() => {
       const key = el.getAttribute('data-i18n-title');
       if (key) el.setAttribute('title', t(key));
     });
+    root.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-alt');
+      if (key) el.setAttribute('alt', t(key));
+    });
+    root.querySelectorAll('[data-i18n-content]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-content');
+      if (key) el.setAttribute('content', t(key));
+    });
 
     document.documentElement.lang = lang;
     if (document.body) document.body.dataset.lang = lang;

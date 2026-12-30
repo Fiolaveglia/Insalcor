@@ -161,15 +161,15 @@ $shareUrl = $item ? $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? '') . ($_SERVER[
                   <div class="entry-content rich-content"><?= $descripcion ?></div>
                   <?php endif; ?>
                   <?php if ($item['youtube_url']): ?>
-                  <p class="mt-4"><a class="btn btn--secondary btn-line" href="<?= e($item['youtube_url']) ?>" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> Ver en YouTube</a></p>
+                  <p class="mt-4"><a class="btn btn--secondary btn-line" href="<?= e($item['youtube_url']) ?>" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> <span data-i18n="common.watch_youtube">Ver en YouTube</span></a></p>
                   <?php endif; ?>
 
                   <div class="article-detail-share">
                     <span class="article-detail-share__label" data-i18n="common.share">Compartir</span>
-                    <a href="https://www.facebook.com/sharer/sharer.php?u=<?= urlencode($shareUrl) ?>" target="_blank" rel="noopener" aria-label="Compartir en Facebook" style="background-color: #0D1F61;"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://twitter.com/intent/tweet?url=<?= urlencode($shareUrl) ?>&text=<?= urlencode($titulo) ?>" target="_blank" rel="noopener" aria-label="Compartir en X" style="background-color: #F47A3F;"><i class="fab fa-x-twitter"></i></a>
-                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=<?= urlencode($shareUrl) ?>" target="_blank" rel="noopener" aria-label="Compartir en LinkedIn" style="background-color: #3B6EB2;"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://wa.me/?text=<?= urlencode($titulo . ' ' . $shareUrl) ?>" target="_blank" rel="noopener" aria-label="Compartir en WhatsApp" style="background-color: #ADC438;"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.facebook.com/sharer/sharer.php?u=<?= urlencode($shareUrl) ?>" target="_blank" rel="noopener" aria-label="Compartir en Facebook" data-i18n-aria="common.share_facebook" style="background-color: #0D1F61;"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://twitter.com/intent/tweet?url=<?= urlencode($shareUrl) ?>&text=<?= urlencode($titulo) ?>" target="_blank" rel="noopener" aria-label="Compartir en X" data-i18n-aria="common.share_x" style="background-color: #F47A3F;"><i class="fab fa-x-twitter"></i></a>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=<?= urlencode($shareUrl) ?>" target="_blank" rel="noopener" aria-label="Compartir en LinkedIn" data-i18n-aria="common.share_linkedin" style="background-color: #3B6EB2;"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/?text=<?= urlencode($titulo . ' ' . $shareUrl) ?>" target="_blank" rel="noopener" aria-label="Compartir en WhatsApp" data-i18n-aria="common.share_whatsapp" style="background-color: #ADC438;"><i class="fab fa-whatsapp"></i></a>
                   </div>
                 </div>
               </article>

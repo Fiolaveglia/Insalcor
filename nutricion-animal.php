@@ -143,7 +143,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
         }
       }
       /* Galería inferior: todas las fotos con la misma altura */
-      #teamProjects-2 .project img { width: 100%; height: 320px; object-fit: cover; }
+      #galeria-fotos-2 .galeria-foto img { width: 100%; height: 320px; object-fit: cover; }
       /* Altura máxima del hero: 700px (el tema lo deja en 800px o automático). */
       .slider-nutricion .slide { height: 700px; max-height: 700px; }
       /* Mobile/tablet: el tema corre la foto 100px hacia abajo y le corta el borde
@@ -510,11 +510,11 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
       </section> -->
       
       
-      <!--   Team Projects #02 Section - PENDIENTE CAMBIAR LA PALABRA PROJECT (Cambiarla por cual?)  -->
-      <section class="team team-projects" id="teamProjects-2">
+      <!-- Galería de fotos -->
+      <section class="galeria-fotos" id="galeria-fotos-2">
         <div class="carousel owl-carousel" data-slide="4" data-slide-rs="2" data-autoplay="true" data-nav="false" data-dots="false" data-space="0" data-loop="true" data-speed="800">
           <?php foreach ($heroSlides as $esp => $ruta): ?>
-          <div class="project" ><a class="img-gallery-item" href="<?= e($ruta) ?>" title="<?= e(especie_label($esp)) ?>" ></a><img src="<?= e($ruta) ?>" alt="<?= e(especie_label($esp)) ?>"/></div>
+          <div class="galeria-foto" ><a class="img-gallery-item" href="<?= e($ruta) ?>" title="<?= e(especie_label($esp)) ?>" ></a><img src="<?= e($ruta) ?>" alt="<?= e(especie_label($esp)) ?>"/></div>
           <?php endforeach; ?>
         </div>
       </section>
@@ -711,7 +711,7 @@ $productosPagina = array_slice($productos, ($paginaActual - 1) * $productosPorPa
           <div class="modal-body p-0">
             <div class="product-modal-inner" id="productModalBody">
               <!-- acá se inyecta #single-product -->
-              <div class="text-center p-5">Cargando…</div>
+              <div class="text-center p-5" data-i18n="common.loading">Cargando…</div>
             </div>
           </div>
         </div>

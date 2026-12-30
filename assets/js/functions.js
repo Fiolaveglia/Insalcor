@@ -668,7 +668,7 @@ $(".slider-carousel").each(function() {
 
         const url = link.getAttribute("href") || "product-single.html";
 
-        bodyEl.innerHTML = '<div class="text-center p-5">Cargando…</div>';
+        bodyEl.innerHTML = '<div class="text-center p-5">' + (document.documentElement.lang === "en" ? "Loading…" : "Cargando…") + '</div>';
 
         // Abrir modal
         const modal = new bootstrap.Modal(modalEl, { backdrop: true, keyboard: true });
@@ -687,7 +687,7 @@ $(".slider-carousel").each(function() {
             bodyEl.appendChild(singleProduct);
 
         } catch (err) {
-            bodyEl.innerHTML = '<div class="p-5 text-center">No se pudo cargar el detalle.</div>';
+            bodyEl.innerHTML = '<div class="p-5 text-center">' + (document.documentElement.lang === "en" ? "Could not load the details." : "No se pudo cargar el detalle.") + '</div>';
             console.error(err);
         }
     });

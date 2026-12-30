@@ -2,9 +2,13 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/bootstrap.php';
+require_once __DIR__ . '/../inc/public.php'; // sql_normalizado(), like_busqueda()
 
 $method = request_method();
 $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+
+// Campos con versión en inglés automática (ver completar_traducciones()).
+const CAMPOS_TRADUCIBLES = ['nombre' => 'texto', 'descripcion' => 'html'];
 
 function producto_row(array $row): array
 {
@@ -237,10 +241,15 @@ if ($method === 'GET') {
     }
 
     if ($q !== '') {
-        $sql .= ' AND (nombre LIKE ? OR nombre_comercial LIKE ? OR representada LIKE ? OR categoria LIKE ?
+        // Sin distinguir tildes ni mayúsculas: "recria" encuentra "RECRÍA".
+        $campos = array_map(
+            static fn ($c) => sql_normalizado($c) . " LIKE ? ESCAPE '!'",
+            ['nombre', 'nombre_comercial', 'representada', 'categoria']
+        );
+        $sql .= ' AND (' . implode(' OR ', $campos) . '
                        OR EXISTS (SELECT 1 FROM producto_especies pe
-                                  WHERE pe.producto_id = productos.id AND pe.especie LIKE ?))';
-        $like = '%' . $q . '%';
+                                  WHERE pe.producto_id = productos.id AND ' . sql_normalizado('pe.especie') . " LIKE ? ESCAPE '!'))";
+        $like = like_busqueda($q);
         array_push($params, $like, $like, $like, $like, $like);
     }
 
@@ -264,15 +273,6 @@ if ($method === 'POST') {
     $especies = validar_especies($body['especies'] ?? ($body['especie'] ?? null));
     $paises = validar_paises($body['paises'] ?? null);
     $data['categoria'] = validar_categoria($data['categoria'] ?? '', $data['area_negocio']);
-
-    // Traducción automática: si no se cargó a mano la versión en inglés,
-    // se genera sola a partir del español.
-    if (($data['nombre_en'] ?? '') === '') {
-        $data['nombre_en'] = auto_traducir($data['nombre']);
-    }
-    if (($data['descripcion_en'] ?? '') === '') {
-        $data['descripcion_en'] = auto_traducir_html($data['descripcion'] ?? '');
-    }
 
     db()->beginTransaction();
     try {
@@ -309,9 +309,13 @@ if ($method === 'POST') {
         throw $e;
     }
 
+    // Primero se guarda y después se traduce: si la traducción falla o
+    // tarda, el producto no se pierde.
+    $traduccion = completar_traducciones('productos', $newId, CAMPOS_TRADUCIBLES, null, $body);
+
     $stmt = db()->prepare('SELECT * FROM productos WHERE id = ?');
     $stmt->execute([$newId]);
-    json_response(['ok' => true, 'item' => producto_row($stmt->fetch())], 201);
+    json_response(['ok' => true, 'item' => producto_row($stmt->fetch()), 'traduccion' => $traduccion], 201);
 }
 
 if ($method === 'PUT' || $method === 'PATCH') {
@@ -355,15 +359,6 @@ if ($method === 'PUT' || $method === 'PATCH') {
     $tocaEspecies = array_key_exists('especies', $body) || array_key_exists('especie', $body);
     $especies = validar_especies($body['especies'] ?? ($body['especie'] ?? null));
 
-    // Traducción automática: si el campo en inglés quedó vacío, se genera
-    // solo a partir del español (no pisa una traducción ya cargada a mano).
-    if ($nombreEn === '') {
-        $nombreEn = auto_traducir($nombre);
-    }
-    if ($descripcionEn === '') {
-        $descripcionEn = auto_traducir_html($descripcion);
-    }
-
     db()->beginTransaction();
     try {
         $stmt = db()->prepare(
@@ -388,9 +383,17 @@ if ($method === 'PUT' || $method === 'PATCH') {
         throw $e;
     }
 
+    // El nombre comercial en inglés se carga en la base, no desde el panel: si
+    // cambia el español se vacía, para no mostrar una traducción vieja.
+    if ($nombreComercial !== $row['nombre_comercial'] && array_key_exists('nombre_comercial_en', $row)) {
+        db()->prepare("UPDATE productos SET nombre_comercial_en = '' WHERE id = ?")->execute([$id]);
+    }
+
+    $traduccion = completar_traducciones('productos', $id, CAMPOS_TRADUCIBLES, $row, $body);
+
     $stmt = db()->prepare('SELECT * FROM productos WHERE id = ?');
     $stmt->execute([$id]);
-    json_response(['ok' => true, 'item' => producto_row($stmt->fetch())]);
+    json_response(['ok' => true, 'item' => producto_row($stmt->fetch()), 'traduccion' => $traduccion]);
 }
 
 if ($method === 'DELETE') {

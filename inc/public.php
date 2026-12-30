@@ -58,7 +58,10 @@ function campo_i18n(array $row, string $campo): string
 {
     if (current_lang() === 'en') {
         $en = trim((string) ($row[$campo . '_en'] ?? ''));
-        if ($en !== '') {
+        // El editor del panel guarda "<p><br></p>" cuando el campo está vacío:
+        // eso cuenta como sin traducir.
+        $texto = trim(html_entity_decode(strip_tags($en, '<img><iframe><video>'), ENT_QUOTES, 'UTF-8'), " \t\n\r\0\x0B\u{00A0}");
+        if ($texto !== '') {
             return $en;
         }
     }
@@ -206,25 +209,21 @@ function i18n_translate_html(string $html): string
         $html
     ) ?? $html;
 
-    // aria-label attribute
-    $html = preg_replace_callback(
-        '/<(\w+)\b([^>]*\bdata-i18n-aria="([^"]+)"[^>]*)>/',
-        static function (array $m) use ($dict): string {
-            $key = $m[3];
-            if (!array_key_exists($key, $dict)) {
-                return $m[0];
-            }
-            $val = htmlspecialchars((string) $dict[$key], ENT_QUOTES, 'UTF-8');
-            $attrs = $m[2];
-            if (preg_match('/\saria-label="[^"]*"/', $attrs)) {
-                $attrs = preg_replace('/\saria-label="[^"]*"/', ' aria-label="' . $val . '"', $attrs, 1);
-            } else {
-                $attrs .= ' aria-label="' . $val . '"';
-            }
-            return '<' . $m[1] . $attrs . '>';
-        },
-        $html
-    ) ?? $html;
+    // Atributos: aria-label, alt de las imágenes y content de los <meta>.
+    foreach (['aria' => 'aria-label', 'alt' => 'alt', 'content' => 'content'] as $sufijo => $atributo) {
+        $html = preg_replace_callback(
+            '/<(\w+)\b([^>]*\bdata-i18n-' . $sufijo . '="([^"]+)"[^>]*)>/',
+            static function (array $m) use ($dict, $atributo): string {
+                if (!array_key_exists($m[3], $dict)) {
+                    return $m[0];
+                }
+                $nuevo = ' ' . $atributo . '="' . htmlspecialchars((string) $dict[$m[3]], ENT_QUOTES, 'UTF-8') . '"';
+                $attrs = preg_replace_callback('/\s' . $atributo . '="[^"]*"/', static fn () => $nuevo, $m[2], 1, $n);
+                return '<' . $m[1] . ($n ? '' : $nuevo) . $attrs . '>';
+            },
+            $html
+        ) ?? $html;
+    }
 
     return $html;
 }
@@ -304,11 +303,13 @@ function pub_productos(string $area, array $filters = []): array
         $params[] = $filters['especie'];
     }
     if (!empty($filters['q'])) {
-        $sql .= ' AND (p.nombre LIKE ?
+        // Sin distinguir tildes ni mayúsculas: "recria" encuentra "RECRÍA".
+        $sql .= ' AND (' . sql_normalizado('p.nombre') . " LIKE ? ESCAPE '!'
+                       OR " . sql_normalizado('p.nombre_en') . " LIKE ? ESCAPE '!'
                        OR EXISTS (SELECT 1 FROM producto_especies pe
-                                  WHERE pe.producto_id = p.id AND pe.especie LIKE ?))';
-        $like = '%' . $filters['q'] . '%';
-        array_push($params, $like, $like);
+                                  WHERE pe.producto_id = p.id AND " . sql_normalizado('pe.especie') . " LIKE ? ESCAPE '!'))";
+        $like = like_busqueda($filters['q']);
+        array_push($params, $like, $like, $like);
     }
 
     $sql .= ' ORDER BY p.updated_at DESC, p.id DESC';
@@ -465,10 +466,22 @@ const BUSCADOR_CAMPOS_PRODUCTOS = [
     ['nombre', false],
     ['nombre_en', false],
     ['nombre_comercial', false],
+    ['nombre_comercial_en', false],
     ['representada', false],
     ['descripcion', true],
     ['descripcion_en', true],
 ];
+
+/** Si la base ya tiene la columna del nombre comercial en inglés (la agrega migrate.php). */
+function tiene_comercial_en(): bool
+{
+    static $tiene = null;
+    return $tiene ??= in_array(
+        'nombre_comercial_en',
+        array_column(db()->query('PRAGMA table_info(productos)')->fetchAll(), 'name'),
+        true
+    );
+}
 
 const BUSCADOR_CAMPOS_NOTICIAS = [
     ['titulo', false],
@@ -568,7 +581,11 @@ function buscar_productos(string $q): array
     if ($q === '') {
         return [];
     }
-    return buscar_en('productos', BUSCADOR_CAMPOS_PRODUCTOS, $q, 'nombre COLLATE NOCASE, id');
+    $campos = array_values(array_filter(
+        BUSCADOR_CAMPOS_PRODUCTOS,
+        static fn ($c) => $c[0] !== 'nombre_comercial_en' || tiene_comercial_en()
+    ));
+    return buscar_en('productos', $campos, $q, 'nombre COLLATE NOCASE, id');
 }
 
 /**
@@ -1091,6 +1108,9 @@ function pub_productos_pharma(string $area, array $f): array
     }
     if ($f['q'] !== '') {
         $campos = ['p.nombre', 'p.nombre_en', 'p.nombre_comercial', 'p.representada', 'p.subgrupo'];
+        if (tiene_comercial_en()) {
+            $campos[] = 'p.nombre_comercial_en';
+        }
         $sql .= ' AND (' . implode(' OR ', array_map(
             static fn ($c) => sql_normalizado($c) . " LIKE ? ESCAPE '!'",
             $campos
@@ -1135,11 +1155,14 @@ function agrupar_pharma(string $area, array $items): array
     uksort($porCategoria, static fn ($a, $b) => ($orden[$a] ?? 99) <=> ($orden[$b] ?? 99));
 
     $porNombre = static fn ($a, $b) => strcmp(
-        normalizar_texto(campo_i18n($a, 'nombre') . ' ' . $a['nombre_comercial']),
-        normalizar_texto(campo_i18n($b, 'nombre') . ' ' . $b['nombre_comercial'])
+        normalizar_texto(campo_i18n($a, 'nombre') . ' ' . campo_i18n($a, 'nombre_comercial')),
+        normalizar_texto(campo_i18n($b, 'nombre') . ' ' . campo_i18n($b, 'nombre_comercial'))
     );
     foreach ($porCategoria as &$grupos) {
-        uksort($grupos, static fn ($a, $b) => strcmp(normalizar_texto($a), normalizar_texto($b)));
+        uksort($grupos, static fn ($a, $b) => strcmp(
+            normalizar_texto(subgrupo_label((string) $a)),
+            normalizar_texto(subgrupo_label((string) $b))
+        ));
         foreach ($grupos as &$lista) {
             usort($lista, $porNombre);
         }

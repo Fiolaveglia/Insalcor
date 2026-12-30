@@ -237,3 +237,102 @@
   }
 }
 
+/* Página de resultados: portada baja y buscador al lado de lo buscado, para
+   que los primeros resultados se vean sin hacer scroll. La portada se mete por
+   debajo del menú; --tapado es la parte que el menú le tapa en cada ancho. */
+.hero.hero--compacto.bg-overlay.bg-overlay-dark {
+  --tapado: 125px;
+  background-position: center 30% !important;
+  height: auto;
+  min-height: 0;
+  padding-top: 0;
+}
+.hero.hero--compacto.bg-overlay-dark::before {
+  background-color: rgba(29, 42, 77, 0.6);
+}
+.hero.hero--compacto .hero-content {
+  padding-top: calc(var(--tapado) + 32px);
+  padding-bottom: 26px;
+}
+.hero.hero--compacto .hero-title {
+  font-size: 36px;
+  line-height: 44px;
+  margin-bottom: 8px;
+}
+.hero.hero--compacto .hero-desc {
+  margin-bottom: 8px;
+}
+.hero.hero--compacto .breadcrumb {
+  position: static;
+  margin: 0;
+  padding: 0;
+}
+#resultados.search-top {
+  padding-top: 28px !important;
+  padding-bottom: 24px !important;
+}
+#resultados.search-top .search-page-form,
+#resultados.search-top .heading.search-heading {
+  margin-bottom: 0 !important;
+}
+.search-top .search-page-form .form-control {
+  height: 54px;
+  margin-bottom: 0;
+}
+.search-top .search-heading .heading-title {
+  font-size: 28px;
+  line-height: 34px;
+  margin-bottom: 2px;
+  overflow-wrap: anywhere;
+}
+#resultados-productos,
+#resultados-noticias {
+  padding-top: 0 !important;
+}
+#resultados-productos .heading,
+#resultados-noticias .heading {
+  margin-bottom: 14px !important;
+}
+#resultados-productos .heading .heading-title,
+#resultados-noticias .heading .heading-title {
+  font-size: 22px;
+  line-height: 28px;
+  margin-bottom: 0;
+}
+/* Foto del producto más baja, así el nombre también entra en pantalla */
+#resultados-productos .pcard__img {
+  aspect-ratio: 4 / 3;
+}
+#resultados.search-top p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1199.98px) {
+  .hero.hero--compacto.bg-overlay.bg-overlay-dark { --tapado: 150px; }
+}
+@media (max-width: 991.98px) {
+  #resultados.search-top .search-page-form { margin-bottom: 18px !important; }
+}
+@media (max-width: 767.98px) {
+  .hero.hero--compacto.bg-overlay.bg-overlay-dark { --tapado: 225px; }
+  .hero.hero--compacto .hero-content {
+    padding-top: calc(var(--tapado) + 22px);
+    padding-bottom: 20px;
+  }
+  .hero.hero--compacto .hero-title {
+    font-size: 26px;
+    line-height: 32px;
+    margin-bottom: 6px;
+  }
+  #resultados.search-top {
+    padding-top: 18px !important;
+    padding-bottom: 18px !important;
+  }
+  .search-top .search-page-form .form-control { height: 48px; }
+  #resultados-productos .pcard__img { aspect-ratio: 16 / 10; }
+  .search-top .search-heading .heading-title {
+    font-size: 22px;
+    line-height: 28px;
+  }
+  #resultados-productos .heading,
+  #resultados-noticias .heading { margin-bottom: 14px !important; }
+}

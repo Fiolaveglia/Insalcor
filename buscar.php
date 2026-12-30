@@ -160,17 +160,17 @@ $noticiasPagina = array_slice($noticias, ($paginaNoticias - 1) * $noticiasPorPag
           </nav>
       </header>
       <!--  Page Title Section -->
-      <section class="hero bg-overlay bg-overlay-dark">
+      <section class="hero hero--compacto bg-overlay bg-overlay-dark">
         <div class="bg-section"> <img src="assets/images/heros/novedades/img1.webp" alt="background"/></div>
         <div class="container">
           <div class="hero-content">
             <div class="row">
-              <div class="col-12 col-lg-6">
+              <div class="col-12">
                 <h1 class="hero-title"><?= e(t('search.hero_title')) ?></h1>
-                <h2 class="hero-desc"><?= e(t('search.hero_desc')) ?></h2>
+                <?php if ($q === ''): ?><h2 class="hero-desc"><?= e(t('search.hero_desc')) ?></h2><?php endif; ?>
               </div>
               <div class="col-12">
-                <ol class="breadcrumb d-flex justify-content-center align--bottom">
+                <ol class="breadcrumb d-flex">
                   <li class="breadcrumb-item"><a href="index.php" data-i18n="blog.breadcrumb_home">Inicio</a></li>
                   <li class="breadcrumb-item active"><a href="buscar.php"><?= e(t('search.breadcrumb')) ?></a></li>
                 </ol>
@@ -181,12 +181,13 @@ $noticiasPagina = array_slice($noticias, ($paginaNoticias - 1) * $noticiasPorPag
       </section>
 
       <!--  Resultados  -->
-      <section class="blog blog-grid" id="resultados">
+      <section class="blog blog-grid search-top" id="resultados">
         <div class="container">
 
-          <!-- Buscador de la propia página, para refinar sin reabrir el modal -->
-          <div class="row">
-            <div class="col-12 col-lg-8 offset-lg-2">
+          <!-- Lo buscado y, al lado, el buscador de la propia página para
+               refinar sin reabrir el modal (en celular va arriba) -->
+          <div class="row align-items-center">
+            <div class="col-12 col-lg-5 order-lg-2">
               <form class="form-search search-page-form" action="buscar.php" method="get" role="search">
                 <input class="form-control" type="text" name="q" value="<?= e($_GET['q'] ?? '') ?>"
                        placeholder="<?= e(t('common.search_placeholder')) ?>"
@@ -196,11 +197,8 @@ $noticiasPagina = array_slice($noticias, ($paginaNoticias - 1) * $noticiasPorPag
                 <button type="submit" aria-label="<?= e(t('search.submit')) ?>"><i class="fas fa-search"></i></button>
               </form>
             </div>
-          </div>
-
-          <div class="row">
-            <div class="col-12 col-lg-8 offset-lg-2">
-              <div class="heading heading-7 text--center search-heading">
+            <div class="col-12 col-lg-7 order-lg-1">
+              <div class="heading heading-7 search-heading">
                 <?php if ($q === ''): ?>
                   <p class="search-summary"><?= e(t('search.empty_query', ['min' => BUSCADOR_MIN_CHARS])) ?></p>
                 <?php else: ?>

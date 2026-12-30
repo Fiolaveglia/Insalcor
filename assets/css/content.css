@@ -827,10 +827,15 @@
   line-height: 28px;
   text-align: center;
 }
-.rich-content ul > li {
+/* El editor del panel (Quill) guarda las viñetas también dentro de un <ol>,
+   marcadas con data-list="bullet": sin esto salían numeradas. */
+.rich-content ul > li,
+.rich-content ol > li[data-list="bullet"] {
   padding-left: 24px;
 }
-.rich-content ul > li::before {
+.rich-content ul > li::before,
+.rich-content ol > li[data-list="bullet"]::before {
+  counter-increment: none;
   content: "";
   position: absolute;
   left: 4px;

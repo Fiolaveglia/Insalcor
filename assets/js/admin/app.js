@@ -63,6 +63,44 @@
     }
   }
 
+  /** Casilla "Volver a traducir todo": sólo tiene sentido al editar. */
+  function resetRetraducir(prefix, editando) {
+    document.getElementById(`${prefix}-retraducir`).checked = false;
+    document.getElementById(`${prefix}-retraducir-wrap`).classList.toggle('hidden', !editando);
+  }
+
+  /**
+   * Guarda y espera la traducción al inglés. El servidor guarda primero y
+   * traduce por tandas: mientras responda "sigue", se le pide otra. Devuelve
+   * el aviso para mostrar, o '' si no hace falta ninguno.
+   */
+  async function guardarYTraducir(prefix, save, payload, id) {
+    if (id && document.getElementById(`${prefix}-retraducir`).checked) payload.retraducir = true;
+    let res = await save(payload, id || null);
+    // Ya está guardado: si algo falla de acá en más, no se vuelve a crear.
+    document.getElementById(`${prefix}-id`).value = res.item.id;
+    try {
+      for (let i = 0; res.traduccion === 'sigue' && i < 12; i += 1) {
+        ['draft', 'publish'].forEach((b) => {
+          document.getElementById(`btn-save-${prefix}-${b}`).textContent = 'Traduciendo...';
+        });
+        res = await save({}, res.item.id);
+      }
+    } catch {
+      res = { traduccion: 'pendiente' };
+    }
+    if (res.traduccion === 'manual') {
+      return 'Se guardó bien. La versión en inglés no se cambió, porque puede tener correcciones hechas a mano. '
+        + 'Para actualizarla, editá de nuevo y marcá "Volver a traducir todo".';
+    }
+    if (res.traduccion && res.traduccion !== 'ok') {
+      return 'Se guardó bien, pero la traducción al inglés no se pudo completar ahora '
+        + '(el servicio gratuito no respondió o se agotó el cupo del día). Hasta que se complete, en inglés se ve el texto en español. '
+        + 'Para completarla, abrila más tarde y volvé a guardar.';
+    }
+    return '';
+  }
+
   function ensureQuills() {
     if (!noticiaQuill) {
       noticiaQuill = new Quill('#noticia-contenido-editor', {
@@ -78,6 +116,12 @@
         modules: { toolbar: [['bold', 'italic', 'underline'], [{ list: 'ordered' }, { list: 'bullet' }], ['link'], ['clean']] },
       });
     }
+  }
+
+  /** Carga HTML en el editor. Hay que pasarlo por el conversor de Quill: con
+      root.innerHTML borraba las listas <ul> apenas se abría el registro. */
+  function setEditorHtml(quill, html) {
+    quill.setContents(quill.clipboard.convert({ html: html || '' }), 'silent');
   }
 
   function setImagePreview(previewId, url) {
@@ -104,10 +148,19 @@
     input.addEventListener('change', async () => {
       const file = input.files?.[0];
       if (file) await uploadTo(file, hiddenId, previewId);
+      input.value = ''; // permite volver a elegir el mismo archivo
     });
   }
 
   async function uploadTo(file, hiddenId, previewId) {
+    if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
+      alert('Acá sólo se pueden subir imágenes (JPG, PNG, WEBP o GIF). Los videos se cargan en Tutoriales, con el link de YouTube.');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      alert('La imagen supera el límite de 5 MB. Probá con una más liviana.');
+      return;
+    }
     try {
       const res = await AdminAPI.upload(file);
       document.getElementById(hiddenId).value = res.url;
@@ -214,6 +267,7 @@
     document.getElementById('noticia-imagen').value = '';
     noticiaQuill.setContents([]);
     setImagePreview('noticia-preview', '');
+    resetRetraducir('noticia', false);
     document.getElementById('modal-noticia-title').textContent = 'Nueva Noticia';
   }
 
@@ -222,6 +276,7 @@
     resetNoticiaForm();
     if (id) {
       const { item } = await AdminAPI.getNoticia(id);
+      resetRetraducir('noticia', true);
       document.getElementById('modal-noticia-title').textContent = 'Editar Noticia';
       document.getElementById('noticia-id').value = item.id;
       document.getElementById('noticia-titulo').value = item.titulo;
@@ -229,7 +284,7 @@
       document.getElementById('noticia-categoria').value = item.categoria;
       document.getElementById('noticia-imagen').value = item.imagen || '';
       setImagePreview('noticia-preview', item.imagen);
-      noticiaQuill.root.innerHTML = item.contenido || '';
+      setEditorHtml(noticiaQuill, item.contenido);
     }
     openModal('modal-noticia');
   }
@@ -250,9 +305,10 @@
     }
     try {
       setSavingState('noticia', true);
-      await AdminAPI.saveNoticia(payload, id || null);
+      const aviso = await guardarYTraducir('noticia', AdminAPI.saveNoticia, payload, id);
       closeModal('modal-noticia');
       await loadNoticias();
+      if (aviso) alert(aviso);
     } catch (err) {
       alert(err.message);
     } finally {
@@ -317,6 +373,7 @@
     document.getElementById('producto-ficha-file').value = '';
     productoQuill.setContents([]);
     setImagePreview('producto-preview', '');
+    resetRetraducir('producto', false);
     document.getElementById('modal-producto-title').textContent = 'Nuevo Producto';
   }
 
@@ -325,6 +382,7 @@
     resetProductoForm();
     if (id) {
       const { item } = await AdminAPI.getProducto(id);
+      resetRetraducir('producto', true);
       document.getElementById('modal-producto-title').textContent = 'Editar Producto';
       document.getElementById('producto-id').value = item.id;
       document.getElementById('producto-nombre').value = item.nombre;
@@ -339,7 +397,7 @@
       document.getElementById('producto-imagen').value = item.imagen || '';
       document.getElementById('producto-ficha').value = item.ficha_tecnica || '';
       setImagePreview('producto-preview', item.imagen);
-      productoQuill.root.innerHTML = item.descripcion || '';
+      setEditorHtml(productoQuill, item.descripcion);
     }
     openModal('modal-producto');
   }
@@ -375,9 +433,10 @@
     }
     try {
       setSavingState('producto', true);
-      await AdminAPI.saveProducto(payload, id || null);
+      const aviso = await guardarYTraducir('producto', AdminAPI.saveProducto, payload, id);
       closeModal('modal-producto');
       await loadProductos();
+      if (aviso) alert(aviso);
     } catch (err) {
       alert(err.message);
     } finally {
@@ -456,6 +515,7 @@
     document.getElementById('tutorial-youtube-url').value = '';
     document.getElementById('tutorial-descripcion').value = '';
     updateTutorialPreview();
+    resetRetraducir('tutorial', false);
     document.getElementById('modal-tutorial-title').textContent = 'Nuevo Tutorial';
   }
 
@@ -463,6 +523,7 @@
     resetTutorialForm();
     if (id) {
       const { item } = await AdminAPI.getTutorial(id);
+      resetRetraducir('tutorial', true);
       document.getElementById('modal-tutorial-title').textContent = 'Editar Tutorial';
       document.getElementById('tutorial-id').value = item.id;
       document.getElementById('tutorial-titulo').value = item.titulo;
@@ -491,9 +552,10 @@
     }
     try {
       setSavingState('tutorial', true);
-      await AdminAPI.saveTutorial(payload, id || null);
+      const aviso = await guardarYTraducir('tutorial', AdminAPI.saveTutorial, payload, id);
       closeModal('modal-tutorial');
       await loadTutoriales();
+      if (aviso) alert(aviso);
     } catch (err) {
       alert(err.message);
     } finally {

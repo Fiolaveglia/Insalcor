@@ -121,9 +121,9 @@ i18n_begin();
       <div class="bg-section-mosaic">
         <div class="tile tile--support tile-1"><img src="assets/images/heros/home/mosaic/deposito.webp" alt=""/></div>
         <div class="tile tile--support tile-2"><img src="assets/images/heros/home/mosaic/montacargas.webp" alt=""/></div>
-        <div class="tile tile--featured tile-3"><img src="assets/images/heros/home/mosaic/vacas.webp" alt="Ganado en Insalcor"/></div>
+        <div class="tile tile--featured tile-3"><img src="assets/images/heros/home/mosaic/vacas.webp" alt="Ganado en Insalcor" data-i18n-alt="alt.cattle"/></div>
         <div class="tile tile--support tile-4"><img src="assets/images/heros/home/mosaic/cerdos.webp" alt=""/></div>
-        <div class="tile tile--featured tile-5"><img src="assets/images/heros/home/mosaic/laboratorio.jpg" alt="Laboratorio Pharma"/></div>
+        <div class="tile tile--featured tile-5"><img src="assets/images/heros/home/mosaic/laboratorio.jpg" alt="Laboratorio Pharma" data-i18n-alt="alt.lab"/></div>
         <div class="tile tile--support tile-6"><img src="assets/images/heros/home/mosaic/gallinas.webp" alt=""/></div>
       </div>
       <div class="container">
@@ -191,7 +191,7 @@ i18n_begin();
                     <div class="service-desc">
                       <p data-i18n-html="home.area_nutrition_desc">Ofrecemos una línea completa de <b>productos nutricionales</b> desarrollados para <b> cada especie animal</b>, con respaldo técnico, calidad garantizada y asesoramiento especializado.</p>
                     </div>
-                  <div class="service-img"><a href="/nutricion-animal.php"></a><img src="assets/images/home/areas-negocio/nutricion_animal.webp" alt="Nutrición animal"/></div>
+                  <div class="service-img"><a href="/nutricion-animal.php"></a><img src="assets/images/home/areas-negocio/nutricion_animal.webp" alt="Nutrición animal" data-i18n-alt="alt.nutrition"/></div>
                   </div>
                 </div>
                   
@@ -212,7 +212,7 @@ i18n_begin();
                     <div class="service-desc">
                       <p data-i18n-html="home.area_pharma_desc">Desarrollamos, representamos y distribuimos excipientes y principios activos para productos de uso <b>humano y veterinario</b>.</p>
                     </div>
-                  <div class="service-img"><a href="pharma-vetpharma.php"></a><img src="assets/images/home/areas-negocio/pharma_1.webp" alt="Pharma y VetPharma"/></div>
+                  <div class="service-img"><a href="pharma-vetpharma.php"></a><img src="assets/images/home/areas-negocio/pharma_1.webp" alt="Pharma y VetPharma" data-i18n-alt="alt.pharma"/></div>
                   </div>
                 </div>
                   
@@ -344,48 +344,48 @@ i18n_begin();
         </div>
       </section>
 
-      <!-- Gallery-->
-      <section class="team team-projects" id="teamProjects-1">
+      <!-- Galería de fotos -->
+      <section class="galeria-fotos" id="galeria-fotos-1">
         <div class="container-fluid px-0">
-          <div class="projects-grid">
+          <div class="galeria-grilla">
       
             <!-- Group 1 -->
-            <a class="project img-gallery-item" href="assets/images/home/final-gallery/1-big.png" title="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/1-big.png" title="image">
               <img src="assets/images/home/final-gallery/1.webp" alt="image">
             </a>
-            <a class="project img-gallery-item" href="assets/images/home/final-gallery/2-big.png" title="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/2-big.png" title="image">
               <img src="assets/images/home/final-gallery/2.webp" alt="image">
             </a>
-            <a class="project img-gallery-item" href="assets/images/home/final-gallery/3-big.png" title="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/3-big.png" title="image">
               <img src="assets/images/home/final-gallery/3.webp" alt="image">
             </a>
-            <a class="project img-gallery-item" href="assets/images/home/final-gallery/4-big.png" title="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/4-big.png" title="image">
               <img src="assets/images/home/final-gallery/4.webp" alt="image">
             </a>
-            <a class="project img-gallery-item" href="assets/images/home/final-gallery/5-big.png" title="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/5-big.png" title="image">
               <img src="assets/images/home/final-gallery/5.png" alt="image">
             </a>
-            <a class="project img-gallery-item" href="assets/images/home/final-gallery/6-big.png" title="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/6-big.png" title="image">
               <img src="assets/images/home/final-gallery/6.webp" alt="image">
             </a>
       
             <!-- Group 2 -->
-            <a class="project img-gallery-item" href="assets/images/home/final-gallery/7-big.png" title="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/7-big.png" title="image">
               <img src="assets/images/home/final-gallery/7.webp" alt="image">
             </a>
-            <a class="project img-gallery-item" href="assets/images/home/final-gallery/8-big.png" title="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/8-big.png" title="image">
               <img src="assets/images/home/final-gallery/8.webp" alt="">
             </a>
-            <a class="project img-gallery-item" href="assets/images/home/final-gallery/9-big.png" title="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/9-big.png" title="image">
               <img src="assets/images/home/final-gallery/9.webp" alt="image">
             </a>
-            <a class="project img-gallery-item" href="assets/images/home/final-gallery/10-big.png" title="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/10-big.png" title="image">
               <img src="assets/images/home/final-gallery/10.webp" alt="image">
             </a>
-            <a class="project img-gallery-item" href="assets/images/home/final-gallery/11-big.png" title="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/11-big.png" title="image">
               <img src="assets/images/home/final-gallery/11.png" alt="image">
             </a>
-            <a class="project img-gallery-item" href="assets/images/home/final-gallery/12-big.png" title="image">
+            <a class="galeria-foto img-gallery-item" href="assets/images/home/final-gallery/12-big.png" title="image">
               <img src="assets/images/home/final-gallery/12.webp" alt="image">
             </a>
       

@@ -6,6 +6,9 @@ require_once __DIR__ . '/bootstrap.php';
 $method = request_method();
 $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 
+// Campos con versión en inglés automática (ver completar_traducciones()).
+const CAMPOS_TRADUCIBLES = ['titulo' => 'texto', 'descripcion' => 'texto'];
+
 function tutorial_row(array $row): array
 {
     return [
@@ -124,16 +127,6 @@ if ($method === 'POST') {
         json_error('La URL de YouTube es obligatoria');
     }
 
-    // Traducción automática: si no se cargó a mano la versión en inglés,
-    // se genera sola a partir del español. La descripción del tutorial es
-    // texto plano (no viene del editor Quill), por eso no se envuelve en <p>.
-    if (($data['titulo_en'] ?? '') === '') {
-        $data['titulo_en'] = auto_traducir($data['titulo']);
-    }
-    if (($data['descripcion_en'] ?? '') === '') {
-        $data['descripcion_en'] = auto_traducir($data['descripcion'] ?? '');
-    }
-
     $publishedAt = $data['estado'] === 'published' ? now_sql() : null;
     $stmt = db()->prepare(
         'INSERT INTO tutoriales (titulo, titulo_en, descripcion, descripcion_en, youtube_url, youtube_id, estado, autor_id, published_at, updated_at)
@@ -152,11 +145,15 @@ if ($method === 'POST') {
         now_sql(),
     ]);
     $newId = (int) db()->lastInsertId();
+    // Primero se guarda y después se traduce: si la traducción falla o
+    // tarda, lo cargado no se pierde.
+    $traduccion = completar_traducciones('tutoriales', $newId, CAMPOS_TRADUCIBLES, null, $body);
+
     $stmt = db()->prepare(
         'SELECT t.*, u.username AS autor_username FROM tutoriales t LEFT JOIN users u ON u.id = t.autor_id WHERE t.id = ?'
     );
     $stmt->execute([$newId]);
-    json_response(['ok' => true, 'item' => tutorial_row($stmt->fetch())], 201);
+    json_response(['ok' => true, 'item' => tutorial_row($stmt->fetch()), 'traduccion' => $traduccion], 201);
 }
 
 if ($method === 'PUT' || $method === 'PATCH') {
@@ -187,15 +184,6 @@ if ($method === 'PUT' || $method === 'PATCH') {
         json_error('La URL de YouTube es obligatoria para publicar');
     }
 
-    // Traducción automática: si el campo en inglés quedó vacío, se genera
-    // solo a partir del español (no pisa una traducción ya cargada a mano).
-    if ($tituloEn === '') {
-        $tituloEn = auto_traducir($titulo);
-    }
-    if ($descripcionEn === '') {
-        $descripcionEn = auto_traducir($descripcion);
-    }
-
     $publishedAt = $row['published_at'];
     if ($estado === 'published' && !$publishedAt) {
         $publishedAt = now_sql();
@@ -206,11 +194,13 @@ if ($method === 'PUT' || $method === 'PATCH') {
     );
     $stmt->execute([$titulo, $tituloEn, $descripcion, $descripcionEn, $youtubeUrl, $youtubeId, $estado, $publishedAt, now_sql(), $id]);
 
+    $traduccion = completar_traducciones('tutoriales', $id, CAMPOS_TRADUCIBLES, $row, $body);
+
     $stmt = db()->prepare(
         'SELECT t.*, u.username AS autor_username FROM tutoriales t LEFT JOIN users u ON u.id = t.autor_id WHERE t.id = ?'
     );
     $stmt->execute([$id]);
-    json_response(['ok' => true, 'item' => tutorial_row($stmt->fetch())]);
+    json_response(['ok' => true, 'item' => tutorial_row($stmt->fetch()), 'traduccion' => $traduccion]);
 }
 
 if ($method === 'DELETE') {

@@ -174,6 +174,12 @@ require_once __DIR__ . '/../api/bootstrap.php';
           <input type="file" id="noticia-file" accept="image/*" hidden>
           <input type="hidden" id="noticia-imagen">
         </div>
+        <div class="form-group hidden" id="noticia-retraducir-wrap">
+          <label>Versión en inglés <span class="hint">(se actualiza sola cuando cambiás el texto)</span></label>
+          <div class="checkbox-grid" style="grid-template-columns:1fr">
+            <label><input type="checkbox" id="noticia-retraducir"> Volver a traducir todo, aunque el inglés tenga correcciones hechas a mano</label>
+          </div>
+        </div>
       </div>
       <div class="modal-footer">
         <button class="btn btn-secondary" data-close="modal-noticia" type="button">Cancelar</button>
@@ -267,6 +273,12 @@ require_once __DIR__ . '/../api/bootstrap.php';
           <input id="producto-ficha" type="text" placeholder="uploads/docs/...">
           <input type="file" id="producto-ficha-file" accept="application/pdf" style="margin-top:8px">
         </div>
+        <div class="form-group hidden" id="producto-retraducir-wrap">
+          <label>Versión en inglés <span class="hint">(se actualiza sola cuando cambiás el texto)</span></label>
+          <div class="checkbox-grid" style="grid-template-columns:1fr">
+            <label><input type="checkbox" id="producto-retraducir"> Volver a traducir todo, aunque el inglés tenga correcciones hechas a mano</label>
+          </div>
+        </div>
       </div>
       <div class="modal-footer">
         <button class="btn btn-secondary" data-close="modal-producto" type="button">Cancelar</button>
@@ -302,6 +314,12 @@ require_once __DIR__ . '/../api/bootstrap.php';
           <label for="tutorial-descripcion">Descripción</label>
           <textarea id="tutorial-descripcion" rows="4" placeholder="Texto de detalle del tutorial..."></textarea>
         </div>
+        <div class="form-group hidden" id="tutorial-retraducir-wrap">
+          <label>Versión en inglés <span class="hint">(se actualiza sola cuando cambiás el texto)</span></label>
+          <div class="checkbox-grid" style="grid-template-columns:1fr">
+            <label><input type="checkbox" id="tutorial-retraducir"> Volver a traducir todo, aunque el inglés tenga correcciones hechas a mano</label>
+          </div>
+        </div>
       </div>
       <div class="modal-footer">
         <button class="btn btn-secondary" data-close="modal-tutorial" type="button">Cancelar</button>
@@ -319,6 +337,6 @@ require_once __DIR__ . '/../api/bootstrap.php';
         'categorias' => CATEGORIAS_POR_AREA,
     ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>;
   </script>
-  <script src="../assets/js/admin/app.js"></script>
+  <script src="../assets/js/admin/app.js?v=<?= filemtime(__DIR__ . '/../assets/js/admin/app.js') ?>"></script>
 </body>
 </html>
